@@ -1,8 +1,8 @@
 /* Service worker: permite instalar la app y abrirla sin conexión.
    Solo guarda los archivos de la página (mismo origen). Nunca guarda datos del servidor:
    las respuestas, mensajes e informes viajan siempre directo a Apps Script. */
-const CACHE = 'convivencia-v1';
-const ARCHIVOS = ['./', './index.html', './insignia.png', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'convivencia-v2';
+const ARCHIVOS = ['./', './index.html', './insignia.png', './logo-convivencia.png', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
