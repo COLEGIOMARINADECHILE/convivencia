@@ -50,6 +50,13 @@
   --color-white-10: rgba(255, 255, 255, .12);
   --color-navy-deep: #06102A;
   --color-navy-mid: #0D3A72;
+  /* colores de sección en las encuestas */
+  --sec-1: #0F69B4; --sec-1-wash: #E6F0FA;
+  --sec-2: #0E8A7E; --sec-2-wash: #E2F4F1;
+  --sec-3: #D2513C; --sec-3-wash: #FCEBE7;
+  --sec-4: #6B4FBB; --sec-4-wash: #EFEBFA;
+  --sec-5: #B9780A; --sec-5-wash: #FDF3DE;
+  --sec-6: #2E8B3E; --sec-6-wash: #E6F4E8;
   /* Paleta de convivencia: cálida y alegre, para tarjetas y secciones */
   --c-sun: #FFC632;      --c-sun-wash: #FFF4D1;   --c-sun-ink: #6B4A00;
   --c-teal: #12A5A0;     --c-teal-wash: #DDF5F3;  --c-teal-ink: #075E5B;
@@ -744,6 +751,107 @@ textarea.mono { font-family: var(--font-outlier); font-size: var(--text-sm); }
 .lead-sm { font-size: var(--text-md); max-width: 60ch; }
 @media (prefers-reduced-motion: reduce) { .tile, .post, .switch .sw, .switch .sw::after { transition: none; } .tile:hover, .post:hover { transform: none; } }
 @media (max-width: 40rem) { .welcome { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg); } .welcome img { width: 3.5rem; height: 3.5rem; } }
+
+/* ---------- Encuesta: colores por sección y tarjetas ---------- */
+.respond { --sec: var(--sec-1); --sec-wash: var(--sec-1-wash); background: linear-gradient(180deg, var(--sec-wash), var(--color-paper) 22rem); min-height: 100vh; }
+.respond-head { background: var(--color-sheet); border-radius: var(--radius-card); padding: var(--space-md) var(--space-lg); box-shadow: var(--shadow-sm); border-left: 6px solid var(--sec); }
+.respond-head h1 { overflow-wrap: break-word; min-width: 0; }
+.stepper { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin: 0 0 var(--space-md); padding: 0; }
+.stepper li { height: 8px; border-radius: 4px; background: var(--color-paper-3); }
+.stepper li.ok { background: var(--c); opacity: .55; }
+.stepper li.on { background: var(--c); }
+.step-meta span:first-child { color: var(--sec); font-weight: 700; }
+.sheet--survey { border-top: 6px solid var(--sec); padding-top: var(--space-lg); }
+.sec-band { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-md); align-items: center; background: var(--sec-wash); margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-xl)) var(--space-lg); padding: var(--space-lg) var(--space-xl); border-radius: 0 0 var(--radius-card) var(--radius-card); }
+.sec-num { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--sec); color: var(--color-white); font: 700 var(--text-lg)/1 var(--font-display); }
+.sec-band .sec-title { color: var(--color-ink); margin: 0; overflow-wrap: break-word; min-width: 0; }
+.sec-band .sec-note { margin: var(--space-2xs) 0 0; color: var(--color-ink-2); }
+.sheet--survey .q { border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-md) var(--space-lg); margin-bottom: var(--space-md); background: var(--color-sheet); }
+.sheet--survey .q:first-of-type { border-top: 1px solid var(--color-rule); }
+.sheet--survey .q:focus-within { border-color: var(--sec); box-shadow: 0 0 0 3px var(--sec-wash); }
+.sheet--survey .q--error { border-color: var(--color-red); box-shadow: inset 4px 0 0 var(--color-red); padding-left: var(--space-lg); }
+.sheet--survey .q-title .n { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .35rem; border-radius: 1rem; background: var(--sec); color: var(--color-white); font: 700 var(--text-sm)/1 var(--font-body); vertical-align: .1em; }
+.sheet--survey .opt span { border-radius: var(--radius-card); border-width: 1.5px; }
+.sheet--survey .opt span::before { border-color: var(--sec); }
+.sheet--survey .opt:hover span { border-color: var(--sec); background: var(--sec-wash); }
+.sheet--survey .opt input:checked + span { border-color: var(--sec); background: var(--sec-wash); font-weight: 600; }
+.sheet--survey .opt input:checked + span::before { background: var(--sec); border-color: var(--sec); }
+.sheet--survey .srow { padding: var(--space-sm) var(--space-sm); border-radius: var(--radius-pill); }
+.sheet--survey .srow:nth-of-type(even) { background: var(--color-paper); }
+.sheet--survey .pill span { border-width: 1.5px; }
+.sheet--survey .pill:hover span { border-color: var(--sec); }
+.sheet--survey .pill input:checked + span { background: var(--sec); border-color: var(--sec); color: var(--color-white); }
+.sheet--survey .pill[data-sem="Urgente"] span { border-color: var(--color-red); background: var(--color-red-wash); }
+.sheet--survey .pill[data-sem="Importante"] span { border-color: var(--color-amber); background: var(--color-amber-wash); }
+.sheet--survey .pill[data-sem="Puede esperar"] span { border-color: var(--color-green); background: var(--color-green-wash); }
+.sheet--survey .pill[data-sem="Urgente"] input:checked + span { background: var(--color-red); border-color: var(--color-red); color: var(--color-white); }
+.sheet--survey .pill[data-sem="Importante"] input:checked + span { background: var(--color-amber); border-color: var(--color-amber); color: var(--color-ink); }
+.sheet--survey .pill[data-sem="Puede esperar"] input:checked + span { background: var(--color-green); border-color: var(--color-green); color: var(--color-white); }
+.sheet--survey .pill[data-sem="No sé"] input:checked + span { background: var(--color-none); border-color: var(--color-none); color: var(--color-ink); }
+.sheet--survey .scale-key { background: var(--sec-wash); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-pill); color: var(--color-ink-2); }
+.sheet--survey .order-sel b { color: var(--sec); }
+.sheet--survey .nav-steps { border-top-color: var(--color-rule); }
+.sheet--survey .btn--primary { background: var(--sec); border-color: var(--sec); }
+.curso-pick { display: grid; gap: 0; border: 2px solid var(--sec); border-radius: var(--radius-card); background: var(--sec-wash); padding: var(--space-xs); margin-bottom: var(--space-md); }
+.curso-pick .q { margin: var(--space-2xs); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span { display: grid; place-items: center; min-width: 3.25rem; min-height: 2.9rem; padding: 0 var(--space-sm); border: 1.5px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-sheet); font: 600 var(--text-base)/1.1 var(--font-body); color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease); }
+.chips--big .chip span { min-width: 4rem; min-height: 3.5rem; font: 700 var(--text-xl)/1 var(--font-display); }
+.chip:hover span { border-color: var(--sec); background: var(--sec-wash); }
+.chip input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.chip input:checked + span { background: var(--sec); border-color: var(--sec); color: var(--color-white); }
+.chip-group + .chip-group { margin-top: var(--space-sm); }
+.chip-label { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-xs); }
+@media (max-width: 40rem) {
+  .sec-band { margin-inline: calc(-1 * var(--space-md)); padding: var(--space-md); grid-template-columns: 2.5rem minmax(0, 1fr); }
+  .sec-num { width: 2.5rem; height: 2.5rem; }
+  .sheet--survey .q { padding: var(--space-md); }
+  .chips .chip { flex: 1 1 4.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .chip span { transition: none; } }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--color-accent); text-decoration: underline; cursor: pointer; }
+.linkish:hover { color: var(--color-accent-2); }
+.linkish:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* ---------- Biblioteca: estantes desplegables ---------- */
+.shelf { background: var(--color-sheet); border: 1px solid var(--color-rule); border-left: 6px solid var(--sh); border-radius: var(--radius-card); box-shadow: var(--shadow-sm); overflow: clip; }
+.shelf + .shelf { margin-top: var(--space-md); }
+.shelf > summary { list-style: none; display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: var(--space-md); align-items: center; padding: var(--space-md) var(--space-lg); cursor: pointer; }
+.shelf > summary::-webkit-details-marker { display: none; }
+.shelf > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.shelf > summary:hover { background: var(--sh-wash); }
+.shelf-ic { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius-card); background: var(--sh-wash); color: var(--sh); }
+.shelf-ic svg { width: 1.5rem; height: 1.5rem; }
+.shelf-t b { display: block; font: 600 var(--text-md)/1.25 var(--font-display); color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
+.shelf-t span { font-size: var(--text-sm); color: var(--color-muted); }
+.shelf-n { display: flex; align-items: center; gap: var(--space-sm); }
+.shelf-n b { min-width: 2rem; padding: .2rem .6rem; border-radius: 1rem; background: var(--sh); color: var(--color-white); text-align: center; font-size: var(--text-sm); }
+.shelf-n i { width: .65rem; height: .65rem; border-right: 2px solid var(--color-muted); border-bottom: 2px solid var(--color-muted); transform: rotate(45deg); transition: transform var(--dur-short) var(--ease); }
+.shelf[open] .shelf-n i { transform: rotate(225deg); }
+.shelf-body { padding: var(--space-md) var(--space-lg) var(--space-lg); border-top: 1px solid var(--color-rule); background: var(--color-paper); }
+.docs { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.doc-card { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-md); background: var(--color-sheet); border: 1px solid var(--color-rule); border-top: 4px solid var(--sh); border-radius: var(--radius-card); min-width: 0; }
+.doc-card h3 { font-size: var(--text-base); color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
+.doc-card .dmeta { font-size: var(--text-xs); color: var(--color-muted); }
+.doc-card .dfacts { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+.doc-card .dfacts span { font-size: var(--text-xs); padding: .1rem .5rem; border-radius: 1rem; background: var(--sh-wash); color: var(--color-ink-2); }
+.doc-card .row { margin-top: auto; padding-top: var(--space-xs); }
+.doc-card.is-open { box-shadow: 0 0 0 2px var(--sh); }
+.doc-panel { margin-top: var(--space-md); background: var(--color-sheet); border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-md); }
+.doc-panel-h { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-sm); }
+.doc-panel-h b { color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
+.pdf-frame { width: 100%; height: min(78vh, 60rem); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); }
+.shelf--dia { --sh: var(--sec-1); --sh-wash: var(--sec-1-wash); }
+.shelf--rie { --sh: var(--sec-4); --sh-wash: var(--sec-4-wash); }
+.shelf--norma { --sh: var(--sec-3); --sh-wash: var(--sec-3-wash); }
+.shelf--plan { --sh: var(--sec-2); --sh-wash: var(--sec-2-wash); }
+.shelf--protocolo { --sh: var(--sec-5); --sh-wash: var(--sec-5-wash); }
+.shelf--otro { --sh: var(--color-muted); --sh-wash: var(--color-paper-2); }
+.shelf--up { --sh: var(--color-navy-mid); --sh-wash: var(--color-accent-wash); }
+@media (max-width: 40rem) { .shelf > summary { grid-template-columns: 2.5rem minmax(0, 1fr) auto; padding: var(--space-sm) var(--space-md); gap: var(--space-sm); } .shelf-ic { width: 2.5rem; height: 2.5rem; } .shelf-body { padding: var(--space-sm); } }
+@media (prefers-reduced-motion: reduce) { .shelf-n i { transition: none; } }
 </style>
 </head>
 <body>
@@ -1024,6 +1132,7 @@ async function api(action, data = {}) {
 function logoutLocal() { S.token = ''; S.user = null; localStorage.removeItem('pgce.token'); localStorage.removeItem('pgce.user'); }
 function setSession(r) { S.token = r.token; S.user = r.usuario; localStorage.setItem('pgce.token', r.token); localStorage.setItem('pgce.user', JSON.stringify(r.usuario)); }
 
+const DEMO_PDF = {};
 /* Modo demostración: todo queda en este navegador, sin IA. Sirve para conocer la plataforma antes de publicar el backend. */
 const Demo = {
   db() {
@@ -1114,8 +1223,9 @@ const Demo = {
       case 'listMessages': need('analista', true); return out({ mensajes: db.mensajes });
       case 'setMessageState': { need('analista', true); const m = db.mensajes.find(x => x.id === b.id); Object.assign(m, { estado: b.estado, nota: b.nota, atendidoPor: me.usuario, fechaEstado: new Date().toISOString() }); return out(); }
       /* biblioteca, análisis integral y publicaciones */
-      case 'listDocs': need('analista'); return out({ documentos: db.docs.map(d => Object.assign({}, d, { texto: undefined, caracteres: (d.texto || '').length })).reverse() });
-      case 'uploadDoc': { need('analista'); const d = b.doc; if ((d.texto || '').length < 200 && !d.datos) throw new Error('El documento casi no tiene texto. Si es un PDF escaneado, guárdalo como PDF con texto (OCR) o súbelo como .txt.'); const x = { id: this.uid(), tipo: d.tipo, titulo: d.titulo, detalle: d.detalle || '', curso: d.curso || '', anio: d.anio || '', periodo: d.periodo || '', fecha: new Date().toISOString(), usuario: me.usuario, conPdf: !!d.pdf, datos: d.datos || null, texto: String(d.texto || '').slice(0, 60000) }; db.docs.push(x); try { this.save(db); } catch (e) { db.docs.pop(); throw new Error('El navegador no tiene espacio para más documentos en modo demostración.'); } return out({ id: x.id }); }
+      case 'listDocs': need('analista'); return out({ documentos: db.docs.map(d => Object.assign({}, d, { texto: undefined, pdf: undefined, caracteres: (d.texto || '').length })).reverse() });
+      case 'getDocFile': { need('analista'); const x = db.docs.find(y => y.id === b.id); if (!x) throw new Error('El documento no existe.'); const pdf = x.pdf || DEMO_PDF[x.id]; if (!pdf) throw new Error(x.conPdf ? 'En modo demostración los PDF grandes solo se conservan hasta recargar la página. Con el servidor publicado se guardan en Drive.' : 'Este documento no tiene el PDF original guardado; solo su texto.'); return out({ b64: pdf, mime: 'application/pdf', nombre: x.titulo + '.pdf' }); }
+      case 'uploadDoc': { need('analista'); const d = b.doc; if ((d.texto || '').length < 200 && !d.datos) throw new Error('El documento casi no tiene texto. Si es un PDF escaneado, guárdalo como PDF con texto (OCR) o súbelo como .txt.'); const x = { id: this.uid(), tipo: d.tipo, titulo: d.titulo, detalle: d.detalle || '', curso: d.curso || '', anio: d.anio || '', periodo: d.periodo || '', fecha: new Date().toISOString(), usuario: me.usuario, conPdf: !!d.pdf, datos: d.datos || null, texto: String(d.texto || '').slice(0, 60000) }; if (d.pdf) { DEMO_PDF[x.id] = d.pdf; if (d.pdf.length < 1500000) x.pdf = d.pdf; } db.docs.push(x); try { this.save(db); } catch (e) { db.docs.pop(); throw new Error('El navegador no tiene espacio para más documentos en modo demostración.'); } return out({ id: x.id }); }
       case 'getDocText': { need('analista'); const x = db.docs.find(y => y.id === b.id); if (!x) throw new Error('El documento no existe.'); return out({ texto: x.texto || '' }); }
       case 'deleteDoc': need('analista'); db.docs = db.docs.filter(x => x.id !== b.id); return out();
       case 'integralAnalysis': { need('analista'); const f = b.fuentes || {}; const docs = db.docs.filter(d => (f.documentos || []).includes(d.id)); if (!(f.encuestas || []).length && !docs.length) throw new Error('Elige al menos una fuente de datos.');
@@ -1250,8 +1360,28 @@ function readSection(root, inst, sec, ans, validate = true) {
   return firstBad;
 }
 function sectionHtml(inst, sec, ans, startN) {
-  let n = startN;
-  return sec.preguntas.map(q => { n++; return visible(q.mostrarSi, ans) ? qHtml(inst, q, ans[q.id], n) : ''; }).join('');
+  let n = startN; const num = {};
+  sec.preguntas.forEach(q => { n++; num[q.id] = n; });
+  // Curso y letra: un solo bloque, primero la letra y luego el curso, con botones compactos
+  const [idCurso, idLetra] = inst.cursoCampos || [];
+  const qc = sec.preguntas.find(q => q.id === idCurso && q.tipo === 'unica'), ql = sec.preguntas.find(q => q.id === idLetra && q.tipo === 'unica');
+  const combo = qc && ql && visible(qc.mostrarSi, ans) && visible(ql.mostrarSi, ans);
+  return sec.preguntas.map(q => {
+    if (!visible(q.mostrarSi, ans)) return '';
+    if (combo && q === ql) return '';
+    if (combo && q === qc) return cursoPickHtml(qc, ql, ans, num);
+    return qHtml(inst, q, ans[q.id], num[q.id]);
+  }).join('');
+}
+function cursoPickHtml(qc, ql, ans, num) {
+  const chips = (q, list) => list.map(o => `<label class="chip"><input type="radio" name="f_${q.id}" value="${h(o)}" ${ans[q.id] === o ? 'checked' : ''}><span>${h(o)}</span></label>`).join('');
+  const bas = qc.opciones.filter(o => /b[aá]sico/i.test(o)), med = qc.opciones.filter(o => /medio/i.test(o)), otros = qc.opciones.filter(o => !bas.includes(o) && !med.includes(o));
+  const grupo = (t, l) => l.length ? `<div class="chip-group"><p class="chip-label">${t}</p><div class="chips">${chips(qc, l)}</div></div>` : '';
+  const req = (q) => q.requerido ? ' <span class="req" aria-hidden="true">*</span>' : '';
+  return `<div class="curso-pick">
+    <div class="q q--chips" data-q="${ql.id}" data-tipo="unica"><fieldset aria-describedby="e-${ql.id}"><legend class="q-title"><span class="n">${Math.min(num[ql.id], num[qc.id])}</span>${h(ql.texto)}${req(ql)}</legend><div class="chips chips--big">${chips(ql, ql.opciones)}</div></fieldset><p class="q-err" id="e-${ql.id}" role="alert"></p></div>
+    <div class="q q--chips" data-q="${qc.id}" data-tipo="unica"><fieldset aria-describedby="e-${qc.id}"><legend class="q-title"><span class="n">${Math.max(num[ql.id], num[qc.id])}</span>${h(qc.texto)}${req(qc)}</legend>${grupo('Educación básica', bas)}${grupo('Educación media', med)}${grupo('Otros', otros)}</fieldset><p class="q-err" id="e-${qc.id}" role="alert"></p></div>
+  </div>`;
 }
 function bindFormBehaviour(root, inst, sec, ans, rerender) {
   root.addEventListener('change', (ev) => {
@@ -1665,23 +1795,26 @@ async function viewRespond(id, params) {
     const list = secs(); const total = list.length;
     const head = `<div class="respond-head">${badgeImg()}<div><p class="small muted">${h(inst.jornada || inst.codigo || '')}</p><h1>${h(inst.titulo)}</h1></div></div>`;
     if (st.step < 0) {
-      wrap.innerHTML = `${head}<div class="sheet stack intro">
+      wrap.parentElement.style.setProperty('--sec', 'var(--sec-1)'); wrap.parentElement.style.setProperty('--sec-wash', 'var(--sec-1-wash)');
+      wrap.innerHTML = `${head}<div class="sheet sheet--survey stack intro">
         ${offline ? `<p class="note note--warn small">Sin conexión con el servidor: puedes responder y tu respuesta quedará guardada en este equipo hasta poder enviarla.</p>` : ''}
         <p class="small muted">${h(inst.destinatarios || '')}</p>
         ${inst.confidencial ? '<p class="note small"><b>Encuesta confidencial.</b> Tus respuestas las lee solo el equipo de convivencia del colegio y se informan en resultados agrupados, sin identificar a nadie.</p>' : ''}
         ${(inst.intro || []).map(p => `<p>${inl(p)}</p>`).join('')}
-        <div class="nav-steps"><span class="small muted">${total} secciones, unos 15 minutos</span><button class="btn btn--primary btn--lg" id="go-start">Comenzar</button></div>
+        <div class="nav-steps"><span class="small muted">${total} secciones, unos 15 minutos. <button type="button" class="linkish" id="go-paper">Versión para imprimir</button></span><button class="btn btn--primary btn--lg" id="go-start">Comenzar</button></div>
       </div>`;
       $('#go-start').onclick = () => { st.step = 0; render(); scrollTo(0, 0); };
+      $('#go-paper').onclick = () => paperDoc(inst, { folios: false });
       return;
     }
     if (st.step >= total) { return submit(); }
     const sec = list[st.step];
+    wrap.parentElement.style.setProperty('--sec', `var(--sec-${st.step % 6 + 1})`); wrap.parentElement.style.setProperty('--sec-wash', `var(--sec-${st.step % 6 + 1}-wash)`);
     wrap.innerHTML = `${head}
-      <div class="step-meta"><span>Sección ${st.step + 1} de ${total}</span><span>${Math.round(100 * st.step / total)}%</span></div>
-      <div class="progress" aria-hidden="true"><i style="transform:scaleX(${(st.step) / total})"></i></div>
-      <form class="sheet" id="sec-form" novalidate>
-        <h2 class="sec-title">${h(sec.titulo)}</h2>${sec.nota ? `<p class="sec-note">${h(sec.nota)}</p>` : ''}
+      <div class="step-meta"><span>Sección ${st.step + 1} de ${total}</span><span>${Math.round(100 * st.step / total)}% completado</span></div>
+      <ol class="stepper" aria-hidden="true">${list.map((s, i) => `<li class="${i < st.step ? 'ok' : i === st.step ? 'on' : ''}" style="--c:var(--sec-${i % 6 + 1})"></li>`).join('')}</ol>
+      <form class="sheet sheet--survey" id="sec-form" novalidate>
+        <div class="sec-band"><span class="sec-num">${st.step + 1}</span><div><h2 class="sec-title">${h(sec.titulo)}</h2>${sec.nota ? `<p class="sec-note">${h(sec.nota)}</p>` : ''}</div></div>
         <div id="qs">${sectionHtml(inst, sec, st.ans, startN(sec))}</div>
         <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="nav-steps"><button type="button" class="btn" id="prev">Anterior</button><button type="submit" class="btn btn--primary btn--lg" id="next">${st.step === total - 1 ? 'Enviar respuestas' : 'Siguiente'}</button></div>
@@ -1958,7 +2091,7 @@ async function pInstrumentos(main) {
           ${!i.activo ? '<p class="note note--warn small">Este instrumento está cerrado: el QR mostrará que no recibe respuestas.</p>' : ''}
         </div></div>
       <div class="row">
-        <a class="btn btn--sm" href="#/panel/papel/${encodeURIComponent(i.id)}">Versión en papel</a>
+        <a class="btn btn--sm" href="#/panel/papel/${encodeURIComponent(i.id)}">Imprimir o PDF</a>
         <button class="btn btn--sm" data-act="json" data-id="${h(i.id)}">Exportar JSON</button>
         ${admin ? `<button class="btn btn--sm ${i.activo ? '' : 'btn--primary'}" data-act="toggle" data-id="${h(i.id)}" data-on="${i.activo ? 0 : 1}">${i.activo ? 'Cerrar respuestas' : 'Abrir respuestas'}</button>
         <button class="btn btn--sm" data-act="conf" data-id="${h(i.id)}" data-on="${i.instrumento.confidencial ? 0 : 1}">${i.instrumento.confidencial ? 'Quitar confidencial' : 'Marcar confidencial'}</button>
@@ -2058,6 +2191,124 @@ async function docxText(buf) {
 }
 
 /* ---------- Versión en papel y afiche ---------- */
+/* Hoja para imprimir o guardar como PDF: insignia, código, folio por persona, preguntas P1, P2… y círculos para rellenar.
+   El mismo formato lo describe promptExtraccion_ en el servidor, para traspasar después las hojas escaneadas. */
+const PAPEL_COLORES = ['#0F69B4', '#0E8A7E', '#D2513C', '#6B4FBB', '#B9780A', '#2E8B3E'];
+function paperBody(inst, folio) {
+  const num = {}; let k = 0; inst.secciones.forEach(s => s.preguntas.forEach(q => { num[q.id] = ++k; }));
+  const cond = (c) => { if (!c) return ''; return `<p class="cond">Responde solo si en P${num[c.pregunta] || '?'} marcaste: ${c.en.map(h).join(' o ')}.</p>`; };
+  const folioTxt = folio ? `Folio ${folio}` : 'Folio ______';
+  const secs = inst.secciones.map((s, si) => `<section class="sec" style="--c:${PAPEL_COLORES[si % 6]}"><h2 class="sb"><span>${h(s.titulo)}</span><small>${h(inst.codigo || inst.id)}, ${folioTxt}</small></h2>${s.nota ? `<p class="snote">${h(s.nota)}</p>` : ''}${cond(s.mostrarSi)}` + s.preguntas.map(q => {
+    let body = '', hint = '';
+    if (q.tipo === 'unica' || q.tipo === 'multiple') {
+      hint = q.tipo === 'unica' ? 'Marca una.' : q.max ? `Marca hasta ${q.max}.` : 'Marca todas las que correspondan.';
+      const largo = Math.max(...q.opciones.map(o => o.length));
+      body = `<div class="ops ${largo > 40 ? 'c1' : largo > 18 ? 'c2' : 'c4'}">${q.opciones.map(o => `<span class="op"><i class="bub${q.tipo === 'multiple' ? ' sq' : ''}"></i>${h(o)}</span>`).join('')}</div>`;
+    } else if (q.tipo === 'escala' || q.tipo === 'matriz') {
+      const cols = q.tipo === 'escala' ? range(q.escala.min, q.escala.max) : q.columnas;
+      const et = q.tipo === 'escala' ? (q.escala.etiquetas || []) : [];
+      hint = 'Marca un círculo por fila.';
+      body = `<table class="mx"><thead><tr><th></th>${cols.map((c, i) => `<th><b>${h(c)}</b>${et[i] ? `<small>${h(et[i])}</small>` : ''}</th>`).join('')}</tr></thead><tbody>${q.filas.map((f, i) => `<tr><td><span class="fn">${i + 1}.</span> ${h(f)}</td>${cols.map(() => '<td class="c"><i class="bub"></i></td>').join('')}</tr>`).join('')}</tbody></table>`;
+    } else if (q.tipo === 'orden') {
+      hint = `Escribe ${q.n || 3} temas de la lista de P${num[q.fuente] || '?'}, del más al menos importante.`;
+      body = range(1, q.n || 3).map(i => `<div class="ln"><b>${i}°</b><span></span></div>`).join('');
+    } else {
+      hint = q.tipo === 'parrafo' ? 'Escribe con letra clara.' : '';
+      body = `<div class="ln"><span></span></div>${q.tipo === 'parrafo' ? '<div class="ln"><span></span></div><div class="ln"><span></span></div>' : ''}`;
+    }
+    return `<div class="pq${q.tipo === 'escala' || q.tipo === 'matriz' ? ' big' : ''}">${cond(q.mostrarSi)}<p class="pt"><span class="pn">P${num[q.id]}</span><span>${h(q.texto)}${q.requerido ? ' <b class="rq">*</b>' : ''}${hint ? ` <em>${hint}</em>` : ''}</span></p>${q.ayuda ? `<p class="ay">${h(q.ayuda)}</p>` : ''}${body}</div>`;
+  }).join('') + '</section>').join('');
+  const intro = (inst.intro || []).map(p => `<p>${inl(p).replace(/Toca la opción/g, 'Rellena el círculo de la opción')}</p>`).join('');
+  return { secs, intro, folioTxt };
+}
+async function paperDoc(inst, opts = {}) {
+  const w = window.open('', '_blank');
+  if (!w) return toast('El navegador bloqueó la ventana. Permite las ventanas emergentes para imprimir la encuesta.', true);
+  w.document.write('<p style="font-family:sans-serif;padding:2rem">Preparando la encuesta...</p>');
+  const doc = await paperDocHtml(inst, opts);
+  w.document.open(); w.document.write(doc); w.document.close();
+}
+async function paperDocHtml(inst, { copias = 1, desde = 1, folios = true } = {}) {
+  const lg = await getLogos(); const st = S.settings || {};
+  const insignia = lg.colegio || BADGE_DATA;
+  const n = Math.max(1, Math.min(200, Number(copias) || 1));
+  const copiasHtml = range(0, n - 1).map(i => {
+    const folio = folios ? String(Number(desde || 1) + i).padStart(4, '0') : '';
+    const b = paperBody(inst, folio);
+    return `<article class="copy">
+      <header class="lh"><img src="${insignia}" alt="Insignia ${h(APP.colegio)}"><div><b>${h(APP.colegio)}</b><span>Equipo de Convivencia Educativa</span><span>${h(st.slep || 'Servicio Local de Educación Pública Andalién Sur')}</span></div>
+        <div class="id"><span>Código</span><b>${h(inst.codigo || inst.id)}</b><span>Folio N°</span><b class="fol">${folio || '&nbsp;'}</b></div></header>
+      <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h1>${h(inst.titulo)}</h1><p class="sub">${[inst.jornada, inst.destinatarios].filter(Boolean).map(h).join('. ')}</p>
+      <div class="howto"><b>Cómo marcar</b><span><i class="bub on"></i> Rellena por completo el círculo de tu respuesta, con lápiz pasta oscuro.</span><span><i class="bub sq on"></i> En los cuadrados puedes marcar varias.</span><span>Si te equivocas, tacha con una X y rellena la correcta.</span></div>
+      <div class="intro">${b.intro}</div>${b.secs}
+      <p class="fin">${h(inst.cierre || 'Gracias por participar.')}</p></article>`;
+  }).join('');
+  const doc = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${h(inst.titulo)}, versión en papel</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #0A132D; --ink-2: #2B3650; --muted: #5B667C; --rule: #B9C3D2; --wash: #F2F5F9; --white: #FFFFFF; --accent: #0F69B4; --red: #E1323E; --gold: #F2B705;
+  --f-display: "Roboto Slab", Georgia, serif; --f-body: "Roboto", Arial, sans-serif; }
+@page { size: A4; margin: 12mm 12mm 14mm; @bottom-right { content: "${h(inst.codigo || inst.id)}, página " counter(page); font: 8pt Arial, sans-serif; color: #5B667C; } }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { overflow-x: clip; }
+body { margin: 0; font: 400 10pt/1.4 var(--f-body); color: var(--ink-2); background: var(--wash); }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; gap: .75rem; justify-content: center; align-items: center; flex-wrap: wrap; padding: .75rem; background: var(--ink); color: var(--white); font-size: 10pt; }
+.bar button { font: 600 10.5pt var(--f-body); padding: .6rem 1.2rem; border-radius: 6px; border: 0; background: var(--white); color: var(--ink); cursor: pointer; }
+.bar button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.copy { width: min(100%, 210mm); margin: 1.5rem auto; background: var(--white); padding: 12mm; box-shadow: 0 4px 24px rgba(10,19,45,.12); }
+.lh { display: grid; grid-template-columns: 20mm minmax(0, 1fr) 42mm; gap: 5mm; align-items: center; }
+.lh img { width: 100%; max-height: 22mm; object-fit: contain; }
+.lh b { display: block; font: 700 12.5pt/1.2 var(--f-display); color: var(--ink); }
+.lh div > span { display: block; font-size: 8.5pt; color: var(--muted); }
+.id { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1mm 2mm; align-items: center; border: 1.5px solid var(--ink); border-radius: 2mm; padding: 2mm 3mm; }
+.id span { font-size: 7.5pt; color: var(--muted); }
+.id b { font: 700 11pt/1 var(--f-body); color: var(--ink); letter-spacing: 0; }
+.id .fol { border-bottom: 1px solid var(--ink); min-height: 5mm; }
+.stripe { display: grid; grid-template-columns: 2fr 1fr 1fr; height: 3px; margin: 3mm 0 0; }
+.stripe i:nth-child(1) { background: var(--accent); } .stripe i:nth-child(2) { background: var(--red); } .stripe i:nth-child(3) { background: var(--gold); }
+h1 { font: 700 15pt/1.2 var(--f-display); color: var(--ink); margin: 5mm 0 1mm; text-align: center; overflow-wrap: break-word; }
+.sub { text-align: center; color: var(--muted); font-size: 9pt; margin: 0 0 4mm; }
+.howto { display: flex; flex-wrap: wrap; gap: 1.5mm 6mm; align-items: center; background: #FFF6DC; border: 1px solid #F3B61F; border-radius: 2mm; padding: 2.5mm 4mm; font-size: 8.5pt; margin-bottom: 3mm; }
+.howto span { display: inline-flex; align-items: center; gap: 1.5mm; }
+.intro p { font-size: 8.5pt; margin: 0 0 1.5mm; text-align: justify; }
+.sec { margin-top: 4mm; }
+.sb { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; margin: 0 0 2mm; padding: 2mm 3.5mm; border-radius: 1.5mm; background: var(--c); color: var(--white); font: 700 11pt/1.25 var(--f-display); break-after: avoid; }
+.sb small { font: 500 7.5pt var(--f-body); opacity: .9; white-space: nowrap; }
+.snote { font-size: 8.5pt; color: var(--muted); margin: 0 0 2mm; }
+.pq { break-inside: avoid; padding: 2.2mm 0 2.6mm; border-bottom: 1px solid #E3E8EF; }
+.pq.big { break-inside: auto; } .mx tr { break-inside: avoid; } .mx thead { display: table-header-group; }
+.pt { display: grid; grid-template-columns: 9mm minmax(0, 1fr); gap: 2mm; margin: 0 0 1.5mm; color: var(--ink); font-weight: 500; }
+.pn { display: inline-grid; place-items: center; height: 5.5mm; border-radius: 1mm; background: var(--c); color: var(--white); font: 700 8.5pt/1 var(--f-body); }
+.pt em { font-style: normal; color: var(--muted); font-weight: 400; font-size: 8.5pt; }
+.rq { color: var(--red); }
+.ay, .cond { font-size: 8pt; color: var(--muted); margin: 0 0 1.5mm 11mm; }
+.cond { color: var(--c); font-weight: 500; }
+.ops { display: grid; gap: 1.4mm 4mm; margin-left: 11mm; }
+.ops.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ops.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ops.c1 { grid-template-columns: minmax(0, 1fr); }
+.op { display: flex; align-items: flex-start; gap: 2mm; font-size: 9pt; }
+.bub { flex: none; display: inline-block; width: 4.2mm; height: 4.2mm; border: 1.3px solid var(--ink); border-radius: 50%; background: var(--white); }
+.bub.sq { border-radius: .6mm; }
+.bub.on { background: var(--ink); }
+.mx { width: calc(100% - 11mm); margin-left: 11mm; border-collapse: collapse; font-size: 8.5pt; }
+.mx th { font-weight: 500; color: var(--ink); padding: 1mm .8mm; text-align: center; vertical-align: bottom; border-bottom: 1.5px solid var(--c); width: 13mm; }
+.mx th:first-child { width: auto; }
+.mx th b { display: block; font-size: 9pt; } .mx th small { display: block; font-size: 6.8pt; color: var(--muted); line-height: 1.15; }
+.mx td { padding: 1.3mm .8mm; border-bottom: 1px solid #E3E8EF; }
+.mx tr:nth-child(even) td { background: #F5F7FA; }
+.mx td.c { text-align: center; }
+.mx .fn { color: var(--muted); }
+.ln { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2mm; align-items: end; margin: 2mm 0 0 11mm; height: 7mm; }
+.ln span { border-bottom: 1px solid var(--ink-2); height: 100%; }
+.fin { margin-top: 5mm; text-align: center; font: 600 10pt var(--f-display); color: var(--ink); }
+@media print { body { background: var(--white); } .bar { display: none; } .copy { width: auto; margin: 0; padding: 0; box-shadow: none; } .copy + .copy { break-before: page; } }
+@media (max-width: 40rem) { .copy { padding: 5mm; margin: 0; } .lh { grid-template-columns: 12mm minmax(0, 1fr); } .id { grid-column: 1 / -1; } .ops.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style></head><body>
+<div class="bar"><span>${n} ${n === 1 ? 'copia' : 'copias'}. Para el PDF elige «Guardar como PDF» en la ventana de impresión (tamaño A4 o Carta, escala 100 %).</span><button onclick="print()">Imprimir o guardar PDF</button></div>
+${copiasHtml}
+</body></html>`;
+  return doc;
+}
 function paperHtml(inst) {
   let n = 0;
   const secs = inst.secciones.map(s => `<h2 style="font-size:var(--text-md);margin-top:1.25rem" class="rule-firm">${h(s.titulo)}</h2>${s.nota ? `<p class="small muted">${h(s.nota)}</p>` : ''}` + s.preguntas.map(q => {
@@ -2075,7 +2326,21 @@ function paperHtml(inst) {
 async function pPapel(main, rest) {
   const list = await loadInstrumentos(); const it = list.find(i => i.id === decodeURIComponent(rest[0] || ''));
   if (!it) { main.innerHTML = head('Versión en papel') + errorBox(new Error('Instrumento no encontrado.')); return; }
-  main.innerHTML = head('Versión en papel', 'Imprime o guarda como PDF. El mismo orden de preguntas permite traspasar luego las hojas escaneadas.', `<button class="btn btn--primary" onclick="print()">Imprimir</button><a class="btn" href="#/panel/instrumentos">Volver</a>`) + `<div class="paper-doc">${paperHtml(it.instrumento)}</div>`;
+  const inst = it.instrumento;
+  main.innerHTML = head('Versión en papel', 'Con la insignia del colegio, el código del instrumento y un folio por persona. Imprímela o guárdala como PDF; después sube las hojas escaneadas en «Cargar respuestas» y se reconocen solas.', `<a class="btn" href="#/panel/instrumentos">Volver</a>`) + `
+    <section class="well stack">
+      <div class="grid-2"><div><label class="f" for="pp-n">Cantidad de copias</label><input id="pp-n" type="number" min="1" max="200" value="1"><p class="small muted">Cada copia empieza en una hoja nueva con su propio folio.</p></div>
+        <div><label class="f" for="pp-d">Primer folio</label><input id="pp-d" type="number" min="1" value="1"><p class="small muted">Si ya imprimiste antes, sigue la numeración (por ejemplo 31).</p></div></div>
+      <label class="row small"><input type="checkbox" id="pp-f" checked> Imprimir el número de folio (si no, queda un espacio en blanco para escribirlo)</label>
+      <div class="row"><button class="btn btn--primary" id="pp-go">Imprimir o descargar PDF</button><a class="btn" href="#/panel/cargar?i=${encodeURIComponent(it.id)}">Cargar hojas escaneadas</a></div>
+    </section>
+    <h2 style="font-size:var(--text-lg);margin:1.5rem 0 .75rem">Vista previa</h2>
+    <iframe id="pp-prev" class="pdf-frame" style="height:80vh;background:var(--color-paper)" title="Vista previa de la encuesta en papel"></iframe>`;
+  const opts = () => ({ copias: $('#pp-n').value, desde: $('#pp-d').value, folios: $('#pp-f').checked });
+  const prev = async () => { const o = opts(); $('#pp-prev').srcdoc = await paperDocHtml(inst, Object.assign({}, o, { copias: 1 })); };
+  ['#pp-d', '#pp-f'].forEach(s => $(s).onchange = prev);
+  $('#pp-go').onclick = () => paperDoc(inst, opts());
+  prev();
 }
 async function pAfiche(main, rest, params) {
   const list = await loadInstrumentos(); const it = list.find(i => i.id === decodeURIComponent(rest[0] || ''));
@@ -2665,10 +2930,22 @@ async function pBiblioteca(main) {
   const sub = 'Informes DIA, Reglamento Interno, normativa vigente y planes. Se usan para contrastar los resultados de las encuestas en el análisis integral.';
   main.innerHTML = head('Biblioteca de documentos', sub) + loading();
   let list; try { list = (await api('listDocs')).documentos || []; } catch (e) { main.innerHTML = head('Biblioteca de documentos', sub) + errorBox(e); return; }
-  const grupos = Object.keys(TIPO_DOC).map(t => [t, list.filter(d => d.tipo === t)]).filter(g => g[1].length);
+  const DESC = { dia: 'Resultados del Diagnóstico Integral de Aprendizajes por curso: dimensiones y preguntas con su % de respuestas favorables.', rie: 'Reglamento Interno Escolar vigente: normas, faltas, medidas y procedimientos.', norma: 'Leyes, decretos y circulares (Superintendencia, Mineduc) que rigen la convivencia.', plan: 'Plan de Gestión de la Convivencia y sus actualizaciones.', protocolo: 'Protocolos de actuación ante situaciones específicas.', otro: 'Otros documentos de apoyo.' };
+  const ICO = { dia: ICON.chart, rie: ICON.book, norma: ICON.scale, plan: ICON.calendar, protocolo: ICON.form, otro: ICON.doc };
+  const card = (d) => {
+    const facts = d.tipo === 'dia' ? [d.curso, d.periodo, d.anio, d.datos && d.datos.n ? d.datos.n + ' estudiantes' : '', d.datos && d.datos.preguntas ? d.datos.preguntas.length + ' preguntas' : ''] : [d.caracteres ? fmtNum(d.caracteres / 1000, 0) + ' mil caracteres' : '', d.conPdf ? 'PDF original' : 'Solo texto'];
+    return `<article class="doc-card" id="c-${h(d.id)}"><h3>${h(d.titulo)}</h3>${d.detalle ? `<p class="dmeta">${h(d.detalle)}</p>` : ''}
+      <div class="dfacts">${facts.filter(Boolean).map(x => `<span>${h(x)}</span>`).join('')}</div>
+      <p class="dmeta">Subido el ${fmtFecha(d.fecha)}${d.usuario ? ' por ' + h(d.usuario) : ''}</p>
+      <div class="row">${d.conPdf ? `<button class="btn btn--sm btn--primary" data-pdf="${h(d.id)}">Ver PDF</button>` : ''}<button class="btn btn--sm" data-ver="${h(d.id)}">${d.tipo === 'dia' ? 'Ver gráficos' : 'Ver texto'}</button><button class="btn btn--sm btn--danger" data-del="${h(d.id)}">Eliminar</button></div></article>`;
+  };
   main.innerHTML = head('Biblioteca de documentos', sub) + `
     <div class="kpis">${['dia', 'rie', 'norma', 'plan'].map(t => `<div class="kpi kpi--${t}"><b>${list.filter(d => d.tipo === t).length}</b><span>${{ dia: 'Informes DIA', rie: 'Reglamento Interno', norma: 'Normas vigentes', plan: 'Planes de convivencia' }[t]}</span></div>`).join('')}</div>
-    <section class="well stack" style="margin-top:1.5rem"><h2 style="font-size:var(--text-lg)">Subir documentos</h2>
+    <div style="margin-top:1.5rem">${Object.keys(TIPO_DOC).map(t => { const ds = list.filter(d => d.tipo === t); if (!ds.length && (t === 'protocolo' || t === 'otro')) return '';
+      return `<details class="shelf shelf--${t}" data-shelf="${t}" ${ds.length && list.length <= 4 ? 'open' : ''}><summary><span class="shelf-ic">${ICO[t]}</span><span class="shelf-t"><b>${TIPO_DOC[t]}</b><span>${DESC[t]}</span></span><span class="shelf-n"><b>${ds.length}</b><i aria-hidden="true"></i></span></summary>
+        <div class="shelf-body">${ds.length ? `<div class="docs">${ds.map(card).join('')}</div><div class="doc-panel" hidden></div>` : `<p class="small muted">Aún no hay documentos de este tipo. Súbelos más abajo.</p>`}</div></details>`; }).join('')}</div>
+    <details class="shelf shelf--up" style="margin-top:1.5rem" ${list.length ? '' : 'open'}><summary><span class="shelf-ic">${ICON.plus}</span><span class="shelf-t"><b>Subir documentos</b><span>PDF o TXT; los informes DIA se reconocen solos.</span></span><span class="shelf-n"><i aria-hidden="true"></i></span></summary>
+    <section class="shelf-body stack">
       <form id="df" class="stack">
         <div class="grid-2"><div><label class="f" for="dt">Tipo de documento</label><select id="dt"><option value="auto">Detectar solo (los informes DIA se reconocen)</option>${Object.entries(TIPO_DOC).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
           <div><label class="f" for="dfile">Archivos PDF o TXT (puedes elegir varios)</label><input id="dfile" type="file" accept="application/pdf,.pdf,.txt,text/plain" multiple required></div></div>
@@ -2678,17 +2955,35 @@ async function pBiblioteca(main) {
         <div id="dprev" class="stack"></div>
         <div class="row"><button class="btn btn--primary">Leer y guardar</button><span class="small muted" id="dst"></span></div>
       </form>
-      <p class="small muted">El texto se lee en tu navegador. Los PDF escaneados como imagen no traen texto: guárdalos antes con reconocimiento de texto (OCR). Para Word, usa «Guardar como PDF».</p></section>
-    <div class="stack-lg" style="margin-top:2rem">${grupos.length ? grupos.map(([t, ds]) => `<section><h2 style="font-size:var(--text-lg)" class="rule-firm">${TIPO_DOC[t]} <span class="muted small">(${ds.length})</span></h2>
-      <div class="sheet sheet--tight table-scroll"><table><tbody>${ds.map(d => `<tr><td><b>${h(d.titulo)}</b><div class="small muted">${[d.curso && 'Curso ' + d.curso, d.periodo, d.anio, d.detalle].filter(Boolean).map(h).join(', ')}</div></td><td class="small muted num">${t === 'dia' ? (d.datos && d.datos.preguntas ? d.datos.preguntas.length + ' preguntas' : '') : fmtNum((d.caracteres || 0) / 1000, 0) + ' mil caracteres'}</td><td class="small muted">${fmtFecha(d.fecha)}</td><td><div class="row"><button class="btn btn--sm" data-ver="${h(d.id)}">Ver</button><button class="btn btn--sm btn--danger" data-del="${h(d.id)}">Eliminar</button></div></td></tr><tr class="doc-view" id="v-${h(d.id)}" hidden><td colspan="4"></td></tr>`).join('')}</tbody></table></div></section>`).join('')
-      : '<div class="empty"><h3>La biblioteca está vacía</h3><p>Sube los informes DIA de cada curso, el Reglamento Interno y la normativa vigente para que el análisis integral los contraste.</p></div>'}</div>`;
+      <p class="small muted">El texto se lee en tu navegador. Los PDF escaneados como imagen no traen texto: guárdalos antes con reconocimiento de texto (OCR). Para Word, usa «Guardar como PDF».</p></section></details>
+    ${list.length ? '' : '<div class="empty" style="margin-top:1.5rem"><h3>La biblioteca está vacía</h3><p>Sube los informes DIA de cada curso, el Reglamento Interno y la normativa vigente para que el análisis integral los contraste.</p></div>'}`;
+  // Visor dentro del estante: PDF original, gráficos del DIA o texto leído
+  const abrir = (d, modo, html) => {
+    const shelf = $(`[data-shelf="${d.tipo}"]`); const panel = $('.doc-panel', shelf);
+    $$('.doc-card', shelf).forEach(c => c.classList.toggle('is-open', c.id === 'c-' + d.id));
+    if (panel.dataset.k === d.id + modo && !panel.hidden) { panel.hidden = true; panel.dataset.k = ''; $('#c-' + CSS.escape(d.id)).classList.remove('is-open'); return null; }
+    panel.hidden = false; panel.dataset.k = d.id + modo;
+    panel.innerHTML = `<div class="doc-panel-h"><b>${h(d.titulo)}</b><div class="row" data-acc></div><button class="btn btn--sm" data-cerrar>Cerrar</button></div><div data-cont>${html}</div>`;
+    $('[data-cerrar]', panel).onclick = () => { panel.hidden = true; panel.dataset.k = ''; $$('.doc-card', shelf).forEach(c => c.classList.remove('is-open')); };
+    panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    return panel;
+  };
   $$('[data-ver]').forEach(b => b.onclick = async () => {
-    const d = list.find(x => x.id === b.dataset.ver); const row = $('#v-' + CSS.escape(d.id)); const cell = $('td', row);
-    if (!row.hidden) { row.hidden = true; return; }
-    row.hidden = false;
-    if (d.tipo === 'dia' && d.datos) { cell.innerHTML = diaCharts(d) + `<details class="disc"><summary>Todas las preguntas</summary><div class="disc-body table-scroll"><table><thead><tr><th>N°</th><th>Pregunta</th><th>Dimensión</th><th class="num">% RF</th><th class="num">% RNF</th><th class="num">% Nulo</th></tr></thead><tbody>${(d.datos.preguntas || []).map(p => `<tr><td class="num">${p.n}</td><td>${h(p.texto)}</td><td class="small muted">${h(p.dimension)}</td><td class="num">${fmtNum(p.rf, 1)}</td><td class="num">${fmtNum(p.rnf, 1)}</td><td class="num">${fmtNum(p.nulo, 1)}</td></tr>`).join('')}</tbody></table></div></details>`; return; }
-    cell.innerHTML = '<div class="skeleton w-80"></div>';
-    try { const t = (await api('getDocText', { id: d.id })).texto || ''; cell.innerHTML = `<pre class="doc-text">${h(t.slice(0, 6000))}${t.length > 6000 ? '\n\n[…] ' + fmtNum(t.length / 1000, 0) + ' mil caracteres en total' : ''}</pre>`; } catch (e) { cell.innerHTML = errorBox(e); }
+    const d = list.find(x => x.id === b.dataset.ver);
+    if (d.tipo === 'dia' && d.datos) { abrir(d, 'v', diaCharts(d) + `<details class="disc"><summary>Todas las preguntas</summary><div class="disc-body table-scroll"><table><thead><tr><th>N°</th><th>Pregunta</th><th>Dimensión</th><th class="num">% RF</th><th class="num">% RNF</th><th class="num">% Nulo</th></tr></thead><tbody>${(d.datos.preguntas || []).map(p => `<tr><td class="num">${p.n}</td><td>${h(p.texto)}</td><td class="small muted">${h(p.dimension)}</td><td class="num">${fmtNum(p.rf, 1)}</td><td class="num">${fmtNum(p.rnf, 1)}</td><td class="num">${fmtNum(p.nulo, 1)}</td></tr>`).join('')}</tbody></table></div></details>`); return; }
+    const panel = abrir(d, 'v', '<div class="skeleton w-80"></div>'); if (!panel) return;
+    try { const t = (await api('getDocText', { id: d.id })).texto || ''; $('[data-cont]', panel).innerHTML = `<pre class="doc-text" style="max-height:70vh">${h(t)}</pre>`; } catch (e) { $('[data-cont]', panel).innerHTML = errorBox(e); }
+  });
+  $$('[data-pdf]').forEach(b => b.onclick = async () => {
+    const d = list.find(x => x.id === b.dataset.pdf);
+    const panel = abrir(d, 'p', '<div class="skeleton w-80"></div><p class="small muted">Trayendo el PDF desde Drive…</p>'); if (!panel) return;
+    try {
+      const r = await api('getDocFile', { id: d.id });
+      const bin = atob(r.b64); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([u8], { type: r.mime || 'application/pdf' }));
+      $('[data-acc]', panel).innerHTML = `<a class="btn btn--sm" href="${url}" target="_blank" rel="noopener">Abrir en pestaña nueva</a><a class="btn btn--sm" href="${url}" download="${h(r.nombre || d.titulo + '.pdf')}">Descargar</a>${r.url ? `<a class="btn btn--sm" href="${h(r.url)}" target="_blank" rel="noopener">Abrir en Drive</a>` : ''}`;
+      $('[data-cont]', panel).innerHTML = `<iframe class="pdf-frame" src="${url}" title="PDF: ${h(d.titulo)}"></iframe>`;
+    } catch (e) { $('[data-cont]', panel).innerHTML = errorBox(e); }
   });
   $$('[data-del]').forEach(b => b.onclick = async () => { const d = list.find(x => x.id === b.dataset.del); if (!confirm(`¿Eliminar «${d.titulo}» de la biblioteca? Los análisis ya guardados no cambian.`)) return; busy(b, true); try { await api('deleteDoc', { id: d.id }); toast('Documento eliminado.'); pBiblioteca(main); } catch (e) { toast(e.message, true); busy(b, false); } });
   $('#dfile').onchange = () => { $('#dprev').innerHTML = ''; };
