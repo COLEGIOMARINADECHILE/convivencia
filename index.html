@@ -369,6 +369,11 @@ tbody tr.is-now td:first-child { box-shadow: inset 3px 0 0 var(--color-accent); 
 .btn--google { width: 100%; background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
 .or { display: flex; align-items: center; gap: var(--space-sm); margin: var(--space-lg) 0; color: var(--color-muted); font-size: var(--text-sm); }
 .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--color-rule); }
+.mail-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill); background: var(--color-sheet); overflow: hidden; }
+.mail-in:focus-within { outline: 2px solid var(--color-focus); border-color: var(--color-focus); }
+.mail-in input { border: 0 !important; border-radius: 0; min-width: 0; outline: none !important; }
+.mail-in span { display: grid; place-items: center; padding: 0 var(--space-md); background: var(--color-paper); color: var(--color-muted); font-size: var(--text-sm); border-left: 1px solid var(--color-rule); white-space: nowrap; }
+@media (max-width: 24rem) { .mail-in span { padding: 0 var(--space-xs); font-size: var(--text-xs); } }
 .code-in { font-size: var(--text-xl) !important; letter-spacing: .4em; text-align: center; }
 .login-pw { margin-top: var(--space-lg); }
 .pw { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs); align-items: center; }
@@ -920,7 +925,7 @@ const Demo = {
     const d = JSON.parse(localStorage.getItem('pgce.demo.db') || 'null') || { usuarios: [], instrumentos: [], respuestas: [], claves: [], alertas: {}, informes: [], settings: {} };
     d.imagenes = d.imagenes || []; d.actividades = d.actividades || []; d.mensajes = d.mensajes || []; d.comunidad = d.comunidad || [];
     // Administrador inicial, igual que en el servidor: Leandro Bascuñán con clave provisoria «Marina»
-    if (!d.usuarios.length) d.usuarios.push({ id: 'adm', usuario: 'leandro.bascunan', nombre: 'Leandro Bascuñán', rol: 'admin', pw: 'Marina', activo: true, cambiar: true, confidencial: true });
+    if (!d.usuarios.length) d.usuarios.push({ id: 'adm', usuario: 'leandro.bascunan', nombre: 'Leandro Bascuñán', rol: 'admin', pw: 'Marina', activo: true, cambiar: true, confidencial: true, correo: 'leandro.bascunan@andaliensur.cl' });
     return d;
   },
   save(db) { localStorage.setItem('pgce.demo.db', JSON.stringify(db)); },
@@ -944,7 +949,7 @@ const Demo = {
     switch (b.action) {
       case 'ping': return out({ version: 'demo' });
       case 'setupStatus': return out({ necesitaAdmin: false });
-      case 'login': { const t = plano(b.usuario); const c = db.usuarios.filter(x => plano(x.usuario) === t || plano(x.nombre) === t || (x.correo && plano(x.correo) === t)); const u = c.length === 1 ? c[0] : null; if (u && !u.pw) throw new Error('Esta cuenta no tiene contraseña: entra con tu correo y «Enviarme un código».'); if (!u || u.pw !== b.password || !u.activo) throw new Error('Usuario o contraseña incorrectos.'); u.token = this.uid(); return out({ token: u.token, usuario: pub(u) }); }
+      case 'login': { const t = plano(b.usuario); const t2 = t.includes('@') ? t : t + '@andaliensur.cl'; const c = db.usuarios.filter(x => plano(x.usuario) === t || plano(x.nombre) === t || (x.correo && (plano(x.correo) === t || plano(x.correo) === t2))); const u = c.length === 1 ? c[0] : null; if (u && !u.pw) throw new Error('Esta cuenta no tiene contraseña: entra con tu correo y «Enviarme un código».'); if (!u || u.pw !== b.password || !u.activo) throw new Error('Usuario o contraseña incorrectos.'); u.token = this.uid(); return out({ token: u.token, usuario: pub(u) }); }
       case 'logout': return out();
       case 'me': need('digitador'); return out({ usuario: pub(me) });
       case 'changePassword': { need('digitador'); if (b.actual !== me.pw) throw new Error('La contraseña actual no es correcta.'); const n = String(b.nueva || ''); if (n.length < 8) throw new Error('La contraseña debe tener al menos 8 caracteres.'); if (plano(n) === 'marina' || n === b.actual) throw new Error('Elige una contraseña distinta de la actual.'); me.pw = n; me.cambiar = false; me.token = this.uid(); return out({ token: me.token, usuario: pub(me) }); }
@@ -1590,9 +1595,9 @@ async function viewLogin(params) {
   const box = $('#login-box'); if (!box) return;
   box.innerHTML = `
     <div class="stack">
-      <p class="login-lead">Entra con tu correo institucional <b>@${h(dom[0])}</b>. Te enviamos un código, sin contraseña.</p>
+      <p class="login-lead">Entra con tu correo institucional. Te enviamos un código, sin contraseña.</p>
       <form id="fc" class="stack" novalidate>
-        <div class="field"><label class="f" for="ce-mail">Tu correo</label><input id="ce-mail" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="nombre.apellido@${h(dom[0])}"></div>
+        <div class="field"><label class="f" for="ce-mail">Tu correo</label><div class="mail-in"><input id="ce-mail" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nombre.apellido" aria-describedby="ce-dom"><span id="ce-dom">@${h(dom[0])}</span></div></div>
         <button class="btn btn--primary btn--lg" style="width:100%">Enviarme un código</button>
       </form>
       <form id="fk" class="stack" novalidate hidden>
@@ -1606,7 +1611,7 @@ async function viewLogin(params) {
       : (IN_GAS && st.googleClientId && externo ? `<p class="or">o</p><a class="btn btn--lg btn--google" href="${h(externo)}" target="_top">Ingresar con Google</a>` : '')}
     <details class="disc login-pw"><summary>Ingresar con usuario y contraseña</summary><div class="disc-body">
     <form id="f" class="stack">
-      <div class="field"><label class="f" for="u">Usuario, correo o nombre completo</label><input id="u" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <div class="field"><label class="f" for="u">Usuario o correo (sin @andaliensur.cl)</label><input id="u" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false"></div>
       <div class="field"><label class="f" for="p">Contraseña</label><div class="pw"><input id="p" type="password" required autocomplete="current-password"><button type="button" class="btn btn--quiet btn--sm" id="p-ver" aria-pressed="false">Mostrar</button></div></div>
       <button class="btn btn--primary" style="width:100%">Ingresar</button>
       <p class="small muted">Si es tu primer ingreso con contraseña provisoria, te pediremos cambiarla.</p>
@@ -1614,7 +1619,8 @@ async function viewLogin(params) {
     <p class="small muted" style="margin-top:1rem">Las cuentas las crea el administrador del equipo de convivencia.</p>`;
   let correo = '';
   const pedir = async (btn) => {
-    correo = $('#ce-mail').value.trim().toLowerCase();
+    correo = $('#ce-mail').value.trim().toLowerCase().replace(/\s+/g, '');
+    if (correo && !correo.includes('@')) correo += '@' + dom[0];
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(correo)) { $('#ce-mail').setAttribute('aria-invalid', 'true'); $('#ce-mail').focus(); return toast('Escribe tu correo institucional.', true); }
     $('#ce-mail').removeAttribute('aria-invalid'); busy(btn, true, 'Enviando...');
     try {
