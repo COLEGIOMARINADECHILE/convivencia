@@ -2954,7 +2954,7 @@ async function pApi(main) {
   main.innerHTML = head('Claves API', 'Varias claves de IA: si una falla o se agota, la plataforma usa la siguiente por prioridad.') + loading();
   let list; try { list = (await api('listKeys')).claves || []; } catch (e) { main.innerHTML = head('Claves API') + errorBox(e); return; }
   const PROV = { groq: 'Groq (gratuita)', gemini: 'Gemini (Google, tiene opción gratuita)', anthropic: 'Claude (Anthropic)', openai: 'OpenAI' };
-  const MODEL = { anthropic: 'claude-opus-5-5', gemini: 'gemini-2.5-flash', openai: 'gpt-4.1', groq: 'llama-3.3-70b-versatile' };
+  const MODEL = { anthropic: 'claude-opus-5-5', gemini: 'gemini-2.5-flash', openai: 'gpt-4.1', groq: 'auto' };
   list.sort((a, b) => a.prioridad - b.prioridad);
   main.innerHTML = head('Claves API', 'Varias claves de IA: si una falla o se agota, la plataforma usa la siguiente por prioridad.') + `
     ${list.length ? `<div class="sheet sheet--tight table-scroll"><table><thead><tr><th class="num">Prioridad</th><th>Etiqueta</th><th>Proveedor</th><th>Modelo</th><th>Clave</th><th>Estado</th><th></th></tr></thead><tbody>
@@ -2972,7 +2972,7 @@ async function pApi(main) {
         <p class="small muted">La clave se guarda en la hoja privada del Apps Script y nunca vuelve a mostrarse completa. Groq: console.groq.com › API Keys. Gemini: aistudio.google.com › Get API key. Claude: console.anthropic.com. OpenAI: platform.openai.com.</p>
         <div class="row"><button class="btn btn--primary">Guardar clave</button></div></form></section>`;
   const AYUDA = {
-    groq: '<b>Groq gratuita:</b> sirve para informes y análisis, pero no lee PDF (traspasar hojas escaneadas usa la siguiente clave) y acepta poco texto por consulta. Con RIE o normativa extensa, el análisis integral usa extractos seleccionados. Para documentos largos conviene sumar una clave gratuita de Gemini como respaldo.',
+    groq: '<b>Groq gratuita:</b> deja el modelo en «auto»: la plataforma elige uno disponible para tu clave y se cambia solo si Groq retira un modelo. Sirve para informes y análisis, pero no lee PDF (traspasar hojas escaneadas usa la siguiente clave) y acepta poco texto por consulta. Con RIE o normativa extensa, el análisis integral usa extractos seleccionados. Para documentos largos conviene sumar una clave gratuita de Gemini como respaldo.',
     gemini: '<b>Gemini:</b> lee PDF y textos largos (RIE completo). Tiene una cuota gratuita en aistudio.google.com.',
     anthropic: '<b>Claude:</b> la más rigurosa para análisis normativo; lee PDF y documentos extensos. De pago.',
     openai: '<b>OpenAI:</b> lee PDF y textos largos. De pago.'
@@ -2989,7 +2989,7 @@ async function pApi(main) {
     if (b.dataset.k === 'del' && !confirm(`¿Eliminar la clave «${k.etiqueta}»?`)) return;
     busy(b, true);
     try {
-      if (b.dataset.k === 'test') { const r = await api('testKey', { id }); toast(`Respondió en ${(r.ms / 1000).toFixed(1)} s: ${r.respuesta}`); }
+      if (b.dataset.k === 'test') { const r = await api('testKey', { id }); toast(`Funciona${r.modelo ? ' con el modelo ' + r.modelo : ''}. Respondió en ${(r.ms / 1000).toFixed(1)} s: ${r.respuesta}`); }
       if (b.dataset.k === 'tog') await api('saveKey', { clave: { id, proveedor: k.proveedor, activo: !k.activo } });
       if (b.dataset.k === 'del') await api('deleteKey', { id });
       pApi(main);
