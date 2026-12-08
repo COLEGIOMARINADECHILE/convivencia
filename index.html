@@ -190,7 +190,10 @@ tbody tr.is-now td:first-child { box-shadow: inset 3px 0 0 var(--color-accent); 
 .hero2 .slides { position: absolute; inset: 0; z-index: -3; }
 .hero2 .slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity 1.4s var(--ease), transform 7s linear; }
 .hero2 .slides img.is-on { opacity: 1; transform: scale(1); }
-.hero2::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(100deg, rgba(6, 16, 42, .94) 0%, rgba(6, 16, 42, .78) 42%, rgba(13, 58, 114, .35) 100%); }
+.hero2::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(100deg, rgba(6, 16, 42, .80) 0%, rgba(6, 16, 42, .55) 45%, rgba(13, 58, 114, .12) 100%); }
+.hero2.no-img::before { background: linear-gradient(100deg, rgba(6, 16, 42, .94) 0%, rgba(6, 16, 42, .78) 42%, rgba(13, 58, 114, .35) 100%); }
+.hero2:not(.no-img) .blob { opacity: .18; }
+.hero2 h1, .hero2 .lead { text-shadow: 0 2px 18px rgba(6, 16, 42, .55); }
 .hero2 .blob { position: absolute; border-radius: 50%; z-index: -1; filter: blur(2px); opacity: .9; pointer-events: none; }
 .hero2 .blob.b1 { width: 22rem; height: 22rem; right: -6rem; top: -7rem; background: radial-gradient(circle at 35% 35%, var(--c-sun), transparent 68%); opacity: .55; }
 .hero2 .blob.b2 { width: 16rem; height: 16rem; right: 18%; bottom: -8rem; background: radial-gradient(circle at 50% 50%, var(--c-coral), transparent 68%); opacity: .45; }
@@ -295,6 +298,46 @@ tbody tr.is-now td:first-child { box-shadow: inset 3px 0 0 var(--color-accent); 
 .cta h2 { color: var(--color-white); font-size: var(--text-xl); }
 .cta p { color: var(--color-white-80); margin-top: var(--space-xs); }
 
+/* actividades */
+.acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--space-lg); }
+.act { position: relative; display: flex; flex-direction: column; background: var(--color-sheet); border-radius: var(--radius-card); box-shadow: var(--shadow-sm); overflow: hidden; text-decoration: none; color: var(--color-ink-2); transition: box-shadow var(--dur-short) var(--ease), transform var(--dur-short) var(--ease); }
+.act:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.act:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.act .pic { aspect-ratio: 16 / 10; background: var(--color-paper-2); overflow: hidden; }
+.act .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.act:hover .pic img { transform: scale(1.05); }
+.act .n { position: absolute; top: var(--space-sm); right: var(--space-sm); background: var(--color-sheet); color: var(--color-ink); font: 600 var(--text-xs)/1 var(--font-body); padding: .4rem .6rem; border-radius: var(--radius-pill); box-shadow: var(--shadow-sm); }
+.act .body { padding: var(--space-md) var(--space-lg) var(--space-lg); display: grid; gap: var(--space-2xs); border-top: 4px solid var(--c-teal); }
+.act:nth-child(4n+2) .body { border-top-color: var(--c-coral); } .act:nth-child(4n+3) .body { border-top-color: var(--c-violet); } .act:nth-child(4n+4) .body { border-top-color: var(--c-sun); }
+.act h3 { font-size: var(--text-md); }
+.act .when { font-size: var(--text-sm); color: var(--color-muted); }
+.sub-h { font-size: var(--text-lg); margin: var(--space-2xl) 0 var(--space-md); }
+.act-hero { background: linear-gradient(120deg, var(--color-navy-deep), var(--color-navy-mid)); color: var(--color-white); padding-block: var(--space-2xl); }
+.act-hero h1 { color: var(--color-white); font-size: var(--text-2xl); }
+.act-hero p { color: var(--color-white-80); margin-top: var(--space-xs); max-width: 60ch; }
+.act-hero a { color: var(--color-white); }
+
+/* contacto */
+.contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
+.contact-side { background: linear-gradient(140deg, var(--c-teal) 0%, var(--c-sky) 60%, var(--c-violet) 100%); color: var(--color-white); border-radius: var(--radius-card); padding: var(--space-xl); box-shadow: var(--shadow-md); }
+.contact-side h2 { color: var(--color-white); font-size: var(--text-xl); }
+.contact-side p, .contact-side li { color: var(--color-white-80); font-size: var(--text-sm); }
+.contact-side ul { padding-left: 1.1rem; margin: var(--space-md) 0 0; display: grid; gap: var(--space-xs); }
+.contact-side .help { margin-top: var(--space-lg); padding: var(--space-md); border-radius: var(--radius-pill); background: var(--color-white-10); border: 1px solid var(--color-white-20); }
+.contact-side .help b { color: var(--color-white); }
+.contact-form { background: var(--color-sheet); border-radius: var(--radius-card); box-shadow: var(--shadow-md); padding: var(--space-xl); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); border: 0; padding: 0; margin: 0; }
+.chips legend { padding: 0; margin-bottom: var(--space-xs); }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 var(--space-md); border: 1px solid var(--color-rule); border-radius: 999px; font-size: var(--text-sm); cursor: pointer; background: var(--color-sheet); color: var(--color-ink-2); transition: background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease); }
+.chip span:hover { border-color: var(--color-accent); }
+.chip input:checked + span { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.chip input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.chip.prio input:checked + span { background: var(--c-coral-ink); border-color: var(--c-coral-ink); }
+.done-box { text-align: center; padding: var(--space-xl) var(--space-md); }
+.done-box .folio { display: inline-block; margin-top: var(--space-sm); font: 600 var(--text-xl)/1 var(--font-outlier); color: var(--color-accent); letter-spacing: .05em; }
+
 .foot { background: var(--color-ink); color: var(--color-white-80); font-size: var(--text-sm); }
 .foot .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-lg); align-items: center; padding-block: var(--space-2xl); }
 .foot img { width: 3.5rem; }
@@ -307,7 +350,7 @@ tbody tr.is-now td:first-child { box-shadow: inset 3px 0 0 var(--color-accent); 
   .hero2 .hero-badge { display: none; }
   .quick .grid, .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 10rem; }
-  .cta { grid-template-columns: minmax(0, 1fr); }
+  .cta, .contact { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {
   .quick .grid, .goal-grid, .gallery-empty { grid-template-columns: minmax(0, 1fr); }
@@ -460,6 +503,15 @@ details.disc > .disc-body { padding-bottom: var(--space-lg); }
 @keyframes shimmer { to { background-position: -200% 0; } }
 .empty { padding: var(--space-2xl) var(--space-lg); background: var(--color-sheet); border: 2px dashed var(--color-paper-3); border-radius: var(--radius-card); }
 .empty h3 { font-size: var(--text-md); margin-bottom: var(--space-xs); }
+.ev .ev-head { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-md); align-items: center; margin-bottom: var(--space-lg); }
+.ev .ev-head img { width: 4rem; }
+.ev-data th { width: 30%; color: var(--color-ink); vertical-align: top; }
+.ev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-lg); }
+.ev-grid figure { margin: 0; break-inside: avoid; }
+.ev-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-paper-2); border-radius: var(--radius-pill); }
+.ev-grid figcaption { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-2xs); }
+.ev-sign { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl); margin: var(--space-3xl) 0 var(--space-md); }
+.ev-sign div { border-top: 1px solid var(--color-ink); padding-top: var(--space-xs); text-align: center; font-size: var(--text-sm); }
 .img-admin { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
 .img-item { background: var(--color-sheet); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-sm); overflow: hidden; min-width: 0; }
 .img-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-paper-2); }
@@ -796,50 +848,85 @@ function setSession(r) { S.token = r.token; S.user = r.usuario; localStorage.set
 
 /* Modo demostración: todo queda en este navegador, sin IA. Sirve para conocer la plataforma antes de publicar el backend. */
 const Demo = {
-  db() { return JSON.parse(localStorage.getItem('pgce.demo.db') || 'null') || { usuarios: [], instrumentos: [], respuestas: [], claves: [], alertas: {}, informes: [], settings: {} }; },
+  db() {
+    const d = JSON.parse(localStorage.getItem('pgce.demo.db') || 'null') || { usuarios: [], instrumentos: [], respuestas: [], claves: [], alertas: {}, informes: [], settings: {} };
+    d.imagenes = d.imagenes || []; d.actividades = d.actividades || []; d.mensajes = d.mensajes || []; d.comunidad = d.comunidad || [];
+    // Administrador inicial, igual que en el servidor: Leandro Bascuñán con clave provisoria «Marina»
+    if (!d.usuarios.length) d.usuarios.push({ id: 'adm', usuario: 'leandro.bascunan', nombre: 'Leandro Bascuñán', rol: 'admin', pw: 'Marina', activo: true, cambiar: true, confidencial: true });
+    return d;
+  },
   save(db) { localStorage.setItem('pgce.demo.db', JSON.stringify(db)); },
   uid() { return Math.random().toString(36).slice(2) + Date.now().toString(36); },
   async run(b) {
     await new Promise(r => setTimeout(r, 150));
-    const db = this.db(); const me = db.usuarios.find(u => u.token === b.token);
-    const need = (rol) => { if (!me) throw new Error('Sesión no iniciada.'); if (ROLES[me.rol] < ROLES[rol]) throw new Error('Tu perfil no tiene permiso para esta acción.'); };
+    const db = this.db(); const me = db.usuarios.find(u => u.token && u.token === b.token);
+    const conf = (u) => u.rol === 'admin' || !!u.confidencial;
+    const need = (rol, c) => {
+      if (!me) throw new Error('Sesión no iniciada.');
+      if (ROLES[me.rol] < ROLES[rol]) throw new Error('Tu perfil no tiene permiso para esta acción.');
+      if (me.cambiar && !['changePassword', 'me', 'logout'].includes(b.action)) throw new Error('Debes cambiar tu contraseña antes de continuar.');
+      if (c && !conf(me)) throw new Error('Esta información es confidencial: solo la ve el equipo de convivencia.');
+    };
     const out = (o = {}) => { this.save(db); return Object.assign({ ok: true }, o); };
-    const pub = u => ({ id: u.id, usuario: u.usuario, nombre: u.nombre, rol: u.rol });
+    const pub = u => ({ id: u.id, usuario: u.usuario, nombre: u.nombre, rol: u.rol, cambiar: !!u.cambiar, confidencial: conf(u) });
+    const plano = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+    const instConf = (id) => { const i = db.instrumentos.find(x => x.id === id); return i && i.instrumento.confidencial; };
+    const pubActs = new Set(db.actividades.filter(a => a.publica).map(a => a.id));
+    const withPub = (x) => Object.assign({}, x, { publico: !x.actividadId || pubActs.has(x.actividadId) });
     switch (b.action) {
       case 'ping': return out({ version: 'demo' });
-      case 'setupStatus': return out({ necesitaAdmin: !db.usuarios.length });
-      case 'setup': { if (db.usuarios.length) throw new Error('Ya existe un administrador.'); const u = { id: this.uid(), usuario: b.usuario.toLowerCase(), nombre: b.nombre, rol: 'admin', pw: b.password, activo: true, token: this.uid() }; db.usuarios.push(u); return out({ token: u.token, usuario: pub(u) }); }
-      case 'login': { const u = db.usuarios.find(x => x.usuario === String(b.usuario).toLowerCase() && x.pw === b.password && x.activo); if (!u) throw new Error('Usuario o contraseña incorrectos.'); u.token = this.uid(); return out({ token: u.token, usuario: pub(u) }); }
+      case 'setupStatus': return out({ necesitaAdmin: false });
+      case 'login': { const t = plano(b.usuario); const c = db.usuarios.filter(x => plano(x.usuario) === t || plano(x.nombre) === t); const u = c.length === 1 ? c[0] : null; if (!u || u.pw !== b.password || !u.activo) throw new Error('Usuario o contraseña incorrectos.'); u.token = this.uid(); return out({ token: u.token, usuario: pub(u) }); }
       case 'logout': return out();
       case 'me': need('digitador'); return out({ usuario: pub(me) });
-      case 'getSettings': return out({ settings: db.settings });
+      case 'changePassword': { need('digitador'); if (b.actual !== me.pw) throw new Error('La contraseña actual no es correcta.'); const n = String(b.nueva || ''); if (n.length < 8) throw new Error('La contraseña debe tener al menos 8 caracteres.'); if (plano(n) === 'marina' || n === b.actual) throw new Error('Elige una contraseña distinta de la actual.'); me.pw = n; me.cambiar = false; me.token = this.uid(); return out({ token: me.token, usuario: pub(me) }); }
+      case 'getSettings': return out({ settings: { publicUrl: db.settings.publicUrl || '' } });
       case 'saveSettings': need('admin'); Object.assign(db.settings, b.settings); return out();
-      case 'publicInstruments': return out({ instrumentos: db.instrumentos.filter(i => i.activo).map(i => ({ id: i.id, codigo: i.codigo, titulo: i.titulo, destinatarios: i.instrumento.destinatarios, jornada: i.instrumento.jornada })) });
+      case 'getPrivateSettings': need('admin'); return out({ contactEmails: db.settings.contactEmails || '', cuotaCorreo: -1 });
+      case 'testEmail': throw new Error('El modo demostración no envía correos.');
+      case 'publicInstruments': return out({ instrumentos: db.instrumentos.filter(i => i.activo).map(i => ({ id: i.id, codigo: i.codigo, titulo: i.titulo, destinatarios: i.instrumento.destinatarios, jornada: i.instrumento.jornada, confidencial: !!i.instrumento.confidencial })) });
       case 'getInstrument': { const i = db.instrumentos.find(x => x.id === b.id); if (!i) throw new Error('El instrumento no existe.'); if (!i.activo) throw new Error('Este instrumento no está recibiendo respuestas.'); return out({ instrumento: i.instrumento }); }
       case 'listInstruments': need('digitador'); return out({ instrumentos: db.instrumentos });
       case 'saveInstrument': { need('admin'); const d = b.instrumento; const i = db.instrumentos.find(x => x.id === d.id); const row = { id: d.id, codigo: d.codigo || d.id, titulo: d.titulo, activo: i ? i.activo : true, actualizado: new Date().toISOString(), instrumento: d }; if (i) Object.assign(i, row); else db.instrumentos.push(row); return out(); }
+      case 'setInstrumentConfidential': { need('admin'); const i = db.instrumentos.find(x => x.id === b.id); i.instrumento.confidencial = !!b.confidencial; return out(); }
       case 'toggleInstrument': { need('admin'); const i = db.instrumentos.find(x => x.id === b.id); i.activo = !!b.activo; return out(); }
       case 'deleteInstrument': need('admin'); db.instrumentos = db.instrumentos.filter(x => x.id !== b.id); return out();
       case 'submitResponse': { const i = db.instrumentos.find(x => x.id === b.instrumentoId); if (!i || !i.activo) throw new Error('Este instrumento no está recibiendo respuestas.'); db.respuestas.push({ id: this.uid(), instrumentoId: b.instrumentoId, fecha: new Date().toISOString(), origen: b.origen || 'qr', curso: b.curso, respuestas: b.respuestas }); return out(); }
       case 'submitResponses': need('digitador'); b.registros.forEach(x => db.respuestas.push({ id: this.uid(), instrumentoId: b.instrumentoId, fecha: x.fecha || new Date().toISOString(), origen: x.origen || 'papel', curso: x.curso, respuestas: x.respuestas })); return out({ guardadas: b.registros.length });
-      case 'getResponses': need('analista'); return out({ respuestas: db.respuestas.filter(x => x.instrumentoId === b.instrumentoId) });
+      case 'getResponses': need('analista', instConf(b.instrumentoId)); return out({ respuestas: db.respuestas.filter(x => x.instrumentoId === b.instrumentoId) });
       case 'deleteResponse': need('admin'); db.respuestas = db.respuestas.filter(x => x.id !== b.id); return out();
       case 'stats': { need('digitador'); const p = {}; db.respuestas.forEach(x => { p[x.instrumentoId] = p[x.instrumentoId] || { total: 0, origen: {} }; p[x.instrumentoId].total++; p[x.instrumentoId].origen[x.origen] = (p[x.instrumentoId].origen[x.origen] || 0) + 1; }); return out({ porInstrumento: p }); }
       case 'listAlertStates': need('analista'); return out({ estados: db.alertas });
       case 'setAlertState': need('analista'); db.alertas[b.clave] = { estado: b.estado, nota: b.nota, usuario: me.usuario, fecha: new Date().toISOString() }; return out();
       case 'listUsers': need('admin'); return out({ usuarios: db.usuarios.map(u => Object.assign(pub(u), { activo: u.activo })) });
-      case 'saveUser': { need('admin'); const d = b.usuario; if (d.id) { const u = db.usuarios.find(x => x.id === d.id); Object.assign(u, { nombre: d.nombre, rol: d.rol, activo: d.activo !== false }); if (d.password) u.pw = d.password; } else { if (db.usuarios.some(x => x.usuario === d.usuario.toLowerCase())) throw new Error('Ese usuario ya existe.'); db.usuarios.push({ id: this.uid(), usuario: d.usuario.toLowerCase(), nombre: d.nombre, rol: d.rol, pw: d.password, activo: true }); } return out(); }
+      case 'saveUser': { need('admin'); const d = b.usuario; if (d.id) { const u = db.usuarios.find(x => x.id === d.id); Object.assign(u, { nombre: d.nombre, rol: d.rol, activo: d.activo !== false, confidencial: !!d.confidencial }); if (d.password) { u.pw = d.password; u.cambiar = u.id !== me.id; } } else { if (!d.password || d.password.length < 8) throw new Error('La contraseña debe tener al menos 8 caracteres.'); if (db.usuarios.some(x => x.usuario === d.usuario.toLowerCase())) throw new Error('Ese usuario ya existe.'); db.usuarios.push({ id: this.uid(), usuario: d.usuario.toLowerCase(), nombre: d.nombre, rol: d.rol, pw: d.password, activo: true, cambiar: true, confidencial: !!d.confidencial }); } return out(); }
       case 'deleteUser': need('admin'); db.usuarios = db.usuarios.filter(x => x.id !== b.id); return out();
       case 'listKeys': need('admin'); return out({ claves: db.claves.map(k => Object.assign({}, k, { valor: undefined, mascara: '••••' + String(k.valor).slice(-4) })) });
       case 'saveKey': { need('admin'); const d = b.clave; if (d.id) { const k = db.claves.find(x => x.id === d.id); Object.assign(k, d, d.valor ? {} : { valor: k.valor }); } else db.claves.push(Object.assign({ id: this.uid(), activo: true, prioridad: db.claves.length + 1 }, d)); return out(); }
       case 'deleteKey': need('admin'); db.claves = db.claves.filter(x => x.id !== b.id); return out();
-      case 'listReports': need('analista'); return out({ informes: db.informes });
-      case 'publicImages': return out({ imagenes: (db.imagenes || []).filter(x => x.activo).sort((a, c) => a.orden - c.orden) });
-      case 'listImages': need('analista'); return out({ imagenes: (db.imagenes || []).sort((a, c) => a.orden - c.orden) });
-      case 'uploadImage': { need('analista'); db.imagenes = db.imagenes || []; const im = { id: this.uid(), url: 'data:image/jpeg;base64,' + b.data, titulo: b.titulo || '', descripcion: b.descripcion || '', lugar: b.lugar || 'galeria', orden: Number(b.orden) || db.imagenes.length + 1, activo: true, fecha: new Date().toISOString(), usuario: me.usuario }; db.imagenes.push(im);
-        try { this.save(db); } catch (e) { db.imagenes.pop(); throw new Error('El navegador no tiene espacio para más fotos en modo demostración.'); } return out({ imagen: im }); }
-      case 'updateImage': { need('analista'); const im = (db.imagenes || []).find(x => x.id === b.imagen.id); if (!im) throw new Error('La imagen no existe.'); ['titulo', 'descripcion', 'lugar', 'orden', 'activo'].forEach(k => { if (b.imagen[k] !== undefined) im[k] = b.imagen[k]; }); return out(); }
-      case 'deleteImage': need('analista'); db.imagenes = (db.imagenes || []).filter(x => x.id !== b.id); return out();
+      case 'listReports': need('analista'); return out({ informes: db.informes.filter(x => conf(me) || !instConf(x.instrumentoId)) });
+      /* fotos y actividades */
+      case 'publicImages': return out({ imagenes: db.imagenes.filter(x => x.activo && (!x.actividadId || pubActs.has(x.actividadId))).sort((a, c) => a.orden - c.orden) });
+      case 'publicActivities': return out({ actividades: db.actividades.filter(a => a.publica).map(a => { const f = db.imagenes.filter(x => x.activo && x.actividadId === a.id).sort((x, y) => x.orden - y.orden); return Object.assign({}, a, { fotos: f.length, portada: f.length ? f[0].url : '' }); }).filter(a => a.fotos) });
+      case 'publicActivity': { const a = db.actividades.find(x => x.id === b.id && x.publica); if (!a) throw new Error('Esta actividad no está publicada.'); return out({ actividad: a, imagenes: db.imagenes.filter(x => x.activo && x.actividadId === a.id).sort((x, y) => x.orden - y.orden) }); }
+      case 'listActivities': need('analista'); return out({ actividades: db.actividades.map(a => Object.assign({}, a, { fotos: db.imagenes.filter(x => x.actividadId === a.id).length })) });
+      case 'saveActivity': { need('analista'); const d = b.actividad; if (!d.nombre) throw new Error('La actividad necesita un nombre.'); if (d.id) { Object.assign(db.actividades.find(x => x.id === d.id), d); return out({ id: d.id }); } const a = Object.assign({}, d, { id: this.uid(), creado: new Date().toISOString(), usuario: me.usuario }); db.actividades.push(a); return out({ id: a.id }); }
+      case 'deleteActivity': need('analista'); db.actividades = db.actividades.filter(x => x.id !== b.id); db.imagenes = db.imagenes.filter(x => x.actividadId !== b.id); return out();
+      case 'listImages': need('analista'); return out({ imagenes: db.imagenes.filter(x => b.actividadId === undefined || (x.actividadId || '') === (b.actividadId || '')).sort((a, c) => a.orden - c.orden).map(withPub) });
+      case 'imageData': { need('analista'); const x = db.imagenes.find(i => i.id === b.id); if (!x) throw new Error('La imagen no existe.'); return out({ dataUrl: x.url }); }
+      case 'uploadImage': { need('analista'); const im = { id: this.uid(), url: 'data:image/jpeg;base64,' + b.data, titulo: b.titulo || '', descripcion: b.descripcion || '', lugar: b.lugar || 'galeria', orden: Number(b.orden) || db.imagenes.length + 1, activo: true, fecha: new Date().toISOString(), usuario: me.usuario, actividadId: b.actividadId || '' }; db.imagenes.push(im);
+        try { this.save(db); } catch (e) { db.imagenes.pop(); throw new Error('El navegador no tiene espacio para más fotos en modo demostración.'); } return out({ imagen: withPub(im) }); }
+      case 'updateImage': { need('analista'); const im = db.imagenes.find(x => x.id === b.imagen.id); if (!im) throw new Error('La imagen no existe.'); ['titulo', 'descripcion', 'lugar', 'orden', 'activo'].forEach(k => { if (b.imagen[k] !== undefined) im[k] = b.imagen[k]; }); return out(); }
+      case 'deleteImage': need('analista'); db.imagenes = db.imagenes.filter(x => x.id !== b.id); return out();
+      /* mensajes */
+      case 'sendMessage': { if (b.web) return out({ folio: 'OK' }); if (!b.tipo) throw new Error('Elige el tipo de mensaje.'); const mail = String(b.email || '').trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(mail)) throw new Error('Escribe tu correo electrónico.'); if (String(b.mensaje || '').trim().length < 10) throw new Error('Cuéntanos un poco más (al menos 10 caracteres).'); if (!b.acepta) throw new Error('Debes aceptar cómo se usarán tus datos.'); const p = db.comunidad.find(x => x.correo === mail); if (!p || !p.activo) throw new Error('Tu correo no está en la base de correos del colegio. Usa el correo que registraste en el colegio o acércate a inspectoría para que lo agreguen.'); const id = this.uid(); const m = { id, folio: id.slice(0, 8).toUpperCase(), fecha: new Date().toISOString(), tipo: b.tipo, nombre: p.nombre, estamento: p.estamento, curso: p.curso, contacto: mail, telefono: b.telefono || '', mensaje: b.mensaje.trim(), estado: 'nuevo', nota: '', correo: db.settings.contactEmails ? 'modo demostración: no se envía' : 'sin correo configurado' }; db.mensajes.unshift(m); return out({ folio: m.folio, nombre: String(p.nombre || '').split(' ')[0] }); }
+      case 'communityStats': { need('analista', true); const por = {}; db.comunidad.forEach(x => { const e = x.estamento || 'Sin estamento'; por[e] = (por[e] || 0) + 1; }); return out({ total: db.comunidad.length, activos: db.comunidad.filter(x => x.activo).length, porEstamento: por, actualizado: db.comunidadFecha || '' }); }
+      case 'communitySearch': { need('analista', true); const q = String(b.q || '').toLowerCase(); return out({ personas: db.comunidad.filter(x => (x.correo + ' ' + x.nombre + ' ' + x.curso).toLowerCase().includes(q)).slice(0, 50) }); }
+      case 'communityImport': { need('admin'); const base = new Map(b.modo === 'reemplazar' ? [] : db.comunidad.map(x => [x.correo, x])); let n = 0; b.registros.forEach(x => { const c = String(x.correo).trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(c)) return; base.set(c, { correo: c, nombre: x.nombre || '', estamento: x.estamento || '', curso: x.curso || '', activo: true }); n++; }); db.comunidad = [...base.values()]; db.comunidadFecha = new Date().toISOString(); return out({ cargados: n, total: db.comunidad.length, nRechazados: b.registros.length - n }); }
+      case 'communitySet': { need('admin'); const x = db.comunidad.find(y => y.correo === b.correo); if (!x) throw new Error('Ese correo no está en la base.'); if (b.eliminar) db.comunidad = db.comunidad.filter(y => y !== x); else x.activo = !!b.activo; return out(); }
+      case 'communityExport': need('admin'); return out({ personas: db.comunidad });
+      case 'listMessages': need('analista', true); return out({ mensajes: db.mensajes });
+      case 'setMessageState': { need('analista', true); const m = db.mensajes.find(x => x.id === b.id); Object.assign(m, { estado: b.estado, nota: b.nota, atendidoPor: me.usuario, fechaEstado: new Date().toISOString() }); return out(); }
       case 'testKey': case 'extractPdf': case 'convertDocument': case 'analyze':
         throw new Error('El modo demostración no llama a la IA. Publica el backend en Apps Script y agrega tus claves API para usar esta función.');
       default: throw new Error('Acción desconocida: ' + b.action);
@@ -1016,16 +1103,20 @@ const ICON = {
   image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
   calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg>',
   team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.9 6 5.5"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 };
 let heroTimer = null;
 
-function publicTop() {
+const fmtDia = (d) => { if (!d) return ''; const x = new Date(String(d).length === 10 ? d + 'T12:00:00' : d); return isNaN(x) ? String(d) : x.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }); };
+
+function publicTop(home = false) {
+  const l = (id) => home ? `#${id}` : `#/?s=${id}`;
   return `<div class="gov-stripe" aria-hidden="true"><i></i><i></i></div>
   <header class="topbar"><div class="wrap">
     <a class="brand" href="#/">${badgeImg('', '')}<span><b>${h(APP.colegio)}</b><span>Convivencia educativa 2027–2030</span></span></a>
     <nav class="topnav" aria-label="Principal">
-      <a class="lnk" href="#instrumentos">Encuestas</a><a class="lnk" href="#galeria">Galería</a><a class="lnk" href="#calendario">Calendario</a>
+      <a class="lnk" href="${l('instrumentos')}">Encuestas</a><a class="lnk" href="${l('galeria')}">Actividades</a><a class="lnk" href="${l('calendario')}">Calendario</a><a class="lnk" href="${l('contacto')}">Escríbenos</a>
       <a class="btn btn--primary btn--sm" href="#/ingresar">${S.token ? 'Ir al panel' : 'Panel del equipo'}</a>
     </nav>
   </div></header>`;
@@ -1035,14 +1126,15 @@ function publicFoot() {
     <div><b>${h(APP.colegio)}</b>${h(APP.territorio)}<br>Plan de Gestión de la Convivencia Educativa 2027–2030</div>
     <a href="#/ingresar">Panel del equipo</a></div><div class="gov-stripe" aria-hidden="true"><i></i><i></i></div></footer>`;
 }
-function viewHome() {
+function viewHome(params) {
   clearInterval(heroTimer);
+  document.title = 'Convivencia 2027 · ' + APP.colegio;
   const mes = new Date().getMonth() + 1;
   const months = CALENDARIO.map(([m, nombre, txt, cods, prod]) => {
     const now = (mes === m) || (m === 7 && mes === 8);
     return `<article class="month ${now ? 'is-now' : ''}"><h3>${h(nombre)}${now ? '<span class="now-tag">Este mes</span>' : ''}</h3><p>${h(txt)}</p>${cods ? `<span class="codes">${h(cods)}</span>` : ''}<span class="prod">${h(prod)}</span></article>`;
   }).join('');
-  $('#app').innerHTML = `${publicTop()}
+  $('#app').innerHTML = `${publicTop(true)}
   <main>
     <section class="hero2 no-img" id="hero">
       <div class="slides" id="slides"></div>
@@ -1052,7 +1144,7 @@ function viewHome() {
           <span class="kicker"><i></i>Plan de Gestión de la Convivencia Educativa</span>
           <h1>Juntos construimos una <em>convivencia</em> que cuida</h1>
           <p class="lead">Tu voz decide qué trabajamos primero en el colegio.</p>
-          <div class="row"><a class="btn btn--sun btn--lg" href="#instrumentos">Responder encuesta</a><a class="btn btn--ghost-light btn--lg" href="#galeria">Ver galería</a></div>
+          <div class="row"><a class="btn btn--sun btn--lg" href="#instrumentos">Responder encuesta</a><a class="btn btn--ghost-light btn--lg" href="#contacto">Escríbenos</a></div>
           <div class="dots" id="dots" hidden></div>
           <p class="caption" id="hero-cap" hidden></p>
         </div>
@@ -1062,14 +1154,19 @@ function viewHome() {
 
     <div class="quick"><div class="wrap grid">
       <a class="qcard c-sun" href="#instrumentos"><span class="ico">${ICON.form}</span><b>Encuestas</b><span>Responde desde tu celular con el QR de tu curso.</span></a>
-      <a class="qcard c-coral" href="#galeria"><span class="ico">${ICON.image}</span><b>Galería</b><span>Momentos de convivencia en nuestro colegio.</span></a>
-      <a class="qcard c-teal" href="#calendario"><span class="ico">${ICON.calendar}</span><b>Calendario</b><span>Qué se aplica cada mes del año escolar.</span></a>
-      <a class="qcard c-violet" href="#/ingresar"><span class="ico">${ICON.team}</span><b>Equipo</b><span>Panel para cargar, analizar e informar.</span></a>
+      <a class="qcard c-teal" href="#galeria"><span class="ico">${ICON.image}</span><b>Actividades</b><span>Fotos de cada jornada, taller y encuentro.</span></a>
+      <a class="qcard c-coral" href="#contacto"><span class="ico">${ICON.chat}</span><b>Escríbenos</b><span>Consultas, sugerencias, reclamos o pedir conversar.</span></a>
+      <a class="qcard c-violet" href="#calendario"><span class="ico">${ICON.calendar}</span><b>Calendario</b><span>Qué se aplica cada mes del año escolar.</span></a>
     </div></div>
 
     <section class="section" id="instrumentos" tabindex="-1" aria-labelledby="inst-t"><div class="wrap">
       <div class="sec-head"><h2 id="inst-t">Encuestas abiertas</h2><p>También puedes escanear el QR que entrega tu profesor o profesora jefe.</p></div>
       <div class="inst-cards" id="pub-list"><div class="icard"><div class="top"></div><div class="body"><div class="skeleton w-40"></div><div class="skeleton w-80"></div><div class="skeleton w-60"></div></div></div></div>
+    </div></section>
+
+    <section class="section section--white" id="galeria" tabindex="-1" aria-labelledby="gal-t"><div class="wrap">
+      <div class="sec-head"><h2 id="gal-t">Actividades de convivencia</h2><p>Cada jornada, taller y encuentro, con sus fotos. Toca una actividad para ver su galería.</p></div>
+      <div id="gal"><div class="acts"><div class="act"><div class="pic skeleton" style="margin:0"></div><div class="body"><div class="skeleton w-60"></div></div></div></div></div>
     </div></section>
 
     <section class="section section--warm" aria-labelledby="goals-t"><div class="wrap">
@@ -1082,53 +1179,64 @@ function viewHome() {
       </div>
     </div></section>
 
-    <section class="section section--white" id="galeria" tabindex="-1" aria-labelledby="gal-t"><div class="wrap">
-      <div class="sec-head"><h2 id="gal-t">Convivencia en nuestro colegio</h2><p>Jornadas, talleres, recreos y encuentros de nuestra comunidad.</p></div>
-      <div id="gal"><div class="gallery"><figure><div class="skeleton" style="height:100%;margin:0"></div></figure><figure></figure><figure></figure></div></div>
-    </div></section>
-
     <section class="section" id="calendario" tabindex="-1" aria-labelledby="cal-t"><div class="wrap">
       <div class="sec-head"><h2 id="cal-t">El año de la convivencia</h2><p>Calendario anual de aplicación de instrumentos y acciones, que se repite de 2027 a 2030.</p></div>
       <div class="months">${months}</div>
     </div></section>
 
-    <section class="section" style="padding-top:0"><div class="wrap">
-      <div class="cta"><div><h2>¿Necesitas conversar con alguien?</h2><p>Acércate a la psicóloga, orientación, la trabajadora social o inspectoría. Estamos para escucharte.</p></div>
-      <a class="btn btn--sun btn--lg" href="#instrumentos">Responder encuesta</a></div>
-    </div></section>
+    <section class="section section--white" id="contacto" tabindex="-1" aria-labelledby="ct-t"><div class="wrap">${contactHtml()}</div></section>
   </main>${publicFoot()}<dialog class="lightbox" id="lb"></dialog>`;
+  bindContact();
 
   api('publicInstruments').then(r => {
     const list = r.instrumentos || [];
-    $('#pub-list').innerHTML = list.length ? list.map(i => `<article class="icard"><div class="top"></div><div class="body"><span class="code">${h(i.codigo)}</span><h3>${h(i.titulo)}</h3><p>${h([i.jornada, i.destinatarios].filter(Boolean).join('. '))}</p><a class="btn btn--primary" href="#/r/${encodeURIComponent(i.id)}">Responder ahora</a></div></article>`).join('')
+    $('#pub-list').innerHTML = list.length ? list.map(i => `<article class="icard"><div class="top"></div><div class="body"><span class="code">${h(i.codigo)}</span><h3>${h(i.titulo)}</h3><p>${h([i.jornada, i.destinatarios].filter(Boolean).join('. '))}</p>${i.confidencial ? '<p class="small"><b>Confidencial:</b> solo la lee el equipo de convivencia.</p>' : ''}<a class="btn btn--primary" href="#/r/${encodeURIComponent(i.id)}">Responder ahora</a></div></article>`).join('')
       : `<article class="icard"><div class="top"></div><div class="body"><h3>No hay encuestas abiertas ahora</h3><p>El equipo de convivencia abrirá cada encuesta en su fecha. Vuelve cuando te lo indiquen.</p></div></article>`;
   }).catch(e => {
     $('#pub-list').innerHTML = `<article class="icard"><div class="top"></div><div class="body"><h3>No se pudo conectar con el servidor</h3><p>${h(e.message)}</p><button class="btn" onclick="viewHome()">Reintentar</button></div></article>`;
   });
 
-  api('publicImages').then(r => renderGallery(r.imagenes || [])).catch(() => renderGallery([]));
+  Promise.all([api('publicImages').then(r => r.imagenes || []).catch(() => []), api('publicActivities').then(r => r.actividades || []).catch(() => [])])
+    .then(([imgs, acts]) => { renderGallery(imgs, acts); heroSlides(imgs); });
+
+  const s = params && params.get && params.get('s');
+  if (s) setTimeout(() => { const el = document.getElementById(s); if (el) el.scrollIntoView(); }, 60);
 }
-function renderGallery(imgs) {
+
+function actCards(acts) {
+  return `<div class="acts">${acts.map(a => `<a class="act" href="#/actividad/${encodeURIComponent(a.id)}"><div class="pic">${a.portada ? `<img src="${h(a.portada)}" alt="" loading="lazy">` : ''}</div><span class="n">${a.fotos} ${a.fotos === 1 ? 'foto' : 'fotos'}</span>
+    <div class="body"><h3>${h(a.nombre)}</h3>${a.fecha ? `<span class="when">${h(fmtDia(a.fecha))}</span>` : ''}${a.descripcion ? `<p class="small muted">${h(a.descripcion.slice(0, 140))}${a.descripcion.length > 140 ? '…' : ''}</p>` : ''}</div></a>`).join('')}</div>`;
+}
+function mosaic(imgs) {
+  return `<div class="gallery">${imgs.map((im, i) => `<figure><button type="button" data-lb="${i}" aria-label="Ampliar: ${h(im.titulo || 'foto')}"><img src="${h(im.url)}" alt="${h(im.titulo || 'Actividad de convivencia')}" loading="lazy"></button>${im.titulo || im.descripcion ? `<figcaption>${im.titulo ? `<b>${h(im.titulo)}</b>` : ''}${h(im.descripcion || '')}</figcaption>` : ''}</figure>`).join('')}</div>`;
+}
+function bindLightbox(root, imgs) {
+  const lb = $('#lb'); if (!lb) return;
+  $$('[data-lb]', root).forEach(b => b.onclick = () => {
+    let i = Number(b.dataset.lb);
+    const show = () => { const im = imgs[i]; lb.innerHTML = `<img src="${h(im.url)}" alt="${h(im.titulo || 'Actividad de convivencia')}"><p>${h([im.titulo, im.descripcion].filter(Boolean).join('. '))} <span class="small">(${i + 1} de ${imgs.length})</span></p><div class="row"><button class="btn btn--ghost-light btn--sm" data-nav="-1">Anterior</button><button class="btn btn--sun btn--sm" data-nav="0">Cerrar</button><button class="btn btn--ghost-light btn--sm" data-nav="1">Siguiente</button></div>`;
+      $$('[data-nav]', lb).forEach(n => n.onclick = () => { const d = Number(n.dataset.nav); if (!d) return lb.close(); i = (i + d + imgs.length) % imgs.length; show(); }); };
+    show(); lb.showModal();
+  });
+  lb.onclick = (ev) => { if (ev.target === lb) lb.close(); };
+  lb.onkeydown = (ev) => { if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { const n = $(`[data-nav="${ev.key === 'ArrowRight' ? 1 : -1}"]`, lb); if (n) n.click(); } };
+}
+function renderGallery(imgs, acts) {
   const gal = $('#gal'); if (!gal) return;
-  if (!imgs.length) {
+  const sueltas = imgs.filter(x => !x.actividadId && x.lugar !== 'portada').slice(0, 9);
+  if (!acts.length && !sueltas.length) {
     gal.innerHTML = `<div class="gallery-empty">${['Jornadas de convivencia', 'Talleres y mediación', 'Encuentros con las familias'].map(t => `<div class="ph"><div>${ICON.image}<b>${t}</b><br>Pronto, fotos de nuestra comunidad.</div></div>`).join('')}</div>`;
-  } else {
-    const shown = imgs.slice(0, 9);
-    gal.innerHTML = `<div class="gallery">${shown.map((im, i) => `<figure><button type="button" data-lb="${i}" aria-label="Ampliar: ${h(im.titulo || 'imagen')}"><img src="${h(im.url)}" alt="${h(im.titulo || 'Actividad de convivencia')}" loading="lazy"></button>${im.titulo || im.descripcion ? `<figcaption>${im.titulo ? `<b>${h(im.titulo)}</b>` : ''}${h(im.descripcion || '')}</figcaption>` : ''}</figure>`).join('')}</div>`;
-    const lb = $('#lb');
-    $$('[data-lb]', gal).forEach(b => b.onclick = () => {
-      let i = Number(b.dataset.lb);
-      const show = () => { const im = shown[i]; lb.innerHTML = `<img src="${h(im.url)}" alt="${h(im.titulo || 'Actividad de convivencia')}"><p>${h([im.titulo, im.descripcion].filter(Boolean).join('. '))}</p><div class="row"><button class="btn btn--ghost-light btn--sm" data-nav="-1">Anterior</button><button class="btn btn--sun btn--sm" data-nav="0">Cerrar</button><button class="btn btn--ghost-light btn--sm" data-nav="1">Siguiente</button></div>`;
-        $$('[data-nav]', lb).forEach(n => n.onclick = () => { const d = Number(n.dataset.nav); if (!d) return lb.close(); i = (i + d + shown.length) % shown.length; show(); }); };
-      show(); lb.showModal();
-    });
-    lb.onclick = (ev) => { if (ev.target === lb) lb.close(); };
+    return;
   }
-  // fotos del encabezado: las marcadas como portada; si no hay, las de la galería
+  gal.innerHTML = (acts.length ? actCards(acts) : '') + (sueltas.length ? `${acts.length ? '<h3 class="sub-h">Más momentos</h3>' : ''}${mosaic(sueltas)}` : '');
+  bindLightbox(gal, sueltas);
+}
+/* Fotos de fondo del encabezado: las marcadas como portada; si no hay, las demás fotos públicas */
+function heroSlides(imgs) {
   const port = imgs.filter(x => x.lugar === 'portada');
-  const slides = (port.length ? port : imgs).slice(0, 6);
-  if (!slides.length) return;
-  const hero = $('#hero'); hero.classList.remove('no-img');
+  const slides = (port.length ? port : imgs).slice(0, 8);
+  const hero = $('#hero'); if (!slides.length || !hero) return;
+  hero.classList.remove('no-img');
   $('#slides').innerHTML = slides.map((s, i) => `<img src="${h(s.url)}" alt="" class="${i === 0 ? 'is-on' : ''}">`).join('');
   const cap = $('#hero-cap'), dots = $('#dots');
   const setCap = (i) => { const t = slides[i].titulo; cap.hidden = !t; cap.textContent = t ? 'En la foto: ' + t : ''; };
@@ -1137,11 +1245,80 @@ function renderGallery(imgs) {
   dots.hidden = false;
   dots.innerHTML = slides.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}" ${i === 0 ? 'aria-current="true"' : ''}></button>`).join('');
   let cur = 0;
-  const goTo = (i) => { cur = i; $$('#slides img').forEach((im, k) => im.classList.toggle('is-on', k === i)); $$('button', dots).forEach((d, k) => d.toggleAttribute('aria-current', k === i)); if (dots.children[i]) dots.children[i].setAttribute('aria-current', 'true'); setCap(i); };
+  const goTo = (i) => { cur = i; $$('#slides img').forEach((im, k) => im.classList.toggle('is-on', k === i)); $$('button', dots).forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); setCap(i); };
   $$('button', dots).forEach((d, k) => d.onclick = () => { goTo(k); clearInterval(heroTimer); });
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) heroTimer = setInterval(() => { if (!document.body.contains(hero)) return clearInterval(heroTimer); goTo((cur + 1) % slides.length); }, 6000);
 }
 
+/* Galería de una actividad */
+async function viewActividad(id) {
+  clearInterval(heroTimer);
+  $('#app').innerHTML = `${publicTop()}<main><section class="act-hero"><div class="wrap"><p class="small"><a href="#/?s=galeria">Volver a actividades</a></p><div class="skeleton w-60" style="margin-top:1rem"></div></div></section>
+    <section class="section"><div class="wrap" id="act-body">${loading()}</div></section></main>${publicFoot()}<dialog class="lightbox" id="lb"></dialog>`;
+  try {
+    const r = await api('publicActivity', { id }); const a = r.actividad; const imgs = r.imagenes || [];
+    document.title = a.nombre + ' · Convivencia ' + APP.colegio;
+    $('.act-hero .wrap').innerHTML = `<p class="small"><a href="#/?s=galeria">Volver a actividades</a></p><h1 style="margin-top:.75rem">${h(a.nombre)}</h1>
+      <p>${h([fmtDia(a.fecha), a.accion].filter(Boolean).join(' · '))}</p>${a.descripcion ? `<p>${h(a.descripcion)}</p>` : ''}`;
+    const body = $('#act-body');
+    body.innerHTML = imgs.length ? mosaic(imgs) : `<div class="empty"><h3>Esta actividad aún no tiene fotos</h3></div>`;
+    bindLightbox(body, imgs);
+  } catch (e) {
+    $('.act-hero .wrap').innerHTML = `<p class="small"><a href="#/?s=galeria">Volver a actividades</a></p><h1 style="margin-top:.75rem">Actividad no disponible</h1><p>${h(e.message)}</p>`;
+    $('#act-body').innerHTML = '';
+  }
+}
+
+/* Formulario de mensajes: consultas, sugerencias, reclamos y pedir conversar */
+const TIPOS_MSG = [['Necesito conversar', true], ['Informar una situación', true], ['Consulta'], ['Sugerencia'], ['Reclamo'], ['Felicitación']];
+function contactHtml() {
+  return `<div class="contact">
+    <aside class="contact-side">
+      <h2 id="ct-t">¿Necesitas conversar con alguien?</h2>
+      <p style="margin-top:.5rem">Escríbenos. Tu mensaje llega directamente al equipo de convivencia del colegio, que te contactará para apoyarte.</p>
+      <ul>
+        <li>Escribe con el correo que registraste en el colegio (estudiantes, apoderados y funcionarios). Así sabemos a quién acompañar y cómo responderte.</li>
+        <li>Solo el equipo de convivencia lee los mensajes, y los usa únicamente para responder y acompañar.</li>
+        <li>Si lo que cuentas muestra que un niño, niña o adolescente está en riesgo, el colegio debe activar su protocolo para protegerlo. Te lo diremos.</li>      </ul>
+      <div class="help small"><b>Si estás en peligro ahora</b>, no esperes respuesta: busca a un adulto del colegio o llama al <b>*4141</b> (línea de prevención del suicidio, gratuita, todo el día) o al <b>147</b> (Fono Niños de Carabineros).</div>
+    </aside>
+    <form class="contact-form stack" id="ct-form" novalidate>
+      <fieldset class="chips" id="ct-tipo"><legend class="f-label">¿Qué quieres hacer?</legend>
+        ${TIPOS_MSG.map(([t, p], i) => `<label class="chip ${p ? 'prio' : ''}"><input type="radio" name="tipo" value="${h(t)}" ${i === 0 ? 'checked' : ''}><span>${h(t)}</span></label>`).join('')}
+      </fieldset>
+      <div class="grid-2">
+        <div><label class="f" for="ct-mail">Tu correo registrado en el colegio</label><input id="ct-mail" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="nombre@andaliensur.cl"></div>
+        <div><label class="f" for="ct-tel">Teléfono (opcional)</label><input id="ct-tel" type="tel" maxlength="20" autocomplete="tel" placeholder="+56 9 ..."></div>
+      </div>
+      <div><label class="f" for="ct-msg">Tu mensaje</label><textarea id="ct-msg" rows="5" maxlength="4000" required placeholder="Cuéntanos con tus palabras qué pasa o qué propones."></textarea></div>
+      <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="row small" style="align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" id="ct-ok" style="margin-top:.2rem"> <span>Entiendo que mi mensaje, mi correo y los datos con que el colegio me tiene registrado los ve solo el equipo de convivencia, de forma confidencial, para responderme y acompañarme. Puedo pedir que se corrijan o eliminen.</span></label>
+      <div class="row"><button class="btn btn--primary btn--lg">Enviar mensaje</button></div>
+    </form>
+  </div>`;
+}
+function bindContact() {
+  const f = $('#ct-form'); if (!f) return;
+  f.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const msg = $('#ct-msg').value.trim(), mail = $('#ct-mail').value.trim().toLowerCase();
+    $$('#ct-form [aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(mail)) { $('#ct-mail').setAttribute('aria-invalid', 'true'); $('#ct-mail').focus(); return toast('Escribe tu correo electrónico registrado en el colegio.', true); }
+    if (msg.length < 10) { $('#ct-msg').setAttribute('aria-invalid', 'true'); $('#ct-msg').focus(); return toast('Cuéntanos un poco más (al menos 10 caracteres).', true); }
+    if (!$('#ct-ok').checked) { $('#ct-ok').focus(); return toast('Marca la casilla de confidencialidad para enviar.', true); }
+    const b = $('button', f); busy(b, true, 'Enviando...');
+    try {
+      const r = await api('sendMessage', { tipo: (f.querySelector('input[name=tipo]:checked') || {}).value, mensaje: msg, email: mail, telefono: $('#ct-tel').value.trim(), acepta: true, web: f.web.value });
+      f.outerHTML = `<div class="contact-form done-box stack" tabindex="-1" id="ct-done"><h3>${r.nombre ? h(r.nombre) + ', r' : 'R'}ecibimos tu mensaje</h3><p>Tu número de folio es:</p><span class="folio">${h(r.folio)}</span>
+        <p class="small muted">Te enviamos una confirmación a ${h(mail)}. El equipo de convivencia te contactará a ese correo.</p>
+        <div class="row" style="justify-content:center"><button class="btn" onclick="viewHome(new URLSearchParams('s=contacto'))">Enviar otro mensaje</button></div></div>`;
+      $('#ct-done').focus();
+    } catch (e) {
+      toast(e.message, true); busy(b, false);
+      if (/correo/i.test(e.message)) $('#ct-mail').setAttribute('aria-invalid', 'true');
+    }
+  };
+}
 /* Reduce una foto en el navegador antes de subirla */
 async function resizeImage(file, max = 1600, q = 0.82) {
   const url = URL.createObjectURL(file);
@@ -1181,6 +1358,7 @@ async function viewRespond(id, params) {
       wrap.innerHTML = `${head}<div class="sheet stack intro">
         ${offline ? `<p class="note note--warn small">Sin conexión con el servidor: puedes responder y tu respuesta quedará guardada en este equipo hasta poder enviarla.</p>` : ''}
         <p class="small muted">${h(inst.destinatarios || '')}</p>
+        ${inst.confidencial ? '<p class="note small"><b>Encuesta confidencial.</b> Tus respuestas las lee solo el equipo de convivencia del colegio y se informan en resultados agrupados, sin identificar a nadie.</p>' : ''}
         ${(inst.intro || []).map(p => `<p>${inl(p)}</p>`).join('')}
         <div class="nav-steps"><span class="small muted">${total} secciones, unos 15 minutos</span><button class="btn btn--primary btn--lg" id="go-start">Comenzar</button></div>
       </div>`;
@@ -1259,26 +1437,40 @@ async function viewLogin() {
   }
   $('#demo-tog').onclick = () => { localStorage.setItem('pgce.demo', S.demo ? '0' : '1'); logoutLocal(); viewLogin(); };
   const box = $('#login-box');
-  let need = false;
-  try { need = (await api('setupStatus')).necesitaAdmin; }
-  catch (e) { box.innerHTML = `<p class="note note--error small">No se pudo conectar con el servidor: ${h(e.message)}</p><p class="small muted" style="margin-top:.75rem">Revisa la URL en «Conexión con el servidor» o prueba el modo demostración.</p>`; return; }
-  if (need) {
-    box.innerHTML = `<form id="f" class="stack"><h2 style="font-size:var(--text-lg)">Crear el administrador inicial</h2><p class="small muted">Primera vez: este usuario podrá crear a los demás.</p>
-      <div class="field"><label class="f" for="n">Nombre</label><input id="n" required autocomplete="name"></div>
-      <div class="field"><label class="f" for="u">Usuario</label><input id="u" required autocomplete="username" placeholder="ej. convivencia"></div>
-      <div class="field"><label class="f" for="p">Contraseña (mínimo 8 caracteres)</label><input id="p" type="password" minlength="8" required autocomplete="new-password"></div>
-      <button class="btn btn--primary" style="width:100%">Crear y entrar</button></form>`;
-    $('#f').onsubmit = async (ev) => { ev.preventDefault(); const b = ev.submitter || $('#f button'); busy(b, true, 'Creando...');
-      try { setSession(await api('setup', { nombre: $('#n').value, usuario: $('#u').value, password: $('#p').value })); go('/panel'); } catch (e) { toast(e.message, true); busy(b, false); } };
-  } else {
-    box.innerHTML = `<form id="f" class="stack">
-      <div class="field"><label class="f" for="u">Usuario</label><input id="u" required autocomplete="username"></div>
-      <div class="field"><label class="f" for="p">Contraseña</label><input id="p" type="password" required autocomplete="current-password"></div>
-      <button class="btn btn--primary" style="width:100%">Ingresar</button><p class="small muted">Las cuentas las crea el administrador del equipo de convivencia.</p></form>`;
-    $('#f').onsubmit = async (ev) => { ev.preventDefault(); const b = $('#f button'); busy(b, true, 'Ingresando...');
-      try { setSession(await api('login', { usuario: $('#u').value, password: $('#p').value })); go('/panel'); } catch (e) { toast(e.message, true); busy(b, false); $('#p').setAttribute('aria-invalid', 'true'); } };
-  }
+  box.innerHTML = `<form id="f" class="stack">
+    <div class="field"><label class="f" for="u">Usuario o nombre completo</label><input id="u" required autocomplete="username"></div>
+    <div class="field"><label class="f" for="p">Contraseña</label><input id="p" type="password" required autocomplete="current-password"></div>
+    <button class="btn btn--primary" style="width:100%">Ingresar</button><p class="small muted">Las cuentas las crea el administrador del equipo de convivencia. Si es tu primer ingreso, te pediremos cambiar la contraseña.</p></form>`;
+  $('#f').onsubmit = async (ev) => { ev.preventDefault(); const b = $('#f button'); busy(b, true, 'Ingresando...');
+    try { setSession(await api('login', { usuario: $('#u').value, password: $('#p').value })); go(S.user.cambiar ? '/clave' : '/panel'); } catch (e) { toast(e.message, true); busy(b, false); $('#p').setAttribute('aria-invalid', 'true'); } };
   $('#u').focus();
+}
+
+/* Cambio de contraseña: obligatorio en el primer ingreso y cuando el administrador asigna una clave */
+function viewClave() {
+  if (!S.token || !S.user) return go('/ingresar');
+  const forzado = !!S.user.cambiar;
+  $('#app').innerHTML = `<main class="login"><div class="login-card">
+    <div class="brand-big">${badgeImg()}<div><p class="small muted">${h(S.user.nombre || S.user.usuario)}</p><h1>${forzado ? 'Crea tu contraseña' : 'Cambiar contraseña'}</h1></div></div>
+    <div class="sheet"><form id="cf" class="stack">
+      ${forzado ? '<p class="note small">Estás usando una contraseña provisoria. Para proteger la información de la comunidad, crea una contraseña personal antes de continuar.</p>' : ''}
+      <div class="field"><label class="f" for="c0">Contraseña actual</label><input id="c0" type="password" required autocomplete="current-password"></div>
+      <div class="field"><label class="f" for="c1">Nueva contraseña</label><input id="c1" type="password" required minlength="8" autocomplete="new-password"><p class="small muted" style="margin-top:.25rem">Mínimo 8 caracteres, con letras y números. No compartas tu contraseña.</p></div>
+      <div class="field"><label class="f" for="c2">Repite la nueva contraseña</label><input id="c2" type="password" required minlength="8" autocomplete="new-password"></div>
+      <button class="btn btn--primary" style="width:100%">Guardar contraseña</button>
+      <div class="row" style="justify-content:space-between">${forzado ? '' : '<a class="btn btn--quiet btn--sm" href="#/panel">Volver al panel</a>'}<button type="button" class="btn btn--quiet btn--sm" id="cf-out">Cerrar sesión</button></div>
+    </form></div></div></main>`;
+  $('#cf-out').onclick = async () => { try { await api('logout'); } catch (e) {} logoutLocal(); go('/'); };
+  $('#cf').onsubmit = async (ev) => {
+    ev.preventDefault(); const n = $('#c1').value;
+    $$('#cf input').forEach(i => i.removeAttribute('aria-invalid'));
+    if (n.length < 8 || !/[a-zA-Z]/.test(n) || !/[0-9]/.test(n)) { $('#c1').setAttribute('aria-invalid', 'true'); return toast('La nueva contraseña debe tener al menos 8 caracteres, con letras y números.', true); }
+    if (n !== $('#c2').value) { $('#c2').setAttribute('aria-invalid', 'true'); return toast('Las contraseñas nuevas no coinciden.', true); }
+    const b = $('#cf .btn--primary'); busy(b, true, 'Guardando...');
+    try { setSession(await api('changePassword', { actual: $('#c0').value, nueva: n })); toast('Contraseña actualizada.'); go('/panel'); }
+    catch (e) { toast(e.message, true); busy(b, false); }
+  };
+  $('#c0').focus();
 }
 
 /* =====================================================================
@@ -1286,32 +1478,37 @@ async function viewLogin() {
    ===================================================================== */
 const NAV = [
   ['resumen', 'Resumen', 'digitador'], ['instrumentos', 'Instrumentos y QR', 'digitador'], ['cargar', 'Cargar respuestas', 'digitador'],
-  ['analisis', 'Análisis e informes', 'analista'], ['alertas', 'Alertas de acompañamiento', 'analista'], ['galeria', 'Galería de imágenes', 'analista'],
+  ['analisis', 'Análisis e informes', 'analista'], ['alertas', 'Alertas de acompañamiento', 'analista'], ['mensajes', 'Mensajes recibidos', 'analista', true], ['comunidad', 'Base de correos', 'analista', true],
+  ['galeria', 'Fotos y actividades', 'analista'],
   ['usuarios', 'Usuarios', 'admin'], ['api', 'Claves API', 'admin'], ['ajustes', 'Ajustes', 'digitador']
 ];
+const canConf = () => !!S.user && (S.user.rol === 'admin' || !!S.user.confidencial);
+const navOk = (n) => hasRole(n[2]) && (!n[3] || canConf());
 async function loadInstrumentos(force) {
   if (S.instrumentos && !force) return S.instrumentos;
   const r = await api('listInstruments'); S.instrumentos = r.instrumentos || []; return S.instrumentos;
 }
 function viewPanel(sub, rest, params) {
   if (!S.user) return go('/ingresar');
-  const item = NAV.find(n => n[0] === sub) || NAV[0];
-  if (!hasRole(item[2])) return go('/panel');
+  if (S.user.cambiar) return go('/clave');
+  const alias = { evidencia: 'galeria', papel: 'instrumentos', afiche: 'instrumentos' };
+  const item = NAV.find(n => n[0] === (alias[sub] || sub)) || NAV[0];
+  if (!navOk(item)) return go('/panel');
   if (!$('.app')) {
     $('#app').innerHTML = `<div class="app"><aside class="side" id="side">
       <a class="brand" href="#/">${badgeImg('', '')}<span><b>${h(APP.colegio)}</b><span>PGCE 2027–2030</span></span></a>
       <nav aria-label="Panel" id="nav"></nav>
-      <div class="who"><b>${h(S.user.nombre || S.user.usuario)}</b><span class="muted">${h(ROL_NOMBRE[S.user.rol] || S.user.rol)}${S.demo ? ', demostración' : ''}</span><div style="margin-top:.5rem"><button class="btn btn--sm" id="logout">Cerrar sesión</button></div></div>
+      <div class="who"><b>${h(S.user.nombre || S.user.usuario)}</b><span class="muted">${h(ROL_NOMBRE[S.user.rol] || S.user.rol)}${S.demo ? ', demostración' : ''}</span><div class="row" style="margin-top:.5rem"><button class="btn btn--sm" id="logout">Cerrar sesión</button><a class="btn btn--sm btn--quiet" href="#/clave">Cambiar contraseña</a></div></div>
     </aside><main class="main" id="main" tabindex="-1"></main></div>`;
     $('#logout').onclick = async () => { try { await api('logout'); } catch (e) {} logoutLocal(); S.instrumentos = null; go('/'); };
   }
-  $('#nav').innerHTML = NAV.filter(n => hasRole(n[2])).map(n => `<a href="#/panel/${n[0]}" ${n[0] === item[0] ? 'aria-current="page"' : ''}>${h(n[1])}</a>`).join('');
+  $('#nav').innerHTML = NAV.filter(navOk).map(n => `<a href="#/panel/${n[0]}" ${n[0] === item[0] ? 'aria-current="page"' : ''}>${h(n[1])}</a>`).join('');
   $('#side').classList.remove('is-open');
   const main = $('#main');
   main.onclick = null;
   const menu = `<button class="btn btn--sm menu-btn" onclick="document.getElementById('side').classList.toggle('is-open')" aria-controls="side">Menú</button>`;
   main.dataset.menu = menu;
-  const views = { resumen: pResumen, instrumentos: pInstrumentos, cargar: pCargar, analisis: pAnalisis, alertas: pAlertas, galeria: pGaleria, usuarios: pUsuarios, api: pApi, ajustes: pAjustes, papel: pPapel, afiche: pAfiche };
+  const views = { resumen: pResumen, instrumentos: pInstrumentos, cargar: pCargar, analisis: pAnalisis, alertas: pAlertas, mensajes: pMensajes, comunidad: pComunidad, galeria: pGaleria, evidencia: pEvidencia, usuarios: pUsuarios, api: pApi, ajustes: pAjustes, papel: pPapel, afiche: pAfiche };
   (views[sub] || pResumen)(main, rest, params);
 }
 function head(title, sub, actions = '') {
@@ -1354,7 +1551,7 @@ async function pInstrumentos(main) {
   try { list = await loadInstrumentos(true); } catch (e) { main.innerHTML = head('Instrumentos y QR') + errorBox(e, "pInstrumentos(document.getElementById('main'))"); return; }
   const admin = hasRole('admin');
   const faltaBase = BUILTIN.filter(b => !list.some(i => i.id === b.id));
-  const rows = list.map(i => `<details class="disc" data-id="${h(i.id)}"><summary><span><span class="num small muted">${h(i.codigo)}</span> ${h(i.titulo)}</span><span>${i.activo ? '<span class="tag tag--on">Abierto</span>' : '<span class="tag">Cerrado</span>'}</span></summary>
+  const rows = list.map(i => `<details class="disc" data-id="${h(i.id)}"><summary><span><span class="num small muted">${h(i.codigo)}</span> ${h(i.titulo)}</span><span>${i.instrumento.confidencial ? '<span class="tag tag--warn">Confidencial</span> ' : ''}${i.activo ? '<span class="tag tag--on">Abierto</span>' : '<span class="tag">Cerrado</span>'}</span></summary>
     <div class="disc-body stack">
       <div class="qr-box"><div class="qr" id="qr-${h(i.id)}"><div class="skeleton" style="height:11rem"></div></div>
         <div class="stack">
@@ -1367,8 +1564,10 @@ async function pInstrumentos(main) {
         <a class="btn btn--sm" href="#/panel/papel/${encodeURIComponent(i.id)}">Versión en papel</a>
         <button class="btn btn--sm" data-act="json" data-id="${h(i.id)}">Exportar JSON</button>
         ${admin ? `<button class="btn btn--sm ${i.activo ? '' : 'btn--primary'}" data-act="toggle" data-id="${h(i.id)}" data-on="${i.activo ? 0 : 1}">${i.activo ? 'Cerrar respuestas' : 'Abrir respuestas'}</button>
+        <button class="btn btn--sm" data-act="conf" data-id="${h(i.id)}" data-on="${i.instrumento.confidencial ? 0 : 1}">${i.instrumento.confidencial ? 'Quitar confidencial' : 'Marcar confidencial'}</button>
         <button class="btn btn--sm btn--danger" data-act="del" data-id="${h(i.id)}">Eliminar</button>` : ''}
       </div>
+      ${i.instrumento.confidencial ? '<p class="small muted">Confidencial: sus respuestas, análisis e informes los ven solo los administradores y los usuarios marcados como equipo de convivencia. Al generar el informe con IA no se envían las respuestas abiertas.</p>' : ''}
       <p class="small muted">${allQs(i.instrumento).length} preguntas en ${i.instrumento.secciones.length} secciones. ${h(i.instrumento.destinatarios || '')}</p>
     </div></details>`).join('');
 
@@ -1404,6 +1603,7 @@ async function pInstrumentos(main) {
     if (b.dataset.act === 'png') { const a = document.createElement('a'); a.href = await qrPng(respondUrl(id, cur)); a.download = `QR-${it.codigo}${cur ? '-' + norm(cur).replace(/ /g, '-') : ''}.png`; a.click(); }
     if (b.dataset.act === 'poster') go(`/panel/afiche/${encodeURIComponent(id)}${cur ? '?c=' + encodeURIComponent(cur) : ''}`);
     if (b.dataset.act === 'json') download(`${it.id}.json`, JSON.stringify(it.instrumento, null, 2), 'application/json');
+    if (b.dataset.act === 'conf') { busy(b, true); try { await api('setInstrumentConfidential', { id, confidencial: b.dataset.on === '1' }); toast(b.dataset.on === '1' ? 'Ahora es confidencial.' : 'Ya no es confidencial.'); pInstrumentos(main); } catch (e) { toast(e.message, true); busy(b, false); } }
     if (b.dataset.act === 'toggle') { busy(b, true); try { await api('toggleInstrument', { id, activo: b.dataset.on === '1' }); toast('Listo.'); pInstrumentos(main); } catch (e) { toast(e.message, true); busy(b, false); } }
     if (b.dataset.act === 'del') { if (!confirm(`¿Eliminar «${it.titulo}»? Las respuestas ya recibidas se conservan en la base.`)) return; busy(b, true); try { await api('deleteInstrument', { id }); toast('Instrumento eliminado.'); pInstrumentos(main); } catch (e) { toast(e.message, true); busy(b, false); } }
   };
@@ -1697,7 +1897,7 @@ function barsHtml(items, max = 100) {
 }
 async function pAnalisis(main, rest, params) {
   main.innerHTML = head('Análisis e informes', 'Resultados agregados, indicadores del PGCE e informe con IA.') + loading();
-  let list; try { list = await loadInstrumentos(); } catch (e) { main.innerHTML = head('Análisis e informes') + errorBox(e); return; }
+  let list; try { list = (await loadInstrumentos()).filter(i => canConf() || !i.instrumento.confidencial); } catch (e) { main.innerHTML = head('Análisis e informes') + errorBox(e); return; }
   if (!list.length) { main.innerHTML = head('Análisis e informes') + `<div class="empty"><h3>No hay instrumentos</h3></div>`; return; }
   const sel = params.get('i') || (list.find(i => i.id === 'presentes-2026') || list[0]).id;
   const it = list.find(i => i.id === sel) || list[0]; const inst = it.instrumento;
@@ -1813,6 +2013,7 @@ function aiSummary(inst, st, ind, idxs, rows, segs) {
     else if (q.tipo === 'escala') preguntas[q.id] = { texto: q.texto, filas: x.filas.map(f => ({ frase: f.fila, n: f.validas, media: f.media && Math.round(f.media * 100) / 100, favorable: f.fav, invertida: f.invertida })) };
     else if (q.tipo === 'matriz') preguntas[q.id] = { texto: q.texto, filas: x.filas.map(f => ({ fila: f.fila, n: f.validas, puntaje: f.puntaje && Math.round(f.puntaje * 100) / 100, porcentajes: Object.fromEntries(f.cols.map(c => [c.col, c.pct])) })) };
     else if (q.tipo === 'orden') preguntas[q.id] = { texto: q.texto, n: x.validas, top: x.ranking.slice(0, 10) };
+    else if (inst.confidencial) preguntas[q.id] = { texto: q.texto, n: x.validas, nota: 'Instrumento confidencial: las respuestas abiertas no se envían.' };
     else preguntas[q.id] = { texto: q.texto, n: x.validas, respuestas: x.textos.slice(0, 60).map(t => t.replace(/[^\s@]+@[^\s@]+/g, '[correo]').slice(0, 300)) };
   });
   const desglose = {};
@@ -1859,7 +2060,7 @@ function alertHit(a, ans) {
 }
 async function pAlertas(main, rest, params) {
   main.innerHTML = head('Alertas de acompañamiento', 'Respuestas que piden seguimiento según el protocolo de alerta.') + loading();
-  let list; try { list = await loadInstrumentos(); } catch (e) { main.innerHTML = head('Alertas de acompañamiento') + errorBox(e); return; }
+  let list; try { list = (await loadInstrumentos()).filter(i => canConf() || !i.instrumento.confidencial); } catch (e) { main.innerHTML = head('Alertas de acompañamiento') + errorBox(e); return; }
   const conAl = list.filter(i => (i.instrumento.alertas || []).length);
   if (!conAl.length) { main.innerHTML = head('Alertas de acompañamiento') + `<div class="empty"><h3>Ningún instrumento define alertas</h3><p>El instrumento base las trae: solicita conversar, riesgo de abandono, situaciones graves vividas.</p></div>`; return; }
   const sel = params.get('i') || conAl[0].id; const inst = (conAl.find(i => i.id === sel) || conAl[0]).instrumento;
@@ -1895,21 +2096,23 @@ async function pUsuarios(main) {
   let list; try { list = (await api('listUsers')).usuarios || []; } catch (e) { main.innerHTML = head('Usuarios') + errorBox(e); return; }
   main.innerHTML = head('Usuarios', 'Crea cuentas para cargar datos, analizar o administrar.') + `
     <div class="sheet sheet--tight table-scroll"><table><thead><tr><th>Nombre</th><th>Usuario</th><th>Perfil</th><th>Estado</th><th></th></tr></thead><tbody>
-    ${list.map(u => `<tr><td>${h(u.nombre)}</td><td class="num">${h(u.usuario)}</td><td>${h(ROL_NOMBRE[u.rol] || u.rol)}</td><td>${u.activo ? '<span class="tag tag--ok">Activo</span>' : '<span class="tag">Inactivo</span>'}</td><td class="row"><button class="btn btn--sm" data-edit="${h(u.id)}">Editar</button>${u.id !== S.user.id ? `<button class="btn btn--sm btn--danger" data-del="${h(u.id)}">Eliminar</button>` : ''}</td></tr>`).join('')}
+    ${list.map(u => `<tr><td>${h(u.nombre)}</td><td class="num">${h(u.usuario)}</td><td>${h(ROL_NOMBRE[u.rol] || u.rol)}${u.confidencial ? '<div class="small muted">Equipo de convivencia</div>' : ''}</td><td>${u.activo ? '<span class="tag tag--ok">Activo</span>' : '<span class="tag">Inactivo</span>'}${u.cambiar ? ' <span class="tag tag--warn">Clave provisoria</span>' : ''}</td><td class="row"><button class="btn btn--sm" data-edit="${h(u.id)}">Editar</button>${u.id !== S.user.id ? `<button class="btn btn--sm btn--danger" data-del="${h(u.id)}">Eliminar</button>` : ''}</td></tr>`).join('')}
     </tbody></table></div>
     <section class="well stack" style="margin-top:2rem"><h2 style="font-size:var(--text-lg)" id="uf-t">Nuevo usuario</h2>
       <form id="uf" class="stack"><input type="hidden" id="uid">
         <div class="grid-2"><div><label class="f" for="un">Nombre</label><input id="un" required></div><div><label class="f" for="uu">Usuario</label><input id="uu" required autocomplete="off" placeholder="ej. p.jefe7a"></div></div>
         <div class="grid-2"><div><label class="f" for="ur">Perfil</label><select id="ur"><option value="digitador">Digitador: carga respuestas</option><option value="analista">Analista: carga, analiza y ve alertas</option><option value="admin">Administrador: todo, más usuarios y claves</option></select></div>
-          <div><label class="f" for="up">Contraseña <span id="up-hint">(mínimo 8)</span></label><input id="up" type="password" autocomplete="new-password"></div></div>
+          <div><label class="f" for="up">Contraseña provisoria <span id="up-hint">(mínimo 8)</span></label><input id="up" type="password" autocomplete="new-password"></div></div>
+        <p class="small muted">La persona deberá cambiar la contraseña provisoria en su primer ingreso.</p>
+        <label class="row small"><input type="checkbox" id="uc"> Equipo de convivencia: ve encuestas confidenciales y mensajes de la comunidad</label>
         <label class="row small"><input type="checkbox" id="ua" checked> Cuenta activa</label>
         <div class="row"><button class="btn btn--primary">Guardar usuario</button><button type="button" class="btn btn--quiet" id="uf-new">Limpiar</button></div></form></section>`;
   const reset = () => { $('#uf').reset(); $('#uid').value = ''; $('#uu').disabled = false; $('#uf-t').textContent = 'Nuevo usuario'; $('#up-hint').textContent = '(mínimo 8)'; };
   $('#uf-new').onclick = reset;
-  $$('[data-edit]').forEach(b => b.onclick = () => { const u = list.find(x => x.id === b.dataset.edit); $('#uid').value = u.id; $('#un').value = u.nombre; $('#uu').value = u.usuario; $('#uu').disabled = true; $('#ur').value = u.rol; $('#ua').checked = u.activo; $('#up').value = ''; $('#uf-t').textContent = 'Editar ' + u.usuario; $('#up-hint').textContent = '(déjala vacía para no cambiarla)'; $('#un').focus(); });
+  $$('[data-edit]').forEach(b => b.onclick = () => { const u = list.find(x => x.id === b.dataset.edit); $('#uid').value = u.id; $('#un').value = u.nombre; $('#uu').value = u.usuario; $('#uu').disabled = true; $('#ur').value = u.rol; $('#ua').checked = u.activo; $('#uc').checked = !!u.confidencial; $('#up').value = ''; $('#uf-t').textContent = 'Editar ' + u.usuario; $('#up-hint').textContent = '(déjala vacía para no cambiarla)'; $('#un').focus(); });
   $$('[data-del]').forEach(b => b.onclick = async () => { const u = list.find(x => x.id === b.dataset.del); if (!confirm(`¿Eliminar la cuenta de ${u.nombre}?`)) return; busy(b, true); try { await api('deleteUser', { id: u.id }); toast('Usuario eliminado.'); pUsuarios(main); } catch (e) { toast(e.message, true); busy(b, false); } });
   $('#uf').onsubmit = async (ev) => { ev.preventDefault(); const b = $('#uf .btn--primary'); busy(b, true, 'Guardando...');
-    try { await api('saveUser', { usuario: { id: $('#uid').value || undefined, nombre: $('#un').value, usuario: $('#uu').value, rol: $('#ur').value, password: $('#up').value || undefined, activo: $('#ua').checked } }); toast('Usuario guardado.'); pUsuarios(main); }
+    try { await api('saveUser', { usuario: { id: $('#uid').value || undefined, nombre: $('#un').value, usuario: $('#uu').value, rol: $('#ur').value, password: $('#up').value || undefined, activo: $('#ua').checked, confidencial: $('#uc').checked } }); toast('Usuario guardado.'); pUsuarios(main); }
     catch (e) { toast(e.message, true); busy(b, false); } };
 }
 
@@ -1952,54 +2155,253 @@ async function pApi(main) {
   });
 }
 
-/* ---------- Galería de imágenes ---------- */
-async function pGaleria(main) {
-  const sub = 'Fotos de jornadas, talleres y encuentros para la portada y la galería pública.';
-  main.innerHTML = head('Galería de imágenes', sub) + loading();
-  let list; try { list = (await api('listImages')).imagenes || []; } catch (e) { main.innerHTML = head('Galería de imágenes', sub) + errorBox(e); return; }
-  main.innerHTML = head('Galería de imágenes', sub) + `<div class="stack-lg">
-    <section class="sheet stack"><h2 style="font-size:var(--text-lg)">Subir fotos</h2>
-      <p class="note note--warn small">Sube solo fotos de estudiantes que cuenten con autorización de uso de imagen de su familia. Evita fotos donde se identifique a alguien en situaciones sensibles.</p>
-      <form id="gf" class="stack">
-        <div><label class="f" for="gfile">Fotos (JPG o PNG, puedes elegir varias)</label><input id="gfile" type="file" accept="image/*" multiple required></div>
-        <div class="grid-2"><div><label class="f" for="gt">Título</label><input id="gt" type="text" placeholder="ej. Jornada de convivencia 2026"></div>
-          <div><label class="f" for="gl">Dónde se muestra</label><select id="gl"><option value="galeria">Galería</option><option value="portada">Portada y galería</option></select></div></div>
-        <div><label class="f" for="gd">Descripción breve</label><input id="gd" type="text" placeholder="ej. Estudiantes de 7° básico en el taller de mediación"></div>
-        <div class="up-prev" id="gprev"></div>
-        <div class="row"><button class="btn btn--primary">Subir fotos</button><span class="small muted" id="gst"></span></div>
-      </form></section>
-    <section class="stack"><h2 style="font-size:var(--text-lg)">Fotos publicadas (${list.length})</h2>
-      ${list.length ? `<div class="img-admin">${list.map(im => `<article class="img-item" data-id="${h(im.id)}"><img src="${h(im.url)}" alt="${h(im.titulo || 'Foto de convivencia')}" loading="lazy">
-        <div class="stack" style="gap:.5rem;padding:var(--space-md)">
-          <div><label class="f" for="t-${h(im.id)}">Título</label><input id="t-${h(im.id)}" type="text" data-f="titulo" value="${h(im.titulo)}"></div>
-          <div><label class="f" for="d-${h(im.id)}">Descripción</label><input id="d-${h(im.id)}" type="text" data-f="descripcion" value="${h(im.descripcion)}"></div>
-          <div class="grid-2"><div><label class="f" for="l-${h(im.id)}">Lugar</label><select id="l-${h(im.id)}" data-f="lugar"><option value="galeria" ${im.lugar !== 'portada' ? 'selected' : ''}>Galería</option><option value="portada" ${im.lugar === 'portada' ? 'selected' : ''}>Portada</option></select></div>
-            <div><label class="f" for="o-${h(im.id)}">Orden</label><input id="o-${h(im.id)}" type="number" min="1" data-f="orden" value="${Number(im.orden) || 1}"></div></div>
-          <label class="row small"><input type="checkbox" data-f="activo" ${im.activo ? 'checked' : ''}> Visible en la página</label>
-          <div class="row"><button class="btn btn--sm btn--primary" data-g="save">Guardar</button><button class="btn btn--sm btn--danger" data-g="del">Eliminar</button></div>
-        </div></article>`).join('')}</div>`
-      : `<div class="empty"><h3>Todavía no hay fotos</h3><p>Las fotos que subas aparecerán en la portada y en la galería de la página pública.</p></div>`}
-    </section></div>`;
-  $('#gfile').onchange = () => { $('#gprev').innerHTML = Array.from($('#gfile').files).slice(0, 12).map(f => `<img src="${URL.createObjectURL(f)}" alt="">`).join(''); };
-  $('#gf').onsubmit = async (ev) => {
-    ev.preventDefault(); const b = $('#gf .btn--primary'); const files = Array.from($('#gfile').files);
-    if (!files.length) return; busy(b, true, 'Subiendo...'); let ok = 0;
-    for (const [i, f] of files.entries()) {
-      $('#gst').textContent = `Foto ${i + 1} de ${files.length}`;
-      try {
-        const data = (await resizeImage(f, S.demo ? 900 : 1600, S.demo ? 0.7 : 0.82)).split(',')[1];
-        await api('uploadImage', { data, nombre: f.name, titulo: $('#gt').value.trim(), descripcion: $('#gd').value.trim(), lugar: $('#gl').value });
-        ok++;
-      } catch (e) { toast(`${f.name}: ${e.message}`, true); }
-    }
-    if (ok) { toast(`${ok} foto(s) subida(s).`); pGaleria(main); } else busy(b, false);
-  };
-  $$('.img-item').forEach(card => {
-    const id = card.dataset.id; const val = (f) => { const el = $(`[data-f="${f}"]`, card); return el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value) : el.value.trim(); };
-    $('[data-g="save"]', card).onclick = async (ev) => { busy(ev.target, true); try { await api('updateImage', { imagen: { id, titulo: val('titulo'), descripcion: val('descripcion'), lugar: val('lugar'), orden: val('orden'), activo: val('activo') } }); toast('Foto actualizada.'); } catch (e) { toast(e.message, true); } busy(ev.target, false); };
-    $('[data-g="del"]', card).onclick = async (ev) => { if (!confirm('¿Eliminar esta foto? Se envía a la papelera de Drive.')) return; busy(ev.target, true); try { await api('deleteImage', { id }); toast('Foto eliminada.'); pGaleria(main); } catch (e) { toast(e.message, true); busy(ev.target, false); } };
+/* ---------- Fotos y actividades ---------- */
+const CONSENT_NOTE = '<p class="note note--warn small">Sube solo fotos de estudiantes que cuenten con autorización de uso de imagen de su familia. Evita fotos donde se identifique a alguien en situaciones sensibles.</p>';
+function imgSrc(im) { return im.publico === false ? '' : im.url; }
+/* Las fotos de actividades internas no tienen enlace público: se piden al servidor solo para el equipo */
+function loadPrivateImgs(root) {
+  $$('img[data-priv]', root).forEach(async (el) => {
+    try { el.src = (await api('imageData', { id: el.dataset.priv })).dataUrl; } catch (e) { el.alt = 'No se pudo cargar: ' + e.message; }
   });
 }
+function uploaderHtml(id, lugarSel = true) {
+  return `<form id="${id}" class="stack">${CONSENT_NOTE}
+    <div><label class="f" for="${id}-file">Fotos (JPG o PNG, puedes elegir varias)</label><input id="${id}-file" type="file" accept="image/*" multiple required></div>
+    <div class="grid-2"><div><label class="f" for="${id}-t">Título para estas fotos (opcional)</label><input id="${id}-t" type="text"></div>
+      ${lugarSel ? `<div><label class="f" for="${id}-l">Dónde se muestran</label><select id="${id}-l"><option value="portada">Fondo de la portada</option><option value="galeria">Galería («Más momentos»)</option></select></div>` : `<div><label class="f" for="${id}-l">Usar también de fondo en la portada</label><select id="${id}-l"><option value="galeria">No</option><option value="portada">Sí</option></select></div>`}</div>
+    <div><label class="f" for="${id}-d">Descripción breve (opcional)</label><input id="${id}-d" type="text"></div>
+    <div class="up-prev" id="${id}-prev"></div>
+    <div class="row"><button class="btn btn--primary">Subir fotos</button><span class="small muted" id="${id}-st"></span></div></form>`;
+}
+function bindUploader(id, extra, done) {
+  const f = $('#' + id); if (!f) return;
+  $(`#${id}-file`).onchange = () => { $(`#${id}-prev`).innerHTML = Array.from($(`#${id}-file`).files).slice(0, 12).map(x => `<img src="${URL.createObjectURL(x)}" alt="">`).join(''); };
+  f.onsubmit = async (ev) => {
+    ev.preventDefault(); const b = $('.btn--primary', f); const files = Array.from($(`#${id}-file`).files);
+    if (!files.length) return toast('Elige al menos una foto.', true);
+    busy(b, true, 'Subiendo...'); let ok = 0;
+    for (const [i, file] of files.entries()) {
+      $(`#${id}-st`).textContent = `Foto ${i + 1} de ${files.length}`;
+      try {
+        const data = (await resizeImage(file, S.demo ? 900 : 1600, S.demo ? 0.7 : 0.82)).split(',')[1];
+        await api('uploadImage', Object.assign({ data, nombre: file.name, titulo: $(`#${id}-t`).value.trim(), descripcion: $(`#${id}-d`).value.trim(), lugar: $(`#${id}-l`).value }, extra));
+        ok++;
+      } catch (e) { toast(`${file.name}: ${e.message}`, true); }
+    }
+    if (ok) { toast(`${ok} foto(s) subida(s).`); done(); } else busy(b, false);
+  };
+}
+function imgGridHtml(list) {
+  if (!list.length) return `<div class="empty"><h3>Todavía no hay fotos aquí</h3><p>Sube fotos con el formulario.</p></div>`;
+  return `<div class="img-admin">${list.map(im => `<article class="img-item" data-id="${h(im.id)}">${im.publico === false ? `<img data-priv="${h(im.id)}" alt="${h(im.titulo || 'Foto')}">` : `<img src="${h(im.url)}" alt="${h(im.titulo || 'Foto de convivencia')}" loading="lazy">`}
+    <div class="stack" style="gap:.5rem;padding:var(--space-md)">
+      <div><label class="f" for="t-${h(im.id)}">Título</label><input id="t-${h(im.id)}" type="text" data-f="titulo" value="${h(im.titulo)}"></div>
+      <div><label class="f" for="d-${h(im.id)}">Descripción</label><input id="d-${h(im.id)}" type="text" data-f="descripcion" value="${h(im.descripcion)}"></div>
+      <div class="grid-2"><div><label class="f" for="l-${h(im.id)}">Fondo de portada</label><select id="l-${h(im.id)}" data-f="lugar"><option value="galeria" ${im.lugar !== 'portada' ? 'selected' : ''}>No</option><option value="portada" ${im.lugar === 'portada' ? 'selected' : ''}>Sí</option></select></div>
+        <div><label class="f" for="o-${h(im.id)}">Orden</label><input id="o-${h(im.id)}" type="number" min="1" data-f="orden" value="${Number(im.orden) || 1}"></div></div>
+      <label class="row small"><input type="checkbox" data-f="activo" ${im.activo ? 'checked' : ''}> Visible</label>
+      <div class="row"><button class="btn btn--sm btn--primary" data-g="save">Guardar</button><button class="btn btn--sm btn--danger" data-g="del">Eliminar</button></div>
+    </div></article>`).join('')}</div>`;
+}
+function bindImgGrid(root, reload) {
+  loadPrivateImgs(root);
+  $$('.img-item', root).forEach(card => {
+    const id = card.dataset.id; const val = (f) => { const el = $(`[data-f="${f}"]`, card); return el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value) : el.value.trim(); };
+    $('[data-g="save"]', card).onclick = async (ev) => { busy(ev.target, true); try { await api('updateImage', { imagen: { id, titulo: val('titulo'), descripcion: val('descripcion'), lugar: val('lugar'), orden: val('orden'), activo: val('activo') } }); toast('Foto actualizada.'); } catch (e) { toast(e.message, true); } busy(ev.target, false); };
+    $('[data-g="del"]', card).onclick = async (ev) => { if (!confirm('¿Eliminar esta foto? Se envía a la papelera de Drive.')) return; busy(ev.target, true); try { await api('deleteImage', { id }); toast('Foto eliminada.'); reload(); } catch (e) { toast(e.message, true); busy(ev.target, false); } };
+  });
+}
+function actFormHtml(a = {}) {
+  return `<form id="af" class="stack">
+    <div class="grid-2"><div><label class="f" for="af-n">Nombre de la actividad</label><input id="af-n" type="text" required maxlength="150" value="${h(a.nombre || '')}" placeholder="ej. Jornada de convivencia escolar"></div>
+      <div><label class="f" for="af-f">Fecha</label><input id="af-f" type="date" value="${h(a.fecha || '')}"></div></div>
+    <div><label class="f" for="af-a">Acción o instrumento del PGCE (opcional)</label><input id="af-a" type="text" maxlength="200" value="${h(a.accion || '')}" placeholder="ej. OE2 · Taller de mediación entre pares"></div>
+    <div><label class="f" for="af-d">Descripción</label><textarea id="af-d" rows="3" maxlength="2000" placeholder="Qué se hizo, con quiénes y qué resultado tuvo.">${h(a.descripcion || '')}</textarea></div>
+    <label class="row small"><input type="checkbox" id="af-p" ${a.publica ? 'checked' : ''}> Mostrar en la página pública. Si no la marcas, queda solo como evidencia interna del equipo y sus fotos no tienen enlace público.</label>
+    <div class="row"><button class="btn btn--primary">${a.id ? 'Guardar cambios' : 'Crear actividad'}</button></div></form>`;
+}
+function readActForm(id) { return { id, nombre: $('#af-n').value.trim(), fecha: $('#af-f').value, accion: $('#af-a').value.trim(), descripcion: $('#af-d').value.trim(), publica: $('#af-p').checked }; }
+
+async function pGaleria(main, rest, params) {
+  const aid = params && params.get('a');
+  if (aid) return pActividad(main, aid);
+  const sub = 'Actividades con su galería de fotos como evidencia, y las fotos de fondo de la portada.';
+  main.innerHTML = head('Fotos y actividades', sub) + loading();
+  let acts, sueltas;
+  try { [acts, sueltas] = await Promise.all([api('listActivities').then(r => r.actividades || []), api('listImages', { actividadId: '' }).then(r => r.imagenes || [])]); }
+  catch (e) { main.innerHTML = head('Fotos y actividades', sub) + errorBox(e); return; }
+  main.innerHTML = head('Fotos y actividades', sub) + `<div class="stack-lg">
+    <section class="stack"><div class="spread"><h2 style="font-size:var(--text-lg)">Actividades (${acts.length})</h2></div>
+      ${acts.length ? `<div class="img-admin">${acts.map(a => `<article class="img-item"><div class="stack" style="gap:.4rem;padding:var(--space-md)">
+        <div class="spread"><h3 style="font-size:var(--text-md)">${h(a.nombre)}</h3>${a.publica ? '<span class="tag tag--ok">Pública</span>' : '<span class="tag">Solo equipo</span>'}</div>
+        <p class="small muted">${h([fmtDia(a.fecha), a.fotos + (a.fotos === 1 ? ' foto' : ' fotos')].filter(Boolean).join(' · '))}</p>${a.accion ? `<p class="small">${h(a.accion)}</p>` : ''}
+        <div class="row"><a class="btn btn--sm btn--primary" href="#/panel/galeria?a=${encodeURIComponent(a.id)}">Abrir y subir fotos</a><a class="btn btn--sm" href="#/panel/evidencia/${encodeURIComponent(a.id)}">Ficha de evidencia</a></div></div></article>`).join('')}</div>`
+      : `<div class="empty"><h3>Aún no hay actividades</h3><p>Crea una actividad (jornada, taller, encuentro) y sube sus fotos: quedan como evidencia del plan.</p></div>`}
+    </section>
+    <section class="well stack"><h2 style="font-size:var(--text-lg)">Nueva actividad</h2>${actFormHtml()}</section>
+    <section class="sheet stack"><h2 style="font-size:var(--text-lg)">Fotos de fondo de la portada</h2>
+      <p class="small muted">Estas fotos pasan una tras otra detrás del título de la página. Si no hay ninguna, se usan las fotos de las actividades públicas. Usa fotos horizontales y luminosas.</p>
+      ${uploaderHtml('gp')}</section>
+    <section class="stack" id="g-sueltas"><h2 style="font-size:var(--text-lg)">Fotos de portada y galería (${sueltas.length})</h2>${imgGridHtml(sueltas)}</section></div>`;
+  $('#af').onsubmit = async (ev) => { ev.preventDefault(); const d = readActForm(); if (!d.nombre) return toast('Escribe el nombre de la actividad.', true); const b = $('#af .btn--primary'); busy(b, true, 'Creando...');
+    try { const r = await api('saveActivity', { actividad: d }); toast('Actividad creada. Ahora sube sus fotos.'); go('/panel/galeria?a=' + encodeURIComponent(r.id)); } catch (e) { toast(e.message, true); busy(b, false); } };
+  bindUploader('gp', {}, () => pGaleria(main, rest, params));
+  bindImgGrid($('#g-sueltas'), () => pGaleria(main, rest, params));
+}
+
+async function pActividad(main, id) {
+  main.innerHTML = head('Actividad') + loading();
+  let a, imgs;
+  try { [a, imgs] = await Promise.all([api('listActivities').then(r => (r.actividades || []).find(x => x.id === id)), api('listImages', { actividadId: id }).then(r => r.imagenes || [])]); }
+  catch (e) { main.innerHTML = head('Actividad') + errorBox(e); return; }
+  if (!a) { main.innerHTML = head('Actividad') + `<div class="empty"><h3>La actividad no existe</h3><p><a href="#/panel/galeria">Volver</a></p></div>`; return; }
+  const back = `<a class="btn" href="#/panel/galeria">Todas las actividades</a>`;
+  main.innerHTML = head(a.nombre, `${h(fmtDia(a.fecha) || 'Sin fecha')} · ${a.publica ? 'Pública en la página' : 'Solo evidencia interna'} · ${imgs.length} fotos`, `${back}<a class="btn" href="#/panel/evidencia/${encodeURIComponent(a.id)}">Ficha de evidencia</a>${a.publica ? `<a class="btn" href="#/actividad/${encodeURIComponent(a.id)}" target="_blank" rel="noopener">Ver en la página</a>` : ''}`) + `<div class="stack-lg">
+    <section class="sheet stack"><h2 style="font-size:var(--text-lg)">Subir fotos de la actividad</h2>${uploaderHtml('ga', false)}</section>
+    <section class="stack" id="g-act"><h2 style="font-size:var(--text-lg)">Fotos (${imgs.length})</h2>${imgGridHtml(imgs)}</section>
+    <section class="well stack"><h2 style="font-size:var(--text-lg)">Datos de la actividad</h2>${actFormHtml(a)}
+      <div class="row"><button class="btn btn--danger btn--sm" id="af-del">Eliminar actividad y sus fotos</button></div></section></div>`;
+  const reload = () => pActividad(main, id);
+  bindUploader('ga', { actividadId: id }, reload);
+  bindImgGrid($('#g-act'), reload);
+  $('#af').onsubmit = async (ev) => { ev.preventDefault(); const d = readActForm(id); if (!d.nombre) return toast('Escribe el nombre de la actividad.', true); const b = $('#af .btn--primary'); busy(b, true, 'Guardando...');
+    try { await api('saveActivity', { actividad: d }); toast(d.publica !== a.publica ? (d.publica ? 'Actividad publicada en la página.' : 'Actividad oculta: sus fotos ya no tienen enlace público.') : 'Cambios guardados.'); reload(); } catch (e) { toast(e.message, true); busy(b, false); } };
+  $('#af-del').onclick = async (ev) => { if (!confirm(`¿Eliminar «${a.nombre}» y sus ${imgs.length} fotos? Las fotos van a la papelera de Drive.`)) return; busy(ev.target, true); try { await api('deleteActivity', { id }); toast('Actividad eliminada.'); go('/panel/galeria'); } catch (e) { toast(e.message, true); busy(ev.target, false); } };
+}
+
+/* Ficha imprimible de evidencia de una actividad */
+async function pEvidencia(main, rest) {
+  const id = decodeURIComponent(rest[0] || '');
+  main.innerHTML = head('Ficha de evidencia') + loading();
+  let a, imgs;
+  try { [a, imgs] = await Promise.all([api('listActivities').then(r => (r.actividades || []).find(x => x.id === id)), api('listImages', { actividadId: id }).then(r => (r.imagenes || []).filter(x => x.activo))]); }
+  catch (e) { main.innerHTML = head('Ficha de evidencia') + errorBox(e); return; }
+  if (!a) { main.innerHTML = head('Ficha de evidencia') + `<div class="empty"><h3>La actividad no existe</h3></div>`; return; }
+  main.innerHTML = head('Ficha de evidencia', 'Lista para imprimir o guardar como PDF.', `<a class="btn" href="#/panel/galeria?a=${encodeURIComponent(a.id)}">Volver a la actividad</a><button class="btn btn--primary" onclick="print()">Imprimir o PDF</button>`) + `
+    <article class="paper-doc ev">
+      <div class="ev-head">${badgeImg()}<div><p class="small muted">${h(APP.colegio)} · Plan de Gestión de la Convivencia Educativa 2027–2030</p><h1>Ficha de evidencia</h1></div></div>
+      <table class="ev-data"><tbody>
+        <tr><th>Actividad</th><td>${h(a.nombre)}</td></tr>
+        <tr><th>Fecha</th><td>${h(fmtDia(a.fecha) || '—')}</td></tr>
+        <tr><th>Acción o instrumento del PGCE</th><td>${h(a.accion || '—')}</td></tr>
+        <tr><th>Descripción</th><td>${h(a.descripcion || '—')}</td></tr>
+        <tr><th>Registro fotográfico</th><td>${imgs.length} ${imgs.length === 1 ? 'foto' : 'fotos'}</td></tr>
+        <tr><th>Registrada por</th><td>${h(a.usuario || '—')}, ${fmtFecha(a.creado)}</td></tr>
+      </tbody></table>
+      <div class="ev-grid">${imgs.map((im, i) => `<figure>${im.publico === false ? `<img data-priv="${h(im.id)}" alt="">` : `<img src="${h(im.url)}" alt="">`}<figcaption>Foto ${i + 1}${im.titulo ? ': ' + h(im.titulo) : ''}${im.descripcion ? '. ' + h(im.descripcion) : ''}</figcaption></figure>`).join('')}</div>
+      <div class="ev-sign"><div>Firma responsable de convivencia</div><div>Firma Dirección</div></div>
+      <p class="small muted">Generada el ${fmtFecha(new Date().toISOString())}. Las fotos cuentan con autorización de uso de imagen de las familias.</p>
+    </article>`;
+  loadPrivateImgs(main);
+}
+
+/* ---------- Mensajes recibidos ---------- */
+const EST_MSG = { nuevo: 'Nuevo', revision: 'En revisión', respondido: 'Respondido', derivado: 'Derivado a protocolo', cerrado: 'Cerrado' };
+async function pMensajes(main, rest, params) {
+  const sub = 'Consultas, sugerencias, reclamos y pedidos de conversar enviados desde la página. Información confidencial del equipo de convivencia.';
+  main.innerHTML = head('Mensajes recibidos', sub) + loading();
+  let list; try { list = (await api('listMessages')).mensajes || []; } catch (e) { main.innerHTML = head('Mensajes recibidos', sub) + errorBox(e); return; }
+  const fe = params.get('e') || 'abiertos', ft = params.get('t') || '';
+  const shown = list.filter(m => (fe === 'todos' || (fe === 'abiertos' ? m.estado !== 'cerrado' : m.estado === fe)) && (!ft || m.tipo === ft));
+  const cuenta = (e) => list.filter(m => m.estado === e).length;
+  const prio = (t) => t === 'Necesito conversar' || t === 'Informar una situación';
+  main.innerHTML = head('Mensajes recibidos', sub, admin_correo_btn()) + `
+    <div class="stats" style="margin-bottom:1.5rem"><div class="stat"><b>${cuenta('nuevo')}</b><span>nuevos</span></div><div class="stat"><b>${cuenta('revision')}</b><span>en revisión</span></div><div class="stat"><b>${cuenta('derivado')}</b><span>derivados a protocolo</span></div><div class="stat"><b>${list.length}</b><span>en total</span></div></div>
+    <div class="grid-3" style="margin-bottom:1.5rem">
+      <div><label class="f" for="me">Estado</label><select id="me">${[['abiertos', 'Sin cerrar'], ...Object.entries(EST_MSG), ['todos', 'Todos']].map(([k, l]) => `<option value="${k}" ${k === fe ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div><label class="f" for="mt">Tipo</label><select id="mt"><option value="">Todos</option>${TIPOS_MSG.map(([t]) => `<option ${t === ft ? 'selected' : ''}>${h(t)}</option>`).join('')}</select></div></div>
+    ${shown.length ? `<div class="stack">${shown.map(m => `<article class="sheet sheet--tight stack" data-id="${h(m.id)}" style="gap:.6rem">
+      <div class="spread"><div class="row"><span class="tag ${prio(m.tipo) ? 'tag--err' : 'tag--on'}">${h(m.tipo)}</span><span class="num small">Folio ${h(m.folio)}</span></div><span class="small muted">${fmtFecha(m.fecha)}</span></div>
+      <p class="small"><b>${h(m.nombre || 'Sin nombre en la base')}</b>${m.estamento ? ' · ' + h(m.estamento) : ''}${m.curso ? ' · ' + h(m.curso) : ''}<br>${m.contacto ? `<a href="mailto:${h(m.contacto)}?subject=${encodeURIComponent('Tu mensaje al equipo de convivencia · folio ' + m.folio)}">${h(m.contacto)}</a>` : 'Sin correo'}${m.telefono ? ' · Tel. ' + h(m.telefono) : ''}</p>
+      <p style="white-space:pre-wrap">${h(m.mensaje)}</p>
+      <div class="grid-2"><div><label class="f" for="ms-${h(m.id)}">Estado</label><select id="ms-${h(m.id)}" data-st>${Object.entries(EST_MSG).map(([k, l]) => `<option value="${k}" ${m.estado === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+        <div><label class="f" for="mn-${h(m.id)}">Nota de seguimiento</label><input id="mn-${h(m.id)}" data-nota type="text" value="${h(m.nota || '')}" placeholder="Quién responde, cuándo y cómo"></div></div>
+      <div class="spread"><span class="small muted">${m.atendidoPor ? `Actualizado por ${h(m.atendidoPor)}, ${fmtFecha(m.fechaEstado)}. ` : ''}${m.correo ? 'Aviso por correo: ' + h(m.correo.replace(/ \d{4}-.*/, '')) : ''}</span><button class="btn btn--sm btn--primary" data-save>Guardar</button></div>
+    </article>`).join('')}</div>` : `<div class="empty"><h3>No hay mensajes en esta vista</h3><p>${list.length ? 'Cambia los filtros para ver otros mensajes.' : 'Los mensajes enviados desde «Escríbenos» en la página aparecerán aquí.'}</p></div>`}
+    <p class="small muted" style="margin-top:1rem">Si un mensaje da cuenta de una posible vulneración de derechos, activa el protocolo correspondiente y registra aquí la derivación, sin copiar detalles sensibles en la nota.</p>`;
+  const nav = () => go(`/panel/mensajes?e=${$('#me').value}&t=${encodeURIComponent($('#mt').value)}`);
+  $('#me').onchange = nav; $('#mt').onchange = nav;
+  $$('[data-save]', main).forEach(b => b.onclick = async () => {
+    const card = b.closest('[data-id]'); busy(b, true);
+    try { await api('setMessageState', { id: card.dataset.id, estado: $('[data-st]', card).value, nota: $('[data-nota]', card).value }); toast('Seguimiento guardado.'); } catch (e) { toast(e.message, true); } finally { busy(b, false); }
+  });
+}
+/* ---------- Base de correos de la comunidad ---------- */
+/* Lee CSV (coma o punto y coma) o texto pegado desde Excel (tabulado) */
+function parseTabla(text) {
+  const first = String(text).replace(/^﻿/, '').split(/\r?\n/)[0] || '';
+  if (first.includes('\t')) return String(text).split(/\r?\n/).map(l => l.split('\t')).filter(r => r.some(x => x.trim()));
+  return parseCsv(text);
+}
+function mapComunidad(rows) {
+  if (!rows.length) return [];
+  const hd = rows[0].map(x => norm(x));
+  const col = (...names) => hd.findIndex(x => names.some(n => x.includes(n)));
+  let ic = col('correo', 'email', 'mail'), inn = col('nombre', 'name'), ie = col('estamento', 'tipo', 'perfil', 'rol'), ik = col('curso', 'nivel');
+  let data = rows.slice(1);
+  if (ic < 0) { ic = rows[0].findIndex(x => /@/.test(x)); data = rows; } // sin encabezados
+  if (ic < 0) return [];
+  return data.map(r => ({ correo: (r[ic] || '').trim(), nombre: inn >= 0 ? (r[inn] || '').trim() : '', estamento: ie >= 0 ? (r[ie] || '').trim() : '', curso: ik >= 0 ? (r[ik] || '').trim() : '' })).filter(x => x.correo);
+}
+async function pComunidad(main) {
+  const admin = hasRole('admin');
+  const sub = 'Correos de estudiantes, apoderados y funcionarios. Solo estas personas pueden enviar mensajes al equipo desde la página.';
+  main.innerHTML = head('Base de correos', sub) + loading();
+  let st; try { st = await api('communityStats'); } catch (e) { main.innerHTML = head('Base de correos', sub) + errorBox(e); return; }
+  const por = Object.entries(st.porEstamento || {}).sort((a, b) => b[1] - a[1]);
+  main.innerHTML = head('Base de correos', sub, admin ? '<button class="btn" id="cm-exp">Descargar base (CSV)</button>' : '') + `
+    <div class="stats" style="margin-bottom:1.5rem"><div class="stat"><b>${st.activos}</b><span>correos habilitados</span></div>${por.slice(0, 3).map(([e, n]) => `<div class="stat"><b>${n}</b><span>${h(e)}</span></div>`).join('')}</div>
+    ${st.total ? `<p class="small muted" style="margin-bottom:1.5rem">Última carga: ${fmtFecha(st.actualizado)}.</p>` : '<div class="note note--warn" style="margin-bottom:1.5rem"><p><b>La base está vacía:</b> mientras no se cargue, nadie puede enviar mensajes desde la página.</p></div>'}
+    <div class="stack-lg">
+    ${admin ? `<section class="sheet stack"><h2 style="font-size:var(--text-lg)">Cargar o actualizar la base</h2>
+      <p class="small muted">Sube un archivo CSV (en Excel: Archivo › Guardar como › CSV) o pega las filas copiadas desde Excel o Google Sheets. Columnas: <b>correo</b>, <b>nombre</b>, <b>estamento</b> (Estudiante, Apoderado/a, Docente, Funcionario/a) y <b>curso</b>. Solo el correo es obligatorio.</p>
+      <div class="row"><button type="button" class="btn btn--sm btn--quiet" id="cm-tpl">Descargar plantilla</button></div>
+      <div><label class="f" for="cm-file">Archivo CSV</label><input id="cm-file" type="file" accept=".csv,.txt,text/csv"></div>
+      <div><label class="f" for="cm-txt">O pega aquí las filas (con la fila de títulos)</label><textarea id="cm-txt" rows="6" class="num" style="font-size:var(--text-xs)" placeholder="correo	nombre	estamento	curso"></textarea></div>
+      <div class="grid-2"><div><label class="f" for="cm-modo">Cómo cargar</label><select id="cm-modo"><option value="agregar">Agregar y actualizar (conserva los que ya están)</option><option value="reemplazar">Reemplazar toda la base (inicio de año)</option></select></div></div>
+      <div id="cm-prev"></div>
+      <div class="row"><button class="btn btn--primary" id="cm-go">Revisar y cargar</button></div>
+      <p class="small muted">Son datos personales: úsalos solo para este fin y mantenlos al día (quita a quienes dejan el colegio).</p></section>` : ''}
+    <section class="sheet stack"><h2 style="font-size:var(--text-lg)">Buscar una persona</h2>
+      <div class="row"><input id="cm-q" type="search" placeholder="Correo, nombre o curso" style="max-width:24rem" aria-label="Buscar en la base"><button class="btn" id="cm-s">Buscar</button></div>
+      <div id="cm-res"></div></section></div>`;
+  const search = async () => {
+    const q = $('#cm-q').value.trim(); if (q.length < 3) return toast('Escribe al menos 3 letras.', true);
+    try {
+      const l = (await api('communitySearch', { q })).personas || [];
+      $('#cm-res').innerHTML = l.length ? `<div class="table-scroll"><table><thead><tr><th>Correo</th><th>Nombre</th><th>Estamento</th><th>Curso</th><th>Estado</th>${admin ? '<th></th>' : ''}</tr></thead><tbody>${l.map(p => `<tr data-c="${h(p.correo)}"><td class="num small">${h(p.correo)}</td><td>${h(p.nombre)}</td><td>${h(p.estamento)}</td><td>${h(p.curso)}</td><td>${p.activo ? '<span class="tag tag--ok">Habilitado</span>' : '<span class="tag">Deshabilitado</span>'}</td>${admin ? `<td class="row"><button class="btn btn--sm" data-cm="tog" data-on="${p.activo ? 0 : 1}">${p.activo ? 'Deshabilitar' : 'Habilitar'}</button><button class="btn btn--sm btn--danger" data-cm="del">Quitar</button></td>` : ''}</tr>`).join('')}</tbody></table></div>${l.length === 50 ? '<p class="small muted">Se muestran los primeros 50.</p>' : ''}`
+        : '<p class="small muted">Sin resultados.</p>';
+      $$('[data-cm]', $('#cm-res')).forEach(b => b.onclick = async () => {
+        const c = b.closest('tr').dataset.c; if (b.dataset.cm === 'del' && !confirm(`¿Quitar ${c} de la base?`)) return; busy(b, true);
+        try { await api('communitySet', b.dataset.cm === 'del' ? { correo: c, eliminar: true } : { correo: c, activo: b.dataset.on === '1' }); toast('Listo.'); search(); } catch (e) { toast(e.message, true); busy(b, false); }
+      });
+    } catch (e) { toast(e.message, true); }
+  };
+  $('#cm-s').onclick = search; $('#cm-q').onkeydown = (ev) => { if (ev.key === 'Enter') search(); };
+  if (!admin) return;
+  $('#cm-tpl').onclick = () => download('base-correos-convivencia.csv', '﻿correo;nombre;estamento;curso\nnombre.apellido@andaliensur.cl;Nombre Apellido;Estudiante;7° A\napoderado@gmail.com;Nombre Apoderado;Apoderado/a;7° A\nfuncionario@andaliensur.cl;Nombre Funcionario;Docente;\n', 'text/csv');
+  $('#cm-exp').onclick = async (ev) => { busy(ev.target, true); try { const l = (await api('communityExport')).personas || []; const q = (s) => `"${String(s || '').replace(/"/g, '""')}"`; download('base-correos-convivencia.csv', '﻿correo;nombre;estamento;curso;habilitado\n' + l.map(p => [p.correo, p.nombre, p.estamento, p.curso, p.activo ? 'si' : 'no'].map(q).join(';')).join('\n'), 'text/csv'); } catch (e) { toast(e.message, true); } busy(ev.target, false); };
+  $('#cm-file').onchange = async () => { const f = $('#cm-file').files[0]; if (f) $('#cm-txt').value = await f.text(); };
+  let listos = null;
+  $('#cm-go').onclick = async (ev) => {
+    if (!listos) {
+      const regs = mapComunidad(parseTabla($('#cm-txt').value));
+      if (!regs.length) return toast('No encontré una columna de correos. Revisa que haya una columna «correo».', true);
+      const malos = regs.filter(x => !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(x.correo));
+      const cuenta = {}; regs.filter(x => !malos.includes(x)).forEach(x => { const e = x.estamento || 'Sin estamento'; cuenta[e] = (cuenta[e] || 0) + 1; });
+      $('#cm-prev').innerHTML = `<div class="well stack small"><p><b>${regs.length - malos.length}</b> correos válidos${malos.length ? `, <b>${malos.length}</b> con formato incorrecto (no se cargan)` : ''}. ${Object.entries(cuenta).map(([e, n]) => `${h(e)}: ${n}`).join(', ')}.</p>
+        <div class="table-scroll"><table><thead><tr><th>Correo</th><th>Nombre</th><th>Estamento</th><th>Curso</th></tr></thead><tbody>${regs.slice(0, 5).map(x => `<tr><td class="num">${h(x.correo)}</td><td>${h(x.nombre)}</td><td>${h(x.estamento)}</td><td>${h(x.curso)}</td></tr>`).join('')}</tbody></table></div>
+        ${$('#cm-modo').value === 'reemplazar' ? '<p class="note note--warn">Se borrará la base actual y quedará solo esta lista.</p>' : ''}</div>`;
+      listos = regs.filter(x => !malos.includes(x)); ev.target.textContent = `Confirmar carga de ${listos.length} correos`;
+      $('#cm-txt').oninput = $('#cm-modo').onchange = () => { listos = null; ev.target.textContent = 'Revisar y cargar'; $('#cm-prev').innerHTML = ''; };
+      return;
+    }
+    busy(ev.target, true, 'Cargando...');
+    try { const r = await api('communityImport', { registros: listos, modo: $('#cm-modo').value }); toast(`${r.cargados} correos cargados. La base tiene ${r.total}.${r.nRechazados ? ` ${r.nRechazados} rechazados.` : ''}`); pComunidad(main); }
+    catch (e) { toast(e.message, true); busy(ev.target, false); }
+  };
+}
+function admin_correo_btn() { return hasRole('admin') ? `<a class="btn" href="#/panel/ajustes">Correo de aviso</a>` : ''; }
 
 /* ---------- Ajustes ---------- */
 async function pAjustes(main) {
@@ -2010,10 +2412,19 @@ async function pAjustes(main) {
       <div><label class="f" for="pu">URL pública</label><input id="pu" type="url" value="${h(S.settings.publicUrl || '')}" placeholder="${h(publicBase())}" ${admin ? '' : 'disabled'}></div>
       ${admin ? '<div class="row"><button class="btn btn--primary" id="pu-save">Guardar</button></div>' : '<p class="small muted">Solo el administrador puede cambiarla.</p>'}
       <p class="small">Los QR usan ahora: <span class="qr-url">${h(publicBase())}</span></p></section>
+    ${admin ? `<section class="sheet stack"><h2 style="font-size:var(--text-lg)">Correo del equipo para los mensajes</h2>
+      <p class="small muted">Cada consulta, sugerencia, reclamo o pedido de conversar que llegue desde la página se guarda en «Mensajes recibidos» y se avisa a estos correos. Sirve Gmail o el correo institucional (@andaliensur.cl). Separa varios con coma.</p>
+      <div><label class="f" for="ce">Correos</label><input id="ce" type="text" placeholder="convivencia@andaliensur.cl, equipo.convivencia@gmail.com"></div>
+      <div class="row"><button class="btn btn--primary" id="ce-save">Guardar correos</button><button class="btn" id="ce-test">Enviar correo de prueba</button><span class="small muted" id="ce-q"></span></div></section>` : ''}
     <section class="sheet stack"><h2 style="font-size:var(--text-lg)">Servidor (Apps Script)</h2>
       ${IN_GAS ? '<p>La página se sirve desde Apps Script y usa su propio servidor.</p>' : `<div><label class="f" for="au">URL de la aplicación web</label><input id="au" type="url" value="${h(S.apiUrl)}"></div><div class="row"><button class="btn" id="au-save">Guardar en este equipo</button><button class="btn" id="au-test">Probar conexión</button></div>`}
       ${S.demo ? '<p class="note note--warn small">Modo demostración activo: los datos quedan solo en este navegador.</p>' : ''}</section>
     ${pendingBox()}</div>`;
+  if (admin) {
+    api('getPrivateSettings').then(r => { $('#ce').value = r.contactEmails || ''; if (r.cuotaCorreo >= 0) $('#ce-q').textContent = `Quedan ${r.cuotaCorreo} correos disponibles hoy.`; }).catch(e => { $('#ce-q').textContent = e.message; });
+    $('#ce-save').onclick = async (ev) => { busy(ev.target, true); try { await api('saveSettings', { settings: { contactEmails: $('#ce').value } }); toast('Correos guardados.'); } catch (e) { toast(e.message, true); } busy(ev.target, false); };
+    $('#ce-test').onclick = async (ev) => { busy(ev.target, true, 'Enviando...'); try { const r = await api('testEmail'); toast('Correo de prueba enviado a ' + r.enviadoA + '. Revisa también la carpeta de spam.'); } catch (e) { toast(e.message, true); } busy(ev.target, false); };
+  }
   if (admin) $('#pu-save').onclick = async (ev) => { busy(ev.target, true); try { await api('saveSettings', { settings: { publicUrl: $('#pu').value.trim() } }); S.settings.publicUrl = $('#pu').value.trim(); toast('Dirección guardada.'); pAjustes(main); } catch (e) { toast(e.message, true); busy(ev.target, false); } };
   if (!IN_GAS) {
     $('#au-save').onclick = () => { S.apiUrl = $('#au').value.trim(); toast('URL guardada en este equipo.'); };
@@ -2035,10 +2446,11 @@ async function route() {
   const [path, qs] = (raw || '/').split('?');
   const parts = path.split('/').filter(Boolean); const params = new URLSearchParams(qs || '');
   if (parts[0] === 'r' && parts[1]) return viewRespond(decodeURIComponent(parts[1]), params);
+  if (parts[0] === 'actividad' && parts[1]) return viewActividad(decodeURIComponent(parts[1]));
+  if (parts[0] === 'clave') return viewClave();
   if (parts[0] === 'ingresar') return viewLogin();
   if (parts[0] === 'panel') { if (!S.token) return go('/ingresar'); return viewPanel(parts[1] || 'resumen', parts.slice(2), params); }
-  if (!raw || path === '/') return viewHome();
-  viewHome();
+  viewHome(params);
 }
 window.addEventListener('hashchange', () => { if (!location.hash.slice(1).startsWith('/panel')) { const a = $('.app'); if (a) a.remove(); } route(); });
 window.addEventListener('online', flushPending);
