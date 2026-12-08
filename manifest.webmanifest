@@ -1,0 +1,22 @@
+{
+  "name": "Convivencia 2027 · Colegio Marina de Chile",
+  "short_name": "Convivencia",
+  "description": "Encuestas, mensajes y panel del equipo de convivencia del Colegio Marina de Chile.",
+  "lang": "es-CL",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F2F5F9",
+  "theme_color": "#0F69B4",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Escríbenos", "url": "./#/?s=contacto" },
+    { "name": "Panel del equipo", "url": "./#/ingresar" }
+  ]
+}

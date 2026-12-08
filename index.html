@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Convivencia 2027 · Colegio Marina de Chile</title>
 <meta name="description" content="Instrumentos del Plan de Gestión de la Convivencia Educativa 2027–2030 del Colegio Marina de Chile: responder, traspasar y analizar.">
-<link rel="icon" href="insignia.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0F69B4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Convivencia">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -126,7 +132,7 @@ img { max-width: 100%; display: block; }
 .btn--lg { min-height: 3rem; padding: 0 var(--space-xl); font-size: var(--text-base); }
 
 label.f, .f-label { display: block; font: 500 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); margin-bottom: var(--space-2xs); }
-input[type=text], input[type=email], input[type=password], input[type=url], input[type=number], input[type=search], select, textarea {
+input:not([type]), input[type=text], input[type=email], input[type=tel], input[type=password], input[type=url], input[type=number], input[type=search], input[type=date], select, textarea {
   width: 100%; min-height: 2.5rem; padding: var(--space-xs) var(--space-sm);
   border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-pill);
   background: var(--color-sheet); color: var(--color-ink); font: 400 var(--text-base)/1.4 var(--font-body);
@@ -205,7 +211,7 @@ tbody tr.is-now td:first-child { box-shadow: inset 3px 0 0 var(--color-accent); 
 .hero2 h1 em { font-style: normal; color: var(--c-sun); }
 .hero2 .lead { font-size: var(--text-md); color: var(--color-white-80); margin-top: var(--space-lg); max-width: 36ch; }
 .hero2 .row { margin-top: var(--space-xl); }
-.hero2 .hero-badge { width: 14rem; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, .45)); }
+.hero2 .hero-badge { width: 17rem; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, .45)); }
 .hero2 .caption { margin-top: var(--space-lg); font-size: var(--text-xs); color: var(--color-white-80); }
 .dots { display: flex; gap: 0.4rem; margin-top: var(--space-xl); }
 .dots button { width: 1.75rem; height: 0.3rem; border: 0; padding: 0; border-radius: 3px; background: var(--color-white-20); cursor: pointer; transition: background-color var(--dur-short) var(--ease); }
@@ -319,22 +325,76 @@ tbody tr.is-now td:first-child { box-shadow: inset 3px 0 0 var(--color-accent); 
 
 /* contacto */
 .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
-.contact-side { background: linear-gradient(140deg, var(--c-teal) 0%, var(--c-sky) 60%, var(--c-violet) 100%); color: var(--color-white); border-radius: var(--radius-card); padding: var(--space-xl); box-shadow: var(--shadow-md); }
-.contact-side h2 { color: var(--color-white); font-size: var(--text-xl); }
-.contact-side p, .contact-side li { color: var(--color-white-80); font-size: var(--text-sm); }
-.contact-side ul { padding-left: 1.1rem; margin: var(--space-md) 0 0; display: grid; gap: var(--space-xs); }
-.contact-side .help { margin-top: var(--space-lg); padding: var(--space-md); border-radius: var(--radius-pill); background: var(--color-white-10); border: 1px solid var(--color-white-20); }
-.contact-side .help b { color: var(--color-white); }
+.contact-side { background: var(--c-sun-wash); color: var(--color-ink-2); border-radius: var(--radius-card); padding: var(--space-xl); box-shadow: var(--shadow-md); border-top: 6px solid var(--c-coral); position: relative; }
+.contact-ico { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--c-coral); color: var(--color-white); margin-bottom: var(--space-md); }
+.contact-ico svg { width: 1.75rem; height: 1.75rem; }
+.contact-side h2 { color: var(--color-ink); font-size: var(--text-xl); }
+.contact-lead { margin-top: var(--space-xs); font-size: var(--text-md); line-height: 1.4; color: var(--color-ink-2); }
+.steps { list-style: none; counter-reset: st; padding: 0; margin: var(--space-lg) 0 0; display: grid; gap: var(--space-sm); }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--space-sm); align-items: center; font-size: var(--text-base); }
+.steps li::before { content: counter(st); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; font: 700 var(--text-base)/1 var(--font-display); color: var(--color-white); background: var(--c-teal); }
+.steps li:nth-child(2)::before { background: var(--c-sky); }
+.steps li:nth-child(3)::before { background: var(--c-leaf); }
+.steps b { color: var(--color-ink); }
+.trust { margin: var(--space-lg) 0 0; padding: var(--space-md) 0 0 1.1rem; border-top: 1px solid var(--color-rule); display: grid; gap: var(--space-2xs); color: var(--color-muted); }
+.contact-side .help { margin-top: var(--space-lg); padding: var(--space-md); border-radius: var(--radius-pill); background: var(--c-coral-wash); border: 1px solid var(--c-coral); color: var(--c-coral-ink); font-size: var(--text-sm); }
+.contact-side .help b, .contact-side .help a { color: var(--c-coral-ink); font-weight: 700; }
 .contact-form { background: var(--color-sheet); border-radius: var(--radius-card); box-shadow: var(--shadow-md); padding: var(--space-xl); }
-.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); border: 0; padding: 0; margin: 0; }
-.chips legend { padding: 0; margin-bottom: var(--space-xs); }
-.chip { position: relative; }
-.chip input { position: absolute; opacity: 0; pointer-events: none; }
-.chip span { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 var(--space-md); border: 1px solid var(--color-rule); border-radius: 999px; font-size: var(--text-sm); cursor: pointer; background: var(--color-sheet); color: var(--color-ink-2); transition: background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease); }
-.chip span:hover { border-color: var(--color-accent); }
-.chip input:checked + span { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
-.chip input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.chip.prio input:checked + span { background: var(--c-coral-ink); border-color: var(--c-coral-ink); }
+.contact-form .f-label { font: 600 var(--text-base)/1.3 var(--font-display); color: var(--color-ink); margin-bottom: var(--space-sm); }
+.tipos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); border: 0; padding: 0; margin: 0; min-width: 0; }
+.tipos legend { padding: 0; }
+.tipo { position: relative; display: block; }
+.tipo input { position: absolute; opacity: 0; pointer-events: none; }
+.tipo > span { display: grid; gap: var(--space-2xs); align-content: start; height: 100%; padding: var(--space-md); border: 2px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-sheet); cursor: pointer; transition: border-color var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease), transform var(--dur-micro) var(--ease); }
+.tipo > span:hover { border-color: var(--tc); transform: translateY(-2px); }
+.tipo .ti { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--tw); color: var(--ti); margin-bottom: var(--space-2xs); }
+.tipo .ti svg { width: 1.3rem; height: 1.3rem; }
+.tipo b { font: 600 var(--text-sm)/1.2 var(--font-display); color: var(--color-ink); }
+.tipo small { font-size: var(--text-xs); line-height: 1.35; color: var(--color-muted); }
+.tipo input:checked + span { border-color: var(--ti); background: var(--tw); box-shadow: var(--shadow-sm); }
+.tipo input:checked + span .ti { background: var(--ti); color: var(--color-white); }
+.tipo input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); align-items: start; padding: var(--space-md); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink-2); cursor: pointer; }
+.consent input { width: 1.25rem; height: 1.25rem; margin-top: .1rem; accent-color: var(--color-accent); }
+/* ---------- ingreso ---------- */
+.login { min-height: calc(100vh - 4.5rem); display: grid; place-items: center; padding: var(--space-xl) var(--space-md) var(--space-3xl); background: radial-gradient(60rem 30rem at 90% -10%, var(--color-accent-wash), transparent 70%), radial-gradient(40rem 24rem at -10% 110%, var(--c-sun-wash), transparent 70%); }
+.login-card { width: min(100%, 28rem); }
+.login-back { margin: 0 0 var(--space-lg) calc(-1 * var(--space-sm)); }
+.login-box { border-top: 5px solid var(--color-accent); box-shadow: var(--shadow-md); padding: var(--space-xl); }
+.login-box .stack > * + * { margin-top: var(--space-sm); }
+.login-box input { min-height: 3rem; font-size: var(--text-base); }
+.login-lead { color: var(--color-ink); text-align: center; }
+.gbtn { display: grid; place-items: center; min-height: 2.75rem; }
+.gbtn[aria-busy="true"] { opacity: .6; pointer-events: none; }
+.btn--google { width: 100%; background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.or { display: flex; align-items: center; gap: var(--space-sm); margin: var(--space-lg) 0; color: var(--color-muted); font-size: var(--text-sm); }
+.or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--color-rule); }
+.pw { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs); align-items: center; }
+.login-legal { margin-top: var(--space-lg); text-align: center; }
+/* ---------- barra inferior en celular e instalación ---------- */
+.mnav { display: none; }
+.btn svg { width: 1.1em; height: 1.1em; flex: none; }
+.logo-prev { display: grid; place-items: center; height: 8rem; border: 1px dashed var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); padding: var(--space-sm); }
+.logo-prev img { max-height: 100%; max-width: 100%; object-fit: contain; }
+[hidden] { display: none !important; }
+.side .side-links { display: grid; gap: 2px; border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-sm); }
+.side .side-links a, .side .side-links button { justify-content: flex-start; }
+@media (max-width: 60rem) {
+  .tipos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  body.has-mnav { padding-bottom: 4.5rem; }
+  .mnav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: fixed; inset: auto 0 0 0; z-index: 35; background: var(--color-sheet); border-top: 1px solid var(--color-rule); box-shadow: 0 -4px 16px rgba(10, 19, 45, .08); padding-bottom: env(safe-area-inset-bottom); }
+  .mnav a { display: grid; justify-items: center; gap: 2px; padding: .55rem .25rem; text-decoration: none; font: 500 var(--text-xs)/1.1 var(--font-body); color: var(--color-ink-2); }
+  .mnav a svg { width: 1.35rem; height: 1.35rem; }
+  .mnav a:hover, .mnav a:focus-visible { color: var(--color-accent); }
+  .mnav a.is-here { color: var(--color-accent); }
+  .contact-side, .contact-form { padding: var(--space-lg) var(--space-md); }
+  .tipo > span { padding: var(--space-sm); }
+  .login-box { padding: var(--space-lg) var(--space-md); }
+  .topbar .install-btn { display: none; }
+}
+@media print { .mnav { display: none !important; } }
 .done-box { text-align: center; padding: var(--space-xl) var(--space-md); }
 .done-box .folio { display: inline-block; margin-top: var(--space-sm); font: 600 var(--text-xl)/1 var(--font-outlier); color: var(--color-accent); letter-spacing: .05em; }
 
@@ -347,7 +407,7 @@ tbody tr.is-now td:first-child { box-shadow: inset 3px 0 0 var(--color-accent); 
 @media (max-width: 60rem) {
   .topnav .lnk { display: none; }
   .hero2 .wrap { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-2xl) 7rem; min-height: 0; }
-  .hero2 .hero-badge { display: none; }
+  .hero2 .hero-badge { width: 9rem; order: -1; }
   .quick .grid, .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 10rem; }
   .cta, .contact { grid-template-columns: minmax(0, 1fr); }
@@ -519,8 +579,6 @@ details.disc > .disc-body { padding-bottom: var(--space-lg); }
 .up-prev:empty { display: none; }
 .up-prev img { width: 5rem; height: 5rem; object-fit: cover; border-radius: var(--radius-pill); }
 
-.login { min-height: 100vh; display: grid; place-items: center; padding: var(--space-xl) var(--space-md); }
-.login-card { width: min(100%, 26rem); }
 .login-card .brand-big { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-md); align-items: center; margin-bottom: var(--space-lg); }
 .login-card .brand-big img { width: 4rem; }
 .login-card h1 { font-size: var(--text-xl); }
@@ -820,6 +878,13 @@ function download(name, text, type = 'text/plain') {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function badgeSrc() { return IN_GAS ? BADGE_DATA : 'insignia.png'; }
+/* Logo de convivencia: portada e ícono de la app. Se puede reemplazar en Ajustes (queda en Drive) o con el archivo logo-convivencia.png */
+function convLogoSrc() { return S.convLogo || (IN_GAS ? BADGE_DATA : 'logo-convivencia.png'); }
+function convLogoImg(cls = '') { return `<img class="${cls}" data-conv src="${convLogoSrc()}" alt="Convivencia Escolar, Colegio Marina de Chile" onerror="this.onerror=null;this.src=BADGE_DATA">`; }
+async function loadConvLogo() {
+  if (!(S.settings && S.settings.logos && S.settings.logos.convivencia)) return;
+  try { const r = await api('publicLogo'); if (r.dataUrl) { S.convLogo = r.dataUrl; $$('img[data-conv]').forEach(i => { i.src = r.dataUrl; }); } } catch (e) {}
+}
 function badgeImg(cls = '', alt = 'Insignia del Colegio Marina de Chile') { return `<img class="${cls}" src="${badgeSrc()}" alt="${h(alt)}" onerror="this.onerror=null;this.src=BADGE_DATA">`; }
 
 /* =====================================================================
@@ -868,7 +933,7 @@ const Demo = {
       if (c && !conf(me)) throw new Error('Esta información es confidencial: solo la ve el equipo de convivencia.');
     };
     const out = (o = {}) => { this.save(db); return Object.assign({ ok: true }, o); };
-    const pub = u => ({ id: u.id, usuario: u.usuario, nombre: u.nombre, rol: u.rol, cambiar: !!u.cambiar, confidencial: conf(u) });
+    const pub = u => ({ id: u.id, usuario: u.usuario, nombre: u.nombre, rol: u.rol, correo: u.correo || '', soloGoogle: !u.pw, cambiar: !!u.cambiar, confidencial: conf(u) });
     const plano = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
     const instConf = (id) => { const i = db.instrumentos.find(x => x.id === id); return i && i.instrumento.confidencial; };
     const pubActs = new Set(db.actividades.filter(a => a.publica).map(a => a.id));
@@ -876,11 +941,15 @@ const Demo = {
     switch (b.action) {
       case 'ping': return out({ version: 'demo' });
       case 'setupStatus': return out({ necesitaAdmin: false });
-      case 'login': { const t = plano(b.usuario); const c = db.usuarios.filter(x => plano(x.usuario) === t || plano(x.nombre) === t); const u = c.length === 1 ? c[0] : null; if (!u || u.pw !== b.password || !u.activo) throw new Error('Usuario o contraseña incorrectos.'); u.token = this.uid(); return out({ token: u.token, usuario: pub(u) }); }
+      case 'login': { const t = plano(b.usuario); const c = db.usuarios.filter(x => plano(x.usuario) === t || plano(x.nombre) === t || (x.correo && plano(x.correo) === t)); const u = c.length === 1 ? c[0] : null; if (u && !u.pw) throw new Error('Esta cuenta ingresa con el botón «Ingresar con Google» usando el correo institucional.'); if (!u || u.pw !== b.password || !u.activo) throw new Error('Usuario o contraseña incorrectos.'); u.token = this.uid(); return out({ token: u.token, usuario: pub(u) }); }
       case 'logout': return out();
       case 'me': need('digitador'); return out({ usuario: pub(me) });
       case 'changePassword': { need('digitador'); if (b.actual !== me.pw) throw new Error('La contraseña actual no es correcta.'); const n = String(b.nueva || ''); if (n.length < 8) throw new Error('La contraseña debe tener al menos 8 caracteres.'); if (plano(n) === 'marina' || n === b.actual) throw new Error('Elige una contraseña distinta de la actual.'); me.pw = n; me.cambiar = false; me.token = this.uid(); return out({ token: me.token, usuario: pub(me) }); }
-      case 'getSettings': return out({ settings: { publicUrl: db.settings.publicUrl || '' } });
+      case 'getSettings': return out({ settings: { publicUrl: db.settings.publicUrl || '', googleClientId: db.settings.googleClientId || '', dominios: db.settings.dominios || 'andaliensur.cl', slep: db.settings.slep || 'Servicio Local de Educación Pública Andalién Sur', logos: { colegio: !!(db.logos || {}).colegio, slep: !!(db.logos || {}).slep, convivencia: !!(db.logos || {}).convivencia } } });
+      case 'publicLogo': return out({ dataUrl: (db.logos || {}).convivencia || '' });
+      case 'getLogos': need('digitador'); return out({ logos: Object.assign({ colegio: '', slep: '', convivencia: '' }, db.logos) });
+      case 'uploadLogo': { need('admin'); db.logos = db.logos || {}; if (b.eliminar) delete db.logos[b.tipo]; else db.logos[b.tipo] = 'data:' + b.mime + ';base64,' + b.data; return out(); }
+      case 'loginGoogle': throw new Error('El ingreso con Google no funciona en modo demostración.');
       case 'saveSettings': need('admin'); Object.assign(db.settings, b.settings); return out();
       case 'getPrivateSettings': need('admin'); return out({ contactEmails: db.settings.contactEmails || '', cuotaCorreo: -1 });
       case 'testEmail': throw new Error('El modo demostración no envía correos.');
@@ -899,7 +968,7 @@ const Demo = {
       case 'listAlertStates': need('analista'); return out({ estados: db.alertas });
       case 'setAlertState': need('analista'); db.alertas[b.clave] = { estado: b.estado, nota: b.nota, usuario: me.usuario, fecha: new Date().toISOString() }; return out();
       case 'listUsers': need('admin'); return out({ usuarios: db.usuarios.map(u => Object.assign(pub(u), { activo: u.activo })) });
-      case 'saveUser': { need('admin'); const d = b.usuario; if (d.id) { const u = db.usuarios.find(x => x.id === d.id); Object.assign(u, { nombre: d.nombre, rol: d.rol, activo: d.activo !== false, confidencial: !!d.confidencial }); if (d.password) { u.pw = d.password; u.cambiar = u.id !== me.id; } } else { if (!d.password || d.password.length < 8) throw new Error('La contraseña debe tener al menos 8 caracteres.'); if (db.usuarios.some(x => x.usuario === d.usuario.toLowerCase())) throw new Error('Ese usuario ya existe.'); db.usuarios.push({ id: this.uid(), usuario: d.usuario.toLowerCase(), nombre: d.nombre, rol: d.rol, pw: d.password, activo: true, cambiar: true, confidencial: !!d.confidencial }); } return out(); }
+      case 'saveUser': { need('admin'); const d = b.usuario; if (d.id) { const u = db.usuarios.find(x => x.id === d.id); Object.assign(u, { nombre: d.nombre, rol: d.rol, activo: d.activo !== false, confidencial: !!d.confidencial, correo: (d.correo || '').toLowerCase() }); if (d.password) { u.pw = d.password; u.cambiar = u.id !== me.id; } } else { if ((d.password || !d.correo) && (!d.password || d.password.length < 8)) throw new Error('La contraseña debe tener al menos 8 caracteres.'); if (db.usuarios.some(x => x.usuario === d.usuario.toLowerCase())) throw new Error('Ese usuario ya existe.'); db.usuarios.push({ id: this.uid(), usuario: d.usuario.toLowerCase(), nombre: d.nombre, rol: d.rol, pw: d.password || '', activo: true, cambiar: !!d.password, confidencial: !!d.confidencial, correo: (d.correo || '').toLowerCase() }); } return out(); }
       case 'deleteUser': need('admin'); db.usuarios = db.usuarios.filter(x => x.id !== b.id); return out();
       case 'listKeys': need('admin'); return out({ claves: db.claves.map(k => Object.assign({}, k, { valor: undefined, mascara: '••••' + String(k.valor).slice(-4) })) });
       case 'saveKey': { need('admin'); const d = b.clave; if (d.id) { const k = db.claves.find(x => x.id === d.id); Object.assign(k, d, d.valor ? {} : { valor: k.valor }); } else db.claves.push(Object.assign({ id: this.uid(), activo: true, prioridad: db.claves.length + 1 }, d)); return out(); }
@@ -1099,6 +1168,16 @@ function answeredCount(inst, ans) {
    Vista pública: inicio
    ===================================================================== */
 const ICON = {
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>',
+  help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>',
+  flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg>',
+  idea: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+  device: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
   form: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5h6v3H9zM8.5 11l1.5 1.5 3-3M8.5 16.5h7"/></svg>',
   image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
   calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg>',
@@ -1112,15 +1191,42 @@ const fmtDia = (d) => { if (!d) return ''; const x = new Date(String(d).length =
 
 function publicTop(home = false) {
   const l = (id) => home ? `#${id}` : `#/?s=${id}`;
-  return `<div class="gov-stripe" aria-hidden="true"><i></i><i></i></div>
+  document.body.classList.add('has-mnav');
+  const aqui = location.hash.startsWith('#/ingresar') ? 'panel' : 'inicio';
+  return `<nav class="mnav" aria-label="Accesos rápidos">
+      <a href="#/" class="${aqui === 'inicio' ? 'is-here' : ''}">${ICON.home}<span>Inicio</span></a>
+      <a href="${l('instrumentos')}">${ICON.form}<span>Encuestas</span></a>
+      <a href="${l('contacto')}">${ICON.chat}<span>Escríbenos</span></a>
+      <a href="#/ingresar" class="${aqui === 'panel' ? 'is-here' : ''}">${ICON.lock}<span>Equipo</span></a>
+    </nav><div class="gov-stripe" aria-hidden="true"><i></i><i></i></div>
   <header class="topbar"><div class="wrap">
     <a class="brand" href="#/">${badgeImg('', '')}<span><b>${h(APP.colegio)}</b><span>Convivencia educativa 2027–2030</span></span></a>
     <nav class="topnav" aria-label="Principal">
       <a class="lnk" href="${l('instrumentos')}">Encuestas</a><a class="lnk" href="${l('galeria')}">Actividades</a><a class="lnk" href="${l('calendario')}">Calendario</a><a class="lnk" href="${l('contacto')}">Escríbenos</a>
-      <a class="btn btn--primary btn--sm" href="#/ingresar">${S.token ? 'Ir al panel' : 'Panel del equipo'}</a>
+      ${installBtn('btn btn--sm install-btn')}<a class="btn btn--primary btn--sm" href="#/ingresar">${S.token ? 'Ir al panel' : 'Panel del equipo'}</a>
     </nav>
   </div></header>`;
 }
+/* ---------- App instalable (celular y computador) ---------- */
+let installEvt = null;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function installBtn(cls) {
+  if (IN_GAS || isStandalone()) return '';
+  return `<button type="button" class="${cls}" data-install ${installEvt || isIOS() ? '' : 'hidden'}>${ICON.device}Instalar app</button>`;
+}
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; $$('[data-install]').forEach(b => { b.hidden = false; }); });
+window.addEventListener('appinstalled', () => { installEvt = null; $$('[data-install]').forEach(b => { b.hidden = true; }); toast('App instalada. Ábrela desde tu pantalla de inicio o tu escritorio.'); });
+document.addEventListener('click', async (ev) => {
+  const b = ev.target.closest('[data-install]'); if (!b) return;
+  if (installEvt) { installEvt.prompt(); const r = await installEvt.userChoice; if (r.outcome === 'accepted') installEvt = null; return; }
+  if (isIOS()) return toast('En iPhone o iPad: toca Compartir y luego «Agregar a inicio».');
+  toast('Abre el menú del navegador y elige «Instalar aplicación» o «Agregar a la pantalla de inicio».');
+});
+if ('serviceWorker' in navigator && !IN_GAS && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+
 function publicFoot() {
   return `<footer class="foot"><div class="rainbow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wrap">${badgeImg('', '')}
     <div><b>${h(APP.colegio)}</b>${h(APP.territorio)}<br>Plan de Gestión de la Convivencia Educativa 2027–2030</div>
@@ -1148,7 +1254,7 @@ function viewHome(params) {
           <div class="dots" id="dots" hidden></div>
           <p class="caption" id="hero-cap" hidden></p>
         </div>
-        ${badgeImg('hero-badge')}
+        ${convLogoImg('hero-badge')}
       </div>
     </section>
 
@@ -1270,35 +1376,51 @@ async function viewActividad(id) {
 }
 
 /* Formulario de mensajes: consultas, sugerencias, reclamos y pedir conversar */
-const TIPOS_MSG = [['Necesito conversar', true], ['Informar una situación', true], ['Consulta'], ['Sugerencia'], ['Reclamo'], ['Felicitación']];
+// [tipo, prioritario, frase para estudiantes y familias, ícono, color, texto de ayuda del mensaje]
+const TIPOS_MSG = [
+  ['Necesito conversar', true, 'Algo me preocupa o no me siento bien', 'heart', 'coral', 'Cuéntanos qué te pasa, con tus palabras. No hay respuestas malas: lo importante es que no estés solo o sola.'],
+  ['Informar una situación', true, 'Vi o viví algo que no está bien', 'alert', 'sun', 'Cuéntanos qué pasó, cuándo y dónde. Si sabes quiénes estaban, también ayuda.'],
+  ['Consulta', false, 'Tengo una duda', 'help', 'sky', 'Escribe tu pregunta. Te responderemos a tu correo.'],
+  ['Sugerencia', false, 'Tengo una idea para mejorar', 'idea', 'leaf', '¿Qué te gustaría que hiciéramos distinto o mejor en el colegio?'],
+  ['Reclamo', false, 'Algo no se hizo bien', 'flag', 'violet', 'Cuéntanos qué pasó y qué esperabas. Revisaremos tu reclamo con respeto y te responderemos.'],
+  ['Felicitación', false, 'Quiero agradecer a alguien', 'star', 'teal', '¿A quién quieres agradecer y por qué? Se lo haremos saber.']
+];
 function contactHtml() {
   return `<div class="contact">
     <aside class="contact-side">
+      <span class="contact-ico" aria-hidden="true">${ICON.chat}</span>
       <h2 id="ct-t">¿Necesitas conversar con alguien?</h2>
-      <p style="margin-top:.5rem">Escríbenos. Tu mensaje llega directamente al equipo de convivencia del colegio, que te contactará para apoyarte.</p>
-      <ul>
-        <li>Escribe con el correo que registraste en el colegio (estudiantes, apoderados y funcionarios). Así sabemos a quién acompañar y cómo responderte.</li>
-        <li>Solo el equipo de convivencia lee los mensajes, y los usa únicamente para responder y acompañar.</li>
-        <li>Si lo que cuentas muestra que un niño, niña o adolescente está en riesgo, el colegio debe activar su protocolo para protegerlo. Te lo diremos.</li>      </ul>
-      <div class="help small"><b>Si estás en peligro ahora</b>, no esperes respuesta: busca a un adulto del colegio o llama al <b>*4141</b> (línea de prevención del suicidio, gratuita, todo el día) o al <b>147</b> (Fono Niños de Carabineros).</div>
+      <p class="contact-lead">Aquí te escuchamos. Una persona del equipo de convivencia lee tu mensaje y te responde.</p>
+      <ol class="steps">
+        <li><b>Elige</b> qué nos quieres contar.</li>
+        <li><b>Escribe</b> con tus palabras, sin apuro.</li>
+        <li><b>Te contactamos</b> a tu correo para acompañarte.</li>
+      </ol>
+      <ul class="trust small">
+        <li>Lo lee solo el equipo de convivencia, de forma confidencial.</li>
+        <li>Usa el correo que registraste en el colegio: estudiantes, familias y funcionarios.</li>
+        <li>Si alguien está en riesgo, el colegio activa su protocolo para protegerlo y te lo diremos.</li>
+      </ul>
+      <div class="help"><b>Si estás en peligro ahora</b>, no esperes respuesta: busca a un adulto del colegio o llama gratis al <a href="tel:*4141">*4141</a> (prevención del suicidio, todo el día) o al <a href="tel:147">147</a> (Fono Niños).</div>
     </aside>
     <form class="contact-form stack" id="ct-form" novalidate>
-      <fieldset class="chips" id="ct-tipo"><legend class="f-label">¿Qué quieres hacer?</legend>
-        ${TIPOS_MSG.map(([t, p], i) => `<label class="chip ${p ? 'prio' : ''}"><input type="radio" name="tipo" value="${h(t)}" ${i === 0 ? 'checked' : ''}><span>${h(t)}</span></label>`).join('')}
+      <fieldset class="tipos" id="ct-tipo"><legend class="f-label">1. ¿Qué nos quieres contar?</legend>
+        ${TIPOS_MSG.map(([t, p, d, ic, c], i) => `<label class="tipo" style="--ti:var(--c-${c}-ink);--tw:var(--c-${c}-wash);--tc:var(--c-${c})"><input type="radio" name="tipo" value="${h(t)}" ${i === 0 ? 'checked' : ''}><span><i class="ti" aria-hidden="true">${ICON[ic]}</i><b>${h(t)}</b><small>${h(d)}</small></span></label>`).join('')}
       </fieldset>
+      <div><label class="f-label" for="ct-msg">2. Tu mensaje</label><textarea id="ct-msg" rows="5" maxlength="4000" required placeholder="${h(TIPOS_MSG[0][5])}"></textarea></div>
       <div class="grid-2">
-        <div><label class="f" for="ct-mail">Tu correo registrado en el colegio</label><input id="ct-mail" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="nombre@andaliensur.cl"></div>
-        <div><label class="f" for="ct-tel">Teléfono (opcional)</label><input id="ct-tel" type="tel" maxlength="20" autocomplete="tel" placeholder="+56 9 ..."></div>
+        <div><label class="f" for="ct-mail">3. Tu correo registrado en el colegio</label><input id="ct-mail" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="nombre@andaliensur.cl"></div>
+        <div><label class="f" for="ct-tel">Teléfono (si quieres que te llamemos)</label><input id="ct-tel" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="+56 9 1234 5678"></div>
       </div>
-      <div><label class="f" for="ct-msg">Tu mensaje</label><textarea id="ct-msg" rows="5" maxlength="4000" required placeholder="Cuéntanos con tus palabras qué pasa o qué propones."></textarea></div>
       <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="row small" style="align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" id="ct-ok" style="margin-top:.2rem"> <span>Entiendo que mi mensaje, mi correo y los datos con que el colegio me tiene registrado los ve solo el equipo de convivencia, de forma confidencial, para responderme y acompañarme. Puedo pedir que se corrijan o eliminen.</span></label>
+      <label class="consent small"><input type="checkbox" id="ct-ok"> <span>Entiendo que mi mensaje y mis datos los ve solo el equipo de convivencia, de forma confidencial, para responderme y acompañarme. Puedo pedir que se corrijan o eliminen.</span></label>
       <div class="row"><button class="btn btn--primary btn--lg">Enviar mensaje</button></div>
     </form>
   </div>`;
 }
 function bindContact() {
   const f = $('#ct-form'); if (!f) return;
+  $('#ct-tipo').onchange = () => { const t = (f.querySelector('input[name=tipo]:checked') || {}).value; const x = TIPOS_MSG.find(y => y[0] === t); if (x) $('#ct-msg').placeholder = x[5]; };
   f.onsubmit = async (ev) => {
     ev.preventDefault();
     const msg = $('#ct-msg').value.trim(), mail = $('#ct-mail').value.trim().toLowerCase();
@@ -1318,6 +1440,17 @@ function bindContact() {
       if (/correo/i.test(e.message)) $('#ct-mail').setAttribute('aria-invalid', 'true');
     }
   };
+}
+/* Logo: PNG de hasta 600 px, conserva la transparencia */
+async function resizeLogo(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const s = Math.min(1, 600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  } finally { URL.revokeObjectURL(url); }
 }
 /* Reduce una foto en el navegador antes de subirla */
 async function resizeImage(file, max = 1600, q = 0.82) {
@@ -1419,31 +1552,70 @@ async function flushPending() {
 /* =====================================================================
    Ingreso
    ===================================================================== */
-async function viewLogin() {
+async function viewLogin(params) {
   if (S.token && S.user) return go('/panel');
-  $('#app').innerHTML = `<main class="login"><div class="login-card">
-    <a class="brand-big" href="#/" style="text-decoration:none">${badgeImg()}<div><p class="small muted">${h(APP.colegio)}</p><h1>Panel de convivencia</h1></div></a>
-    <div class="sheet" id="login-box"><div class="skeleton w-60"></div><div class="skeleton w-80"></div></div>
-    <details class="disc" style="margin-top:1.5rem"><summary>Conexión con el servidor</summary><div class="disc-body stack small">
+  params = params || new URLSearchParams();
+  // La conexión con el servidor no se muestra al público: solo con #/ingresar?servidor
+  const avanzado = params.has('servidor') || S.demo;
+  $('#app').innerHTML = `${publicTop()}<main class="login"><div class="login-card">
+    <a class="btn btn--quiet btn--sm login-back" href="#/">Volver a la página de convivencia</a>
+    <div class="brand-big">${badgeImg()}<div><p class="small muted">${h(APP.colegio)}</p><h1>Panel del equipo</h1></div></div>
+    <div class="sheet login-box" id="login-box"><div class="skeleton w-60"></div><div class="skeleton w-80"></div></div>
+    <p class="small muted login-legal">Acceso solo para el equipo del colegio. Los datos de la comunidad están protegidos según la Ley 21.719 de protección de datos personales: cada ingreso queda registrado.</p>
+    ${avanzado ? `<details class="disc" style="margin-top:1.5rem" ${params.has('servidor') ? 'open' : ''}><summary>Conexión con el servidor</summary><div class="disc-body stack small">
       <p class="muted">${IN_GAS ? 'La página se está sirviendo desde Apps Script.' : 'URL de la aplicación web de Apps Script:'}</p>
-      ${IN_GAS ? '' : `<input type="url" id="api-url" value="${h(S.apiUrl)}"><div class="row"><button class="btn btn--sm" id="api-save">Guardar URL</button><button class="btn btn--sm btn--quiet" id="api-reset">Restablecer</button></div>`}
+      ${IN_GAS ? '' : `<input type="url" id="api-url" value="${h(S.apiUrl)}" aria-label="URL de Apps Script"><div class="row"><button class="btn btn--sm" id="api-save">Guardar URL</button><button class="btn btn--sm btn--quiet" id="api-reset">Restablecer</button></div>`}
       <p class="muted">${S.demo ? 'Estás en <b>modo demostración</b>: los datos quedan solo en este navegador.' : '¿Quieres conocer la plataforma antes de publicar el servidor?'}</p>
       <button class="btn btn--sm" id="demo-tog">${S.demo ? 'Salir del modo demostración' : 'Probar en modo demostración'}</button>
-    </div></details>
+    </div></details>` : ''}
   </div></main>`;
-  if (!IN_GAS) {
-    $('#api-save').onclick = () => { S.apiUrl = $('#api-url').value.trim(); toast('URL guardada.'); viewLogin(); };
-    $('#api-reset').onclick = () => { S.apiUrl = ''; viewLogin(); };
+  if (avanzado) {
+    if (!IN_GAS) {
+      $('#api-save').onclick = () => { S.apiUrl = $('#api-url').value.trim(); toast('URL guardada.'); viewLogin(params); };
+      $('#api-reset').onclick = () => { S.apiUrl = ''; viewLogin(params); };
+    }
+    $('#demo-tog').onclick = () => { localStorage.setItem('pgce.demo', S.demo ? '0' : '1'); logoutLocal(); viewLogin(params); };
   }
-  $('#demo-tog').onclick = () => { localStorage.setItem('pgce.demo', S.demo ? '0' : '1'); logoutLocal(); viewLogin(); };
-  const box = $('#login-box');
-  box.innerHTML = `<form id="f" class="stack">
-    <div class="field"><label class="f" for="u">Usuario o nombre completo</label><input id="u" required autocomplete="username"></div>
-    <div class="field"><label class="f" for="p">Contraseña</label><input id="p" type="password" required autocomplete="current-password"></div>
-    <button class="btn btn--primary" style="width:100%">Ingresar</button><p class="small muted">Las cuentas las crea el administrador del equipo de convivencia. Si es tu primer ingreso, te pediremos cambiar la contraseña.</p></form>`;
-  $('#f').onsubmit = async (ev) => { ev.preventDefault(); const b = $('#f button'); busy(b, true, 'Ingresando...');
+  if (!S.settings || S.settings.googleClientId === undefined) { try { S.settings = (await api('getSettings')).settings || {}; } catch (e) { S.settings = S.settings || {}; } }
+  const st = S.settings || {};
+  const dom = String(st.dominios || 'andaliensur.cl').split(/[,\s]+/).filter(Boolean);
+  const externo = st.publicUrl && !/script\.google/.test(st.publicUrl) ? st.publicUrl.replace(/[#?].*$/, '') + '#/ingresar' : '';
+  const google = st.googleClientId && !IN_GAS && !S.demo;
+  const box = $('#login-box'); if (!box) return;
+  box.innerHTML = `
+    ${google ? `<div class="stack"><p class="login-lead">Ingresa con tu cuenta institucional <b>@${h(dom[0])}</b></p><div class="gbtn" id="g-btn"><span class="small muted">Cargando Google...</span></div></div><p class="or">o con usuario y contraseña</p>`
+      : (IN_GAS && st.googleClientId && externo ? `<div class="stack"><p class="login-lead">¿Tienes correo <b>@${h(dom[0])}</b>?</p><a class="btn btn--lg btn--google" href="${h(externo)}" target="_top">Ingresar con Google</a></div><p class="or">o con usuario y contraseña</p>` : '')}
+    <form id="f" class="stack">
+      <div class="field"><label class="f" for="u">Usuario, correo o nombre completo</label><input id="u" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nombre.apellido@${h(dom[0])}"></div>
+      <div class="field"><label class="f" for="p">Contraseña</label><div class="pw"><input id="p" type="password" required autocomplete="current-password"><button type="button" class="btn btn--quiet btn--sm" id="p-ver" aria-pressed="false">Mostrar</button></div></div>
+      <button class="btn btn--primary btn--lg" style="width:100%">Ingresar</button>
+      <p class="small muted">Las cuentas las crea el administrador del equipo de convivencia. Si es tu primer ingreso con contraseña provisoria, te pediremos cambiarla.</p>
+    </form>`;
+  $('#p-ver').onclick = (ev) => { const i = $('#p'); const ver = i.type === 'password'; i.type = ver ? 'text' : 'password'; ev.target.textContent = ver ? 'Ocultar' : 'Mostrar'; ev.target.setAttribute('aria-pressed', String(ver)); };
+  $('#f').onsubmit = async (ev) => { ev.preventDefault(); const b = $('#f .btn--primary'); busy(b, true, 'Ingresando...');
     try { setSession(await api('login', { usuario: $('#u').value, password: $('#p').value })); go(S.user.cambiar ? '/clave' : '/panel'); } catch (e) { toast(e.message, true); busy(b, false); $('#p').setAttribute('aria-invalid', 'true'); } };
-  $('#u').focus();
+  if (google) initGoogle(st.googleClientId, dom[0]);
+  else $('#u').focus();
+}
+/* Botón oficial de Google (Google Identity Services). El servidor valida el token y el dominio institucional. */
+function initGoogle(clientId, dominio) {
+  const render = () => {
+    const el = $('#g-btn'); if (!el || !window.google || !google.accounts) return;
+    google.accounts.id.initialize({ client_id: clientId, hd: dominio, ux_mode: 'popup', auto_select: false, context: 'signin',
+      callback: async (resp) => {
+        el.setAttribute('aria-busy', 'true');
+        try { setSession(await api('loginGoogle', { credential: resp.credential })); go('/panel'); }
+        catch (e) { toast(e.message, true); el.removeAttribute('aria-busy'); }
+      } });
+    el.innerHTML = '';
+    google.accounts.id.renderButton(el, { theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', locale: 'es', width: Math.min(360, el.clientWidth || 320) });
+  };
+  if (window.google && google.accounts) return render();
+  if (!document.getElementById('gsi')) {
+    const s = document.createElement('script'); s.id = 'gsi'; s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = render;
+    s.onerror = () => { const el = $('#g-btn'); if (el) el.innerHTML = '<span class="small muted">No se pudo cargar el ingreso con Google. Revisa la conexión.</span>'; };
+    document.head.appendChild(s);
+  } else document.getElementById('gsi').addEventListener('load', render);
 }
 
 /* Cambio de contraseña: obligatorio en el primer ingreso y cuando el administrador asigna una clave */
@@ -1454,7 +1626,7 @@ function viewClave() {
     <div class="brand-big">${badgeImg()}<div><p class="small muted">${h(S.user.nombre || S.user.usuario)}</p><h1>${forzado ? 'Crea tu contraseña' : 'Cambiar contraseña'}</h1></div></div>
     <div class="sheet"><form id="cf" class="stack">
       ${forzado ? '<p class="note small">Estás usando una contraseña provisoria. Para proteger la información de la comunidad, crea una contraseña personal antes de continuar.</p>' : ''}
-      <div class="field"><label class="f" for="c0">Contraseña actual</label><input id="c0" type="password" required autocomplete="current-password"></div>
+      <div class="field"><label class="f" for="c0">Contraseña actual${S.user.google ? ' (déjala vacía si nunca tuviste una)' : ''}</label><input id="c0" type="password" ${S.user.google ? '' : 'required'} autocomplete="current-password"></div>
       <div class="field"><label class="f" for="c1">Nueva contraseña</label><input id="c1" type="password" required minlength="8" autocomplete="new-password"><p class="small muted" style="margin-top:.25rem">Mínimo 8 caracteres, con letras y números. No compartas tu contraseña.</p></div>
       <div class="field"><label class="f" for="c2">Repite la nueva contraseña</label><input id="c2" type="password" required minlength="8" autocomplete="new-password"></div>
       <button class="btn btn--primary" style="width:100%">Guardar contraseña</button>
@@ -1478,7 +1650,7 @@ function viewClave() {
    ===================================================================== */
 const NAV = [
   ['resumen', 'Resumen', 'digitador'], ['instrumentos', 'Instrumentos y QR', 'digitador'], ['cargar', 'Cargar respuestas', 'digitador'],
-  ['analisis', 'Análisis e informes', 'analista'], ['alertas', 'Alertas de acompañamiento', 'analista'], ['mensajes', 'Mensajes recibidos', 'analista', true], ['comunidad', 'Base de correos', 'analista', true],
+  ['analisis', 'Análisis e informes', 'analista'], ['informes', 'Informes para descargar', 'analista'], ['alertas', 'Alertas de acompañamiento', 'analista'], ['mensajes', 'Mensajes recibidos', 'analista', true], ['comunidad', 'Base de correos', 'analista', true],
   ['galeria', 'Fotos y actividades', 'analista'],
   ['usuarios', 'Usuarios', 'admin'], ['api', 'Claves API', 'admin'], ['ajustes', 'Ajustes', 'digitador']
 ];
@@ -1495,9 +1667,11 @@ function viewPanel(sub, rest, params) {
   const item = NAV.find(n => n[0] === (alias[sub] || sub)) || NAV[0];
   if (!navOk(item)) return go('/panel');
   if (!$('.app')) {
+    document.body.classList.remove('has-mnav');
     $('#app').innerHTML = `<div class="app"><aside class="side" id="side">
       <a class="brand" href="#/">${badgeImg('', '')}<span><b>${h(APP.colegio)}</b><span>PGCE 2027–2030</span></span></a>
       <nav aria-label="Panel" id="nav"></nav>
+      <div class="side-links"><a class="btn btn--quiet btn--sm" href="#/">Ver la página pública</a>${installBtn('btn btn--quiet btn--sm')}</div>
       <div class="who"><b>${h(S.user.nombre || S.user.usuario)}</b><span class="muted">${h(ROL_NOMBRE[S.user.rol] || S.user.rol)}${S.demo ? ', demostración' : ''}</span><div class="row" style="margin-top:.5rem"><button class="btn btn--sm" id="logout">Cerrar sesión</button><a class="btn btn--sm btn--quiet" href="#/clave">Cambiar contraseña</a></div></div>
     </aside><main class="main" id="main" tabindex="-1"></main></div>`;
     $('#logout').onclick = async () => { try { await api('logout'); } catch (e) {} logoutLocal(); S.instrumentos = null; go('/'); };
@@ -1508,7 +1682,7 @@ function viewPanel(sub, rest, params) {
   main.onclick = null;
   const menu = `<button class="btn btn--sm menu-btn" onclick="document.getElementById('side').classList.toggle('is-open')" aria-controls="side">Menú</button>`;
   main.dataset.menu = menu;
-  const views = { resumen: pResumen, instrumentos: pInstrumentos, cargar: pCargar, analisis: pAnalisis, alertas: pAlertas, mensajes: pMensajes, comunidad: pComunidad, galeria: pGaleria, evidencia: pEvidencia, usuarios: pUsuarios, api: pApi, ajustes: pAjustes, papel: pPapel, afiche: pAfiche };
+  const views = { resumen: pResumen, instrumentos: pInstrumentos, cargar: pCargar, analisis: pAnalisis, informes: pInformes, alertas: pAlertas, mensajes: pMensajes, comunidad: pComunidad, galeria: pGaleria, evidencia: pEvidencia, usuarios: pUsuarios, api: pApi, ajustes: pAjustes, papel: pPapel, afiche: pAfiche };
   (views[sub] || pResumen)(main, rest, params);
 }
 function head(title, sub, actions = '') {
@@ -1988,7 +2162,7 @@ async function pAnalisis(main, rest, params) {
     try {
       const resumen = aiSummary(inst, st, ind, idxs, rows, segs);
       const r = await api('analyze', { instrumentoId: inst.id, resumen, filtros: filtroTxt || 'Sin filtros', enfoque: $('#ai-focus').value });
-      $('#ai-out').innerHTML = reportHtml(r.titulo, r.markdown, r.proveedor); loadReports();
+      $('#ai-out').innerHTML = reportHtml(r.titulo, r.markdown, r.proveedor, { instrumento: inst.titulo, confidencial: !!inst.confidencial, filtros: filtroTxt || '' }); loadReports();
       $('#ai-out').scrollIntoView({ block: 'start' });
     } catch (e) { toast(e.message, true); } finally { busy(b, false); }
   };
@@ -1996,7 +2170,7 @@ async function pAnalisis(main, rest, params) {
   async function loadReports() {
     try { const r = await api('listReports', { instrumentoId: inst.id }); const l = r.informes || [];
       $('#reports').innerHTML = l.length ? `<details class="disc"><summary>Informes guardados (${l.length})</summary><div class="disc-body"><table><tbody>${l.map((x, i) => `<tr><td>${h(x.titulo)}</td><td class="small muted">${h(x.usuario)}</td><td><button class="btn btn--sm" data-rep="${i}">Abrir</button></td></tr>`).join('')}</tbody></table></div></details>` : '';
-      $$('[data-rep]').forEach(b => b.onclick = () => { const x = l[Number(b.dataset.rep)]; $('#ai-out').innerHTML = reportHtml(x.titulo, x.markdown); $('#ai-out').scrollIntoView({ block: 'start' }); });
+      $$('[data-rep]').forEach(b => b.onclick = () => { const x = l[Number(b.dataset.rep)]; $('#ai-out').innerHTML = reportHtml(x.titulo, x.markdown, '', Object.assign({}, x, { instrumento: inst.titulo, confidencial: !!inst.confidencial })); $('#ai-out').scrollIntoView({ block: 'start' }); });
     } catch (e) { /* sin informes */ }
   }
   function bindFilters() {
@@ -2043,12 +2217,111 @@ function mdToHtml(md) {
   }
   close(); return html;
 }
-function reportHtml(titulo, md, prov) {
+function reportHtml(titulo, md, prov, meta) {
   setTimeout(() => {
-    const p = $('#rep-print'); if (p) p.onclick = () => { const w = window.open('', '_blank'); w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${h(titulo)}</title>${$$('style').map(s => s.outerHTML).join('')}<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono&display=swap" rel="stylesheet"></head><body><div class="paper-doc md" style="margin:auto">${mdToHtml(md)}</div><script>setTimeout(()=>print(),600)<\/script></body></html>`); w.document.close(); };
+    const p = $('#rep-print'); if (p) p.onclick = () => formalReport(Object.assign({ titulo, markdown: md, usuario: S.user && (S.user.nombre || S.user.usuario) }, meta || {}));
     const d = $('#rep-md'); if (d) d.onclick = () => download(`${norm(titulo).replace(/ /g, '-')}.md`, md, 'text/markdown');
   });
-  return `<div class="sheet" style="margin-top:1rem"><div class="spread no-print" style="margin-bottom:1rem"><span class="small muted">${prov ? 'Generado con ' + h(prov) : h(titulo)}</span><div class="row"><button class="btn btn--sm" id="rep-print">Imprimir o PDF</button><button class="btn btn--sm" id="rep-md">Descargar Markdown</button></div></div><article class="md">${mdToHtml(md)}</article></div>`;
+  return `<div class="sheet" style="margin-top:1rem"><div class="spread no-print" style="margin-bottom:1rem"><span class="small muted">${prov ? 'Generado con ' + h(prov) : h(titulo)}</span><div class="row"><button class="btn btn--sm btn--primary" id="rep-print">Descargar informe formal (PDF)</button><button class="btn btn--sm" id="rep-md">Descargar Markdown</button></div></div><article class="md">${mdToHtml(md)}</article></div>`;
+}
+/* ---------- Informe formal con insignia del colegio y logo del SLEP ---------- */
+async function getLogos() {
+  if (S.logos) return S.logos;
+  try { S.logos = (await api('getLogos')).logos || {}; } catch (e) { S.logos = {}; }
+  return S.logos;
+}
+async function formalReport(rep) {
+  const w = window.open('', '_blank');
+  if (!w) return toast('El navegador bloqueó la ventana. Permite las ventanas emergentes para descargar el informe.', true);
+  w.document.write('<p style="font-family:sans-serif;padding:2rem">Preparando el informe...</p>');
+  const lg = await getLogos();
+  const st = S.settings || {};
+  const colegio = lg.colegio || BADGE_DATA;
+  const fecha = new Date(rep.fecha || Date.now());
+  const fechaTxt = fecha.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+  const conf = !!rep.confidencial;
+  const doc = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${h(rep.titulo)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #0A132D; --ink-2: #2B3650; --muted: #5B667C; --rule: #C9D2DF; --accent: #0F69B4; --red: #E1323E; --wash: #F2F5F9; --white: #FFFFFF;
+  --f-display: "Roboto Slab", Georgia, serif; --f-body: "Roboto", Arial, sans-serif; }
+@page { size: A4; margin: 18mm 18mm 20mm; }
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; font: 400 11pt/1.55 var(--f-body); color: var(--ink-2); background: var(--wash); }
+.page { width: min(100%, 210mm); margin: 1.5rem auto; background: var(--white); padding: 18mm; box-shadow: 0 4px 24px rgba(10,19,45,.12); }
+.bar { position: sticky; top: 0; display: flex; gap: .75rem; justify-content: center; align-items: center; padding: .75rem; background: var(--ink); color: var(--white); font-size: 10pt; }
+.bar button { font: 600 10.5pt var(--f-body); padding: .6rem 1.2rem; border-radius: 6px; border: 0; background: var(--white); color: var(--ink); cursor: pointer; }
+.bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lh { display: grid; grid-template-columns: 22mm minmax(0, 1fr) 30mm; gap: 6mm; align-items: center; padding-bottom: 4mm; border-bottom: 2px solid var(--ink); }
+.lh img { width: 100%; max-height: 26mm; object-fit: contain; }
+.lh .slep { justify-self: end; }
+.lh div { text-align: center; }
+.lh b { display: block; font: 600 13pt/1.25 var(--f-display); color: var(--ink); }
+.lh span { display: block; font-size: 9.5pt; color: var(--muted); }
+.stripe { display: grid; grid-template-columns: 1fr 1fr; height: 3px; margin-top: 1px; }
+.stripe i:first-child { background: var(--accent); } .stripe i:last-child { background: var(--red); }
+h1 { font: 600 17pt/1.2 var(--f-display); color: var(--ink); margin: 8mm 0 3mm; text-align: center; }
+.meta { width: 100%; border-collapse: collapse; margin-bottom: 6mm; font-size: 9.5pt; }
+.meta th { text-align: left; width: 34%; color: var(--muted); font-weight: 500; padding: 1.5mm 2mm; border: 1px solid var(--rule); background: var(--wash); }
+.meta td { padding: 1.5mm 2mm; border: 1px solid var(--rule); color: var(--ink); }
+.conf { border: 1px solid var(--red); color: var(--red); padding: 2mm 3mm; font-size: 9pt; margin-bottom: 6mm; }
+.md h1 { font-size: 14pt; text-align: left; margin: 6mm 0 2mm; }
+.md h2 { font: 600 12.5pt/1.25 var(--f-display); color: var(--ink); margin: 6mm 0 2mm; padding-bottom: 1mm; border-bottom: 1px solid var(--rule); break-after: avoid; }
+.md h3 { font: 600 11pt/1.3 var(--f-display); color: var(--ink); margin: 4mm 0 1.5mm; break-after: avoid; }
+.md p { margin: 0 0 2.5mm; text-align: justify; }
+.md ul, .md ol { margin: 0 0 3mm; padding-left: 6mm; }
+.md li { margin-bottom: 1mm; }
+.md table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; break-inside: avoid; }
+.md th, .md td { border: 1px solid var(--rule); padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
+.md th { background: var(--wash); color: var(--ink); }
+.md strong { color: var(--ink); }
+.firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 16mm; margin-top: 22mm; break-inside: avoid; }
+.firmas div { border-top: 1px solid var(--ink); padding-top: 2mm; text-align: center; font-size: 9.5pt; }
+.firmas b { display: block; color: var(--ink); }
+.pie { margin-top: 10mm; padding-top: 3mm; border-top: 1px solid var(--rule); font-size: 8pt; color: var(--muted); text-align: center; }
+@media print { body { background: var(--white); } .bar { display: none; } .page { width: auto; margin: 0; padding: 0; box-shadow: none; } }
+@media (max-width: 40rem) { .page { padding: 6mm; margin: 0; } .lh { grid-template-columns: 14mm minmax(0, 1fr) 18mm; gap: 3mm; } }
+</style></head><body>
+<div class="bar"><span>Para descargar: «Guardar como PDF» en la ventana de impresión.</span><button onclick="print()">Descargar PDF</button></div>
+<div class="page">
+  <header class="lh"><img src="${colegio}" alt="Insignia ${h(APP.colegio)}"><div><b>${h(APP.colegio)}</b><span>Equipo de Convivencia Educativa</span><span>${h(st.slep || 'Servicio Local de Educación Pública Andalién Sur')}</span></div>${lg.slep ? `<img class="slep" src="${lg.slep}" alt="Logo ${h(st.slep || 'SLEP')}">` : '<span></span>'}</header>
+  <div class="stripe" aria-hidden="true"><i></i><i></i></div>
+  <h1>${h(rep.titulo)}</h1>
+  <table class="meta"><tbody>
+    <tr><th>Instrumento</th><td>${h(rep.instrumento || '')}</td></tr>
+    <tr><th>Fecha de emisión</th><td>${h(fechaTxt)}</td></tr>
+    <tr><th>Elaborado por</th><td>${h(rep.usuario || '')}, con apoyo de inteligencia artificial sobre resultados agregados</td></tr>
+    <tr><th>Marco</th><td>Plan de Gestión de la Convivencia Educativa 2027–2030</td></tr>
+    ${rep.filtros && rep.filtros !== '{}' && rep.filtros !== '"Sin filtros"' ? `<tr><th>Filtros</th><td>${h(String(rep.filtros).replace(/^"|"$/g, ''))}</td></tr>` : ''}
+  </tbody></table>
+  ${conf ? '<p class="conf"><b>Documento confidencial.</b> Uso exclusivo del equipo de convivencia. No difundir.</p>' : ''}
+  <article class="md">${mdToHtml(rep.markdown)}</article>
+  <section class="firmas"><div><b>Encargado/a de Convivencia Educativa</b>Nombre y firma</div><div><b>Director/a</b>Nombre, firma y timbre</div></section>
+  <p class="pie">${h(APP.colegio)}, ${h(APP.territorio || '')}. Documento de uso interno, con resultados agregados que no identifican a personas. Los datos personales se tratan según la Ley 21.719 de protección de datos personales.</p>
+</div>
+<script>Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => setTimeout(() => print(), 400));<\/script>
+</body></html>`;
+  w.document.open(); w.document.write(doc); w.document.close();
+}
+async function pInformes(main) {
+  const sub = 'Informes generados con IA, listos para descargar en formato formal con la insignia del colegio y el logo del SLEP.';
+  main.innerHTML = head('Informes', sub) + loading();
+  let list, insts;
+  try { [list, insts] = await Promise.all([api('listReports').then(r => r.informes || []), loadInstrumentos()]); } catch (e) { main.innerHTML = head('Informes', sub) + errorBox(e); return; }
+  const inst = (id) => insts.find(i => i.id === id) || {};
+  const lg = await getLogos();
+  main.innerHTML = head('Informes', sub) + `
+    ${!lg.slep && hasRole('admin') ? '<div class="note small" style="margin-bottom:1.5rem"><p>Aún no se ha subido el logo del SLEP. Súbelo en <a href="#/panel/ajustes">Ajustes</a> para que aparezca en los informes.</p></div>' : ''}
+    ${list.length ? `<div class="sheet sheet--tight table-scroll"><table><thead><tr><th>Informe</th><th>Instrumento</th><th>Fecha</th><th>Elaborado por</th><th></th></tr></thead><tbody>
+      ${list.map((x, i) => `<tr><td>${h(x.titulo)}</td><td class="small">${h(inst(x.instrumentoId).titulo || x.instrumentoId)}${(inst(x.instrumentoId).instrumento || {}).confidencial ? ' <span class="tag">Confidencial</span>' : ''}</td><td class="small num">${fmtFecha(x.fecha)}</td><td class="small">${h(x.usuario)}</td>
+        <td><div class="row"><button class="btn btn--sm btn--primary" data-pdf="${i}">Descargar PDF</button><button class="btn btn--sm" data-ver="${i}">Ver</button><button class="btn btn--sm btn--quiet" data-md="${i}">Markdown</button></div></td></tr>`).join('')}
+    </tbody></table></div><div id="inf-out"></div>`
+    : '<div class="empty"><h3>Aún no hay informes</h3><p>Genera uno en <a href="#/panel/analisis">Análisis e informes</a> con el botón «Generar informe con IA».</p></div>'}`;
+  const rep = (i) => { const x = list[i]; const n = inst(x.instrumentoId); return Object.assign({}, x, { instrumento: n.titulo || x.instrumentoId, confidencial: !!(n.instrumento || {}).confidencial }); };
+  $$('[data-pdf]').forEach(b => b.onclick = () => formalReport(rep(Number(b.dataset.pdf))));
+  $$('[data-md]').forEach(b => b.onclick = () => { const x = list[Number(b.dataset.md)]; download(`${norm(x.titulo).replace(/ /g, '-')}.md`, x.markdown, 'text/markdown'); });
+  $$('[data-ver]').forEach(b => b.onclick = () => { const x = rep(Number(b.dataset.ver)); $('#inf-out').innerHTML = reportHtml(x.titulo, x.markdown, '', x); $('#inf-out').scrollIntoView({ block: 'start' }); });
 }
 
 /* ---------- Alertas ---------- */
@@ -2095,24 +2368,25 @@ async function pUsuarios(main) {
   main.innerHTML = head('Usuarios', 'Crea cuentas para cargar datos, analizar o administrar.') + loading();
   let list; try { list = (await api('listUsers')).usuarios || []; } catch (e) { main.innerHTML = head('Usuarios') + errorBox(e); return; }
   main.innerHTML = head('Usuarios', 'Crea cuentas para cargar datos, analizar o administrar.') + `
-    <div class="sheet sheet--tight table-scroll"><table><thead><tr><th>Nombre</th><th>Usuario</th><th>Perfil</th><th>Estado</th><th></th></tr></thead><tbody>
-    ${list.map(u => `<tr><td>${h(u.nombre)}</td><td class="num">${h(u.usuario)}</td><td>${h(ROL_NOMBRE[u.rol] || u.rol)}${u.confidencial ? '<div class="small muted">Equipo de convivencia</div>' : ''}</td><td>${u.activo ? '<span class="tag tag--ok">Activo</span>' : '<span class="tag">Inactivo</span>'}${u.cambiar ? ' <span class="tag tag--warn">Clave provisoria</span>' : ''}</td><td class="row"><button class="btn btn--sm" data-edit="${h(u.id)}">Editar</button>${u.id !== S.user.id ? `<button class="btn btn--sm btn--danger" data-del="${h(u.id)}">Eliminar</button>` : ''}</td></tr>`).join('')}
+    <div class="sheet sheet--tight table-scroll"><table><thead><tr><th>Nombre</th><th>Usuario y correo</th><th>Perfil</th><th>Estado</th><th></th></tr></thead><tbody>
+    ${list.map(u => `<tr><td>${h(u.nombre)}</td><td><span class="num">${h(u.usuario)}</span>${u.correo ? `<div class="small muted">${h(u.correo)}${u.soloGoogle ? ' (solo Google)' : ''}</div>` : ''}</td><td>${h(ROL_NOMBRE[u.rol] || u.rol)}${u.confidencial ? '<div class="small muted">Equipo de convivencia</div>' : ''}</td><td>${u.activo ? '<span class="tag tag--ok">Activo</span>' : '<span class="tag">Inactivo</span>'}${u.cambiar ? ' <span class="tag tag--warn">Clave provisoria</span>' : ''}</td><td class="row"><button class="btn btn--sm" data-edit="${h(u.id)}">Editar</button>${u.id !== S.user.id ? `<button class="btn btn--sm btn--danger" data-del="${h(u.id)}">Eliminar</button>` : ''}</td></tr>`).join('')}
     </tbody></table></div>
     <section class="well stack" style="margin-top:2rem"><h2 style="font-size:var(--text-lg)" id="uf-t">Nuevo usuario</h2>
       <form id="uf" class="stack"><input type="hidden" id="uid">
         <div class="grid-2"><div><label class="f" for="un">Nombre</label><input id="un" required></div><div><label class="f" for="uu">Usuario</label><input id="uu" required autocomplete="off" placeholder="ej. p.jefe7a"></div></div>
         <div class="grid-2"><div><label class="f" for="ur">Perfil</label><select id="ur"><option value="digitador">Digitador: carga respuestas</option><option value="analista">Analista: carga, analiza y ve alertas</option><option value="admin">Administrador: todo, más usuarios y claves</option></select></div>
-          <div><label class="f" for="up">Contraseña provisoria <span id="up-hint">(mínimo 8)</span></label><input id="up" type="password" autocomplete="new-password"></div></div>
-        <p class="small muted">La persona deberá cambiar la contraseña provisoria en su primer ingreso.</p>
+          <div><label class="f" for="up">Contraseña provisoria <span id="up-hint">(mínimo 8, opcional con correo)</span></label><input id="up" type="password" autocomplete="new-password"></div></div>
+        <div><label class="f" for="ue">Correo institucional (para ingresar con Google)</label><input id="ue" type="email" autocomplete="off" placeholder="nombre.apellido@andaliensur.cl"></div>
+        <p class="small muted">Con correo institucional, la persona entra con el botón «Ingresar con Google» y la contraseña es opcional. Si le das contraseña provisoria, deberá cambiarla en su primer ingreso con usuario y contraseña.</p>
         <label class="row small"><input type="checkbox" id="uc"> Equipo de convivencia: ve encuestas confidenciales y mensajes de la comunidad</label>
         <label class="row small"><input type="checkbox" id="ua" checked> Cuenta activa</label>
         <div class="row"><button class="btn btn--primary">Guardar usuario</button><button type="button" class="btn btn--quiet" id="uf-new">Limpiar</button></div></form></section>`;
-  const reset = () => { $('#uf').reset(); $('#uid').value = ''; $('#uu').disabled = false; $('#uf-t').textContent = 'Nuevo usuario'; $('#up-hint').textContent = '(mínimo 8)'; };
+  const reset = () => { $('#uf').reset(); $('#uid').value = ''; $('#uu').disabled = false; $('#uf-t').textContent = 'Nuevo usuario'; $('#up-hint').textContent = '(mínimo 8, opcional con correo)'; };
   $('#uf-new').onclick = reset;
-  $$('[data-edit]').forEach(b => b.onclick = () => { const u = list.find(x => x.id === b.dataset.edit); $('#uid').value = u.id; $('#un').value = u.nombre; $('#uu').value = u.usuario; $('#uu').disabled = true; $('#ur').value = u.rol; $('#ua').checked = u.activo; $('#uc').checked = !!u.confidencial; $('#up').value = ''; $('#uf-t').textContent = 'Editar ' + u.usuario; $('#up-hint').textContent = '(déjala vacía para no cambiarla)'; $('#un').focus(); });
+  $$('[data-edit]').forEach(b => b.onclick = () => { const u = list.find(x => x.id === b.dataset.edit); $('#uid').value = u.id; $('#un').value = u.nombre; $('#uu').value = u.usuario; $('#uu').disabled = true; $('#ur').value = u.rol; $('#ua').checked = u.activo; $('#uc').checked = !!u.confidencial; $('#ue').value = u.correo || ''; $('#up').value = ''; $('#uf-t').textContent = 'Editar ' + u.usuario; $('#up-hint').textContent = '(déjala vacía para no cambiarla)'; $('#un').focus(); });
   $$('[data-del]').forEach(b => b.onclick = async () => { const u = list.find(x => x.id === b.dataset.del); if (!confirm(`¿Eliminar la cuenta de ${u.nombre}?`)) return; busy(b, true); try { await api('deleteUser', { id: u.id }); toast('Usuario eliminado.'); pUsuarios(main); } catch (e) { toast(e.message, true); busy(b, false); } });
   $('#uf').onsubmit = async (ev) => { ev.preventDefault(); const b = $('#uf .btn--primary'); busy(b, true, 'Guardando...');
-    try { await api('saveUser', { usuario: { id: $('#uid').value || undefined, nombre: $('#un').value, usuario: $('#uu').value, rol: $('#ur').value, password: $('#up').value || undefined, activo: $('#ua').checked, confidencial: $('#uc').checked } }); toast('Usuario guardado.'); pUsuarios(main); }
+    try { await api('saveUser', { usuario: { id: $('#uid').value || undefined, nombre: $('#un').value, usuario: $('#uu').value, rol: $('#ur').value, password: $('#up').value || undefined, correo: $('#ue').value.trim(), activo: $('#ua').checked, confidencial: $('#uc').checked } }); toast('Usuario guardado.'); pUsuarios(main); }
     catch (e) { toast(e.message, true); busy(b, false); } };
 }
 
@@ -2406,7 +2680,7 @@ function admin_correo_btn() { return hasRole('admin') ? `<a class="btn" href="#/
 /* ---------- Ajustes ---------- */
 async function pAjustes(main) {
   const admin = hasRole('admin');
-  main.innerHTML = head('Ajustes', 'Conexión con Apps Script y dirección pública para los QR.') + `<div class="stack-lg">
+  main.innerHTML = head('Ajustes', 'Dirección pública, correo del equipo, logos de los informes e ingreso con Google.') + `<div class="stack-lg">
     <section class="sheet stack"><h2 style="font-size:var(--text-lg)">Dirección pública de la página</h2>
       <p class="small muted">Es la dirección que llevan los QR. Usa la de GitHub Pages (por ejemplo https://usuario.github.io/convivencia-2027/) o la de la aplicación web de Apps Script.</p>
       <div><label class="f" for="pu">URL pública</label><input id="pu" type="url" value="${h(S.settings.publicUrl || '')}" placeholder="${h(publicBase())}" ${admin ? '' : 'disabled'}></div>
@@ -2416,6 +2690,26 @@ async function pAjustes(main) {
       <p class="small muted">Cada consulta, sugerencia, reclamo o pedido de conversar que llegue desde la página se guarda en «Mensajes recibidos» y se avisa a estos correos. Sirve Gmail o el correo institucional (@andaliensur.cl). Separa varios con coma.</p>
       <div><label class="f" for="ce">Correos</label><input id="ce" type="text" placeholder="convivencia@andaliensur.cl, equipo.convivencia@gmail.com"></div>
       <div class="row"><button class="btn btn--primary" id="ce-save">Guardar correos</button><button class="btn" id="ce-test">Enviar correo de prueba</button><span class="small muted" id="ce-q"></span></div></section>` : ''}
+    ${admin ? `<section class="sheet stack" id="logos"><h2 style="font-size:var(--text-lg)">Logos de la portada y de los informes</h2>
+      <p class="small muted">El logo de convivencia aparece en la portada de la página. La insignia y el logo del SLEP van en el encabezado de los informes descargables. Usa PNG con fondo transparente o blanco.</p>
+      <div class="grid-3">${['convivencia', 'colegio', 'slep'].map(k => `<div class="logo-slot stack"><span class="f-label">${k === 'convivencia' ? 'Logo de convivencia (portada y app)' : k === 'colegio' ? 'Insignia del colegio' : 'Logo del SLEP'}</span><div class="logo-prev" id="lp-${k}"><span class="small muted">Cargando...</span></div>
+        <div class="row"><label class="btn btn--sm" for="lf-${k}">Subir imagen</label><input id="lf-${k}" type="file" accept="image/png,image/jpeg" class="sr"><button type="button" class="btn btn--sm btn--quiet" data-lx="${k}">Quitar</button></div></div>`).join('')}</div>
+      <div><label class="f" for="slep">Nombre del SLEP</label><input id="slep" type="text" value="${h(S.settings.slep || 'Servicio Local de Educación Pública Andalién Sur')}"></div>
+      <div class="row"><button class="btn" id="slep-save">Guardar nombre</button></div></section>
+    <section class="sheet stack"><h2 style="font-size:var(--text-lg)">Ingreso con cuenta institucional (Google)</h2>
+      <p class="small muted">Permite entrar al panel con el botón «Ingresar con Google» usando el correo @andaliensur.cl. A cada persona le asignas su correo en «Usuarios».</p>
+      <details class="disc"><summary>Cómo obtener el ID de cliente (una sola vez)</summary><div class="disc-body small stack">
+        <ol style="padding-left:1.2rem;display:grid;gap:.35rem">
+          <li>Entra a <b>console.cloud.google.com</b> con la cuenta dueña del Apps Script y crea un proyecto (por ejemplo «Convivencia 2027»).</li>
+          <li><b>APIs y servicios › Pantalla de consentimiento de OAuth</b>: tipo Externo (o Interno si usas la cuenta del dominio), nombre de la app y correo de contacto.</li>
+          <li><b>Credenciales › Crear credenciales › ID de cliente de OAuth › Aplicación web</b>.</li>
+          <li>En <b>Orígenes de JavaScript autorizados</b> agrega la dirección de la página de GitHub, sin ruta: <span class="qr-url">${h(location.origin.startsWith('http') && !IN_GAS ? location.origin : 'https://colegiomarinadechile.github.io')}</span></li>
+          <li>Copia el ID de cliente (termina en .apps.googleusercontent.com) y pégalo aquí.</li>
+        </ol>
+        <p class="muted">El botón funciona en la página de GitHub. Desde la dirección de Apps Script se muestra un enlace que abre la página de GitHub para ingresar.</p></div></details>
+      <div class="grid-2"><div><label class="f" for="gid">ID de cliente de Google</label><input id="gid" type="text" value="${h(S.settings.googleClientId || '')}" placeholder="1234-abc.apps.googleusercontent.com" spellcheck="false"></div>
+        <div><label class="f" for="gdom">Dominios permitidos</label><input id="gdom" type="text" value="${h(S.settings.dominios || 'andaliensur.cl')}" spellcheck="false"></div></div>
+      <div class="row"><button class="btn btn--primary" id="gid-save">Guardar ingreso con Google</button></div></section>` : ''}
     <section class="sheet stack"><h2 style="font-size:var(--text-lg)">Servidor (Apps Script)</h2>
       ${IN_GAS ? '<p>La página se sirve desde Apps Script y usa su propio servidor.</p>' : `<div><label class="f" for="au">URL de la aplicación web</label><input id="au" type="url" value="${h(S.apiUrl)}"></div><div class="row"><button class="btn" id="au-save">Guardar en este equipo</button><button class="btn" id="au-test">Probar conexión</button></div>`}
       ${S.demo ? '<p class="note note--warn small">Modo demostración activo: los datos quedan solo en este navegador.</p>' : ''}</section>
@@ -2424,6 +2718,16 @@ async function pAjustes(main) {
     api('getPrivateSettings').then(r => { $('#ce').value = r.contactEmails || ''; if (r.cuotaCorreo >= 0) $('#ce-q').textContent = `Quedan ${r.cuotaCorreo} correos disponibles hoy.`; }).catch(e => { $('#ce-q').textContent = e.message; });
     $('#ce-save').onclick = async (ev) => { busy(ev.target, true); try { await api('saveSettings', { settings: { contactEmails: $('#ce').value } }); toast('Correos guardados.'); } catch (e) { toast(e.message, true); } busy(ev.target, false); };
     $('#ce-test').onclick = async (ev) => { busy(ev.target, true, 'Enviando...'); try { const r = await api('testEmail'); toast('Correo de prueba enviado a ' + r.enviadoA + '. Revisa también la carpeta de spam.'); } catch (e) { toast(e.message, true); } busy(ev.target, false); };
+  }
+  if (admin) {
+    const pintar = async () => { S.logos = null; const lg = await getLogos(); ['convivencia', 'colegio', 'slep'].forEach(k => { const src = lg[k] || (k === 'convivencia' ? convLogoSrc() : ''); $('#lp-' + k).innerHTML = src ? `<img src="${src}" alt="" onerror="this.onerror=null;this.src=BADGE_DATA">` : `<span class="small muted">${k === 'colegio' ? 'Sin subir: se usa la insignia de la página.' : 'Sin subir.'}</span>`; }); };
+    pintar();
+    ['convivencia', 'colegio', 'slep'].forEach(k => {
+      $('#lf-' + k).onchange = async (ev) => { const f = ev.target.files[0]; if (!f) return; try { const url = await resizeLogo(f); await api('uploadLogo', { tipo: k, data: url.split(',')[1], mime: 'image/png' }); if (k === 'convivencia') { S.convLogo = url; S.settings.logos = Object.assign({}, S.settings.logos, { convivencia: true }); } toast('Logo guardado.'); pintar(); } catch (e) { toast(e.message, true); } ev.target.value = ''; };
+    });
+    $$('[data-lx]').forEach(b => b.onclick = async () => { if (!confirm('¿Quitar este logo?')) return; try { await api('uploadLogo', { tipo: b.dataset.lx, eliminar: true }); if (b.dataset.lx === 'convivencia') S.convLogo = null; pintar(); } catch (e) { toast(e.message, true); } });
+    $('#slep-save').onclick = async (ev) => { busy(ev.target, true); try { await api('saveSettings', { settings: { slep: $('#slep').value } }); S.settings.slep = $('#slep').value.trim(); toast('Nombre guardado.'); } catch (e) { toast(e.message, true); } busy(ev.target, false); };
+    $('#gid-save').onclick = async (ev) => { busy(ev.target, true); try { await api('saveSettings', { settings: { googleClientId: $('#gid').value.trim(), dominios: $('#gdom').value } }); S.settings.googleClientId = $('#gid').value.trim(); S.settings.dominios = $('#gdom').value; toast('Ingreso con Google guardado.'); } catch (e) { toast(e.message, true); } busy(ev.target, false); };
   }
   if (admin) $('#pu-save').onclick = async (ev) => { busy(ev.target, true); try { await api('saveSettings', { settings: { publicUrl: $('#pu').value.trim() } }); S.settings.publicUrl = $('#pu').value.trim(); toast('Dirección guardada.'); pAjustes(main); } catch (e) { toast(e.message, true); busy(ev.target, false); } };
   if (!IN_GAS) {
@@ -2448,7 +2752,7 @@ async function route() {
   if (parts[0] === 'r' && parts[1]) return viewRespond(decodeURIComponent(parts[1]), params);
   if (parts[0] === 'actividad' && parts[1]) return viewActividad(decodeURIComponent(parts[1]));
   if (parts[0] === 'clave') return viewClave();
-  if (parts[0] === 'ingresar') return viewLogin();
+  if (parts[0] === 'ingresar') return viewLogin(params);
   if (parts[0] === 'panel') { if (!S.token) return go('/ingresar'); return viewPanel(parts[1] || 'resumen', parts.slice(2), params); }
   viewHome(params);
 }
@@ -2456,7 +2760,7 @@ window.addEventListener('hashchange', () => { if (!location.hash.slice(1).starts
 window.addEventListener('online', flushPending);
 
 (async function init() {
-  api('getSettings').then(r => { S.settings = r.settings || {}; }).catch(() => {});
+  api('getSettings').then(r => { S.settings = r.settings || {}; loadConvLogo(); }).catch(() => {});
   if (IN_GAS) {
     google.script.url.getLocation(loc => {
       const p = loc.parameter || {};
