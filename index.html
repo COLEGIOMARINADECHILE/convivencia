@@ -924,12 +924,16 @@ img[data-ins], img[alt^="Insignia"] { object-fit: contain; aspect-ratio: 475 / 5
 .ap-nums span { font-size: var(--text-xs); color: var(--color-ink-2); }
 .ap-card .row { margin-top: auto; }
 .ap-card.is-wide { grid-column: 1 / -1; }
+.pc-bar { height: .75rem; background: var(--color-paper-2); border-radius: 1rem; overflow: hidden; }
+.pc-bar i { display: block; height: 100%; background: var(--color-accent); transition: width .3s; }
 .afi-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: var(--space-lg); align-items: start; }
 .afi-prev { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-md); display: grid; place-items: center; min-width: 0; }
 .afi-prev img { max-width: 100%; max-height: 78vh; height: auto; box-shadow: var(--shadow-sm); border-radius: .4rem; }
 .afi-prev img:not([src]) { display: none; }
 .afi-ctl { position: sticky; top: var(--space-md); }
-@media (max-width: 52rem) { .afi-wrap { grid-template-columns: 1fr; } .afi-ctl { position: static; } }
+@media (max-width: 52rem) { .pc-bar { height: .75rem; background: var(--color-paper-2); border-radius: 1rem; overflow: hidden; }
+.pc-bar i { display: block; height: 100%; background: var(--color-accent); transition: width .3s; }
+.afi-wrap { grid-template-columns: 1fr; } .afi-ctl { position: static; } }
 .ap-card.is-wide .row { margin-top: 0; }
 .ap-tools { display: flex; flex-wrap: wrap; gap: var(--space-2xs); padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); }
 .ap-tool { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; padding: .35rem .75rem; border: 1px solid var(--color-rule); border-radius: 2rem; background: var(--color-sheet); color: var(--color-ink); font: 600 var(--text-sm)/1.1 var(--font-body); cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
@@ -1233,7 +1237,10 @@ function convLogoSrc() { return S.convLogo || (IN_GAS ? CONV_DATA : 'logo-conviv
 function convLogoImg(cls = '') { return `<img class="${cls}" data-conv src="${convLogoSrc()}" alt="Convivencia Escolar, Colegio Marina de Chile" onerror="this.onerror=null;this.src=CONV_DATA">`; }
 async function loadConvLogo() {
   if (!(S.settings && S.settings.logos && S.settings.logos.convivencia)) return;
-  try { const r = await api('publicLogo'); if (r.dataUrl) { S.convLogo = r.dataUrl; $$('img[data-conv]').forEach(i => { i.src = r.dataUrl; }); } } catch (e) {}
+  const usar = (d) => { S.convLogo = d; $$('img[data-conv]').forEach(i => { i.src = d; }); };
+  let c = null; try { c = JSON.parse(localStorage.getItem('pgce.convlogo') || 'null'); } catch (e) {}
+  if (c && c.d) { usar(c.d); if (Date.now() - c.t < 24 * 3600e3) return; }
+  try { const r = await api('publicLogo'); if (r.dataUrl) { usar(r.dataUrl); try { localStorage.setItem('pgce.convlogo', JSON.stringify({ t: Date.now(), d: r.dataUrl })); } catch (e) {} } } catch (e) {}
 }
 function badgeImg(cls = '', alt = 'Insignia del Colegio Marina de Chile') { return `<img data-ins class="${cls}" src="${badgeSrc()}" alt="${h(alt)}" onerror="this.onerror=null;this.src=BADGE_DATA">`; }
 
@@ -1269,7 +1276,7 @@ async function api(action, data = {}) {
   const body = Object.assign({ action, token: S.token }, data);
   if (S.demo) return Demo.run(body);
   // Lecturas: se reintentan solas si se corta la conexión. Escrituras: un solo intento (salvo las que traen identificador propio).
-  const lectura = /^(get|list|public|ping|image|load|read|ver|stats|resumen|preview)/i.test(action) || !!data.cid;
+  const lectura = /^(get|list|public|ping|image|load|read|ver|stats|resumen|preview)/i.test(action);
   const largo = /analysis|report|integral|import|extract|upload|subir|share|send|generar/i.test(action);
   let r, ultimo;
   for (let k = 0; k < (lectura ? 4 : 1); k++) {
@@ -1942,9 +1949,12 @@ async function resizeImage(file, max = 1600, q = 0.82) {
 async function viewRespond(id, params) {
   $('#app').innerHTML = `${publicTop()}<main class="respond"><div class="wrap"><div class="sheet"><div class="skeleton w-60"></div><div class="skeleton w-80"></div><div class="skeleton w-40"></div></div></div></main>`;
   let inst = null, offline = false;
-  try { inst = (await api('getInstrument', { id })).instrumento; }
+  const instKey = 'pgce.inst.' + id;
+  try { inst = (await api('getInstrument', { id })).instrumento; try { localStorage.setItem(instKey, JSON.stringify(inst)); } catch (x) {} }
   catch (e) {
-    const b = BUILTIN.find(x => x.id === id);
+    // Si el servidor está saturado, se usa la copia guardada en este teléfono: se responde igual y se envía después
+    let b = null; try { b = JSON.parse(localStorage.getItem(instKey) || 'null'); } catch (x) {}
+    b = b || BUILTIN.find(x => x.id === id);
     if (b && !/no est[aá] recibiendo/i.test(e.message)) { inst = b; offline = true; }
     else { $('.respond .wrap').innerHTML = `<div class="sheet"><h1 class="sec-title">No se puede abrir este instrumento</h1><p>${h(e.message)}</p><p style="margin-top:1rem"><a class="btn" href="#/">Volver al inicio</a></p></div>`; return; }
   }
@@ -1962,7 +1972,7 @@ async function viewRespond(id, params) {
     if (st.step < 0) {
       wrap.parentElement.style.setProperty('--sec', 'var(--sec-1)'); wrap.parentElement.style.setProperty('--sec-wash', 'var(--sec-1-wash)');
       wrap.innerHTML = `${head}<div class="sheet sheet--survey stack intro">
-        ${offline ? `<p class="note note--warn small">Sin conexión con el servidor: puedes responder y tu respuesta quedará guardada en este equipo hasta poder enviarla.</p>` : ''}
+        ${offline ? `<p class="note note--warn small">El servidor está muy ocupado o no hay conexión. Puedes responder igual: tu respuesta queda guardada en este teléfono y se envía sola apenas se pueda.</p>` : ''}
         <p class="small muted">${h(inst.destinatarios || '')}</p>
         ${inst.confidencial ? '<p class="note small"><b>Encuesta confidencial.</b> Tus respuestas las lee solo el equipo de convivencia del colegio y se informan en resultados agrupados, sin identificar a nadie.</p>' : ''}
         ${(inst.intro || []).map(p => `<p>${inl(p)}</p>`).join('')}
@@ -2002,40 +2012,76 @@ async function viewRespond(id, params) {
     const ans = {}; Object.keys(st.ans).forEach(k => { if (vis.has(k)) ans[k] = st.ans[k]; });
     wrap.innerHTML = `<div class="sheet"><p>Enviando tus respuestas...</p><div class="skeleton w-60"></div></div>`;
     const payload = { instrumentoId: inst.id, respuestas: ans, curso: cursoDe(inst, ans), origen: 'qr', cid: idEnvio() };
-    try {
-      const res = await enviarConReintentos(payload, (k) => { const p = $('.respond .wrap p'); if (p) p.textContent = `Hay muchas personas respondiendo. Reintentando (${k} de 4)...`; });
-      localStorage.removeItem(draftKey);
+    // Primero se guarda en el teléfono: aunque el servidor esté saturado o se cierre la página, la respuesta no se pierde
+    guardarPendiente(payload); localStorage.removeItem(draftKey);
+    const exito = (res) => {
       wrap.innerHTML = `<div class="sheet done stack"><h2>Respuestas recibidas</h2>${res.folio ? `<p class="folio-next"><b>${h(res.folio)}</b><span>Folio de tu respuesta en línea. Guárdalo si necesitas consultar algo al equipo de convivencia.</span></p>` : ''}<p>${h(inst.cierre || 'Gracias por participar.')}</p>
         <p class="small muted">Si necesitas conversar con alguien, acércate a la psicóloga, orientación, la trabajadora social o inspectoría.</p>
         <div class="row"><a class="btn" href="#/">Volver al inicio</a></div></div>`;
+    };
+    try {
+      const res = await enviarConReintentos(payload, (k, n) => { const p = $('.respond .wrap p'); if (p) p.innerHTML = `Hay muchas personas respondiendo al mismo tiempo. <b>Tu respuesta ya está guardada en este teléfono</b> y la seguimos enviando (intento ${k + 1} de ${n + 1}). No cierres esta página.`; });
+      quitarPendiente(payload.cid); exito(res);
     } catch (e) {
-      const q = JSON.parse(localStorage.getItem('pgce.pendientes') || '[]'); q.push(payload); localStorage.setItem('pgce.pendientes', JSON.stringify(q)); localStorage.removeItem(draftKey);
-      wrap.innerHTML = `<div class="sheet done stack"><h2>Tu respuesta quedó guardada en este equipo</h2><p>No pudimos enviarla ahora (${h(e.message)}). Se enviará cuando haya conexión.</p>
+      if (noReintentable(e)) { quitarPendiente(payload.cid); wrap.innerHTML = `<div class="sheet done stack"><h2>No se pudo enviar</h2><p>${h(e.message)}</p><div class="row"><a class="btn" href="#/">Volver al inicio</a></div></div>`; return; }
+      wrap.innerHTML = `<div class="sheet done stack"><h2>Tu respuesta quedó guardada en este teléfono</h2><p>El servidor está muy ocupado en este momento. <b>No tienes que responder de nuevo:</b> se envía sola. Si puedes, deja esta página abierta un minuto; si la cierras, se enviará al cerrar o la próxima vez que abras la encuesta.</p>
+        <p class="small muted" id="pend-st">Volviendo a intentar en unos segundos…</p>
         <div class="row"><button class="btn btn--primary" id="retry">Intentar enviar ahora</button><a class="btn" href="#/">Volver al inicio</a></div></div>`;
-      $('#retry').onclick = async (ev) => { busy(ev.target, true, 'Enviando...'); const n = await flushPending(); busy(ev.target, false); toast(n ? `${n} respuesta(s) enviadas.` : 'Aún no hay conexión.', !n); if (n) go('/'); };
+      // Sigue intentando mientras la página esté abierta
+      let vivo = true; window.addEventListener('hashchange', () => { vivo = false; }, { once: true });
+      const intentar = async () => {
+        if (!vivo) return;
+        try { const res = await api('submitResponse', Object.assign({}, payload, { reenvio: true })); quitarPendiente(payload.cid); vivo = false; exito(res); }
+        catch (x) { if (noReintentable(x)) { quitarPendiente(payload.cid); vivo = false; return; } const s = $('#pend-st'); if (s) s.textContent = 'Aún ocupado. Volvemos a intentar solos en unos segundos…'; setTimeout(intentar, 15000 + Math.random() * 15000); }
+      };
+      setTimeout(intentar, 8000 + Math.random() * 8000);
+      $('#retry').onclick = async (ev) => { busy(ev.target, true, 'Enviando...'); try { const res = await api('submitResponse', Object.assign({}, payload, { reenvio: true })); quitarPendiente(payload.cid); vivo = false; exito(res); } catch (x) { busy(ev.target, false); toast('Aún está ocupado. Tu respuesta sigue guardada y se enviará sola.', true); } };
     }
   }
   render();
 }
 // Cada respuesta lleva un identificador propio: si se reintenta, el servidor no la duplica
 const idEnvio = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+const noReintentable = (e) => /no est[aá] recibiendo|demasiado larga|no existe/i.test(e.message || '');
+// Respuestas guardadas en el teléfono hasta que el servidor confirma (cola «pgce.pendientes»)
+function leerPendientes() { try { return JSON.parse(localStorage.getItem('pgce.pendientes') || '[]'); } catch (e) { return []; } }
+function guardarPendiente(p) { const q = leerPendientes().filter(x => x.cid !== p.cid); q.push(p); try { localStorage.setItem('pgce.pendientes', JSON.stringify(q)); } catch (e) {} }
+function quitarPendiente(cid) { try { localStorage.setItem('pgce.pendientes', JSON.stringify(leerPendientes().filter(x => x.cid !== cid))); } catch (e) {} }
+// Esperas crecientes con azar: si 500 personas envían juntas, los reintentos se reparten en el tiempo y no chocan
 async function enviarConReintentos(payload, aviso) {
-  const esperas = [1500, 3500, 7000, 12000];
+  const esperas = [2000, 4000, 7000, 11000, 16000, 22000];
   for (let k = 0; ; k++) {
-    try { return await api('submitResponse', payload); }
+    try { return await api('submitResponse', k ? Object.assign({}, payload, { reenvio: true }) : payload); }
     catch (e) {
-      if (k >= esperas.length || /no est[aá] recibiendo|demasiado larga|no existe/i.test(e.message)) throw e;
-      if (aviso) aviso(k + 1);
-      await new Promise(r => setTimeout(r, esperas[k] + Math.random() * 1500));
+      if (k >= esperas.length || noReintentable(e)) throw e;
+      if (aviso) aviso(k + 1, esperas.length);
+      await new Promise(r => setTimeout(r, esperas[k] * (0.6 + Math.random() * 0.8)));
     }
   }
 }
+let enviandoPend = false;
 async function flushPending() {
-  const q = JSON.parse(localStorage.getItem('pgce.pendientes') || '[]'); if (!q.length) return 0;
-  const rest = []; let ok = 0;
-  for (const p of q) { if (!p.cid) p.cid = idEnvio(); try { await api('submitResponse', p); ok++; } catch (e) { rest.push(p); } }
-  localStorage.setItem('pgce.pendientes', JSON.stringify(rest)); return ok;
+  if (enviandoPend) return 0;
+  const q = leerPendientes(); if (!q.length) return 0;
+  enviandoPend = true; let ok = 0;
+  try {
+    for (const p of q) {
+      if (!p.cid) p.cid = idEnvio();
+      try { await api('submitResponse', Object.assign({}, p, { reenvio: true })); quitarPendiente(p.cid); ok++; }
+      catch (e) { if (noReintentable(e)) quitarPendiente(p.cid); }
+    }
+  } finally { enviandoPend = false; }
+  return ok;
 }
+// Al cerrar o salir de la página, las respuestas pendientes se mandan en un último envío que no espera respuesta
+function despacharAlCerrar() {
+  if (IN_GAS || S.demo || !navigator.sendBeacon || !S.apiUrl) return;
+  leerPendientes().forEach(p => { try { navigator.sendBeacon(S.apiUrl, new Blob([JSON.stringify(Object.assign({ action: 'submitResponse' }, p, { reenvio: true }))], { type: 'text/plain;charset=utf-8' })); } catch (e) {} });
+}
+window.addEventListener('pagehide', despacharAlCerrar);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') despacharAlCerrar(); });
+// Mientras la página esté abierta, reintenta lo pendiente cada 30 a 60 segundos
+setInterval(() => { if (navigator.onLine && leerPendientes().length) flushPending().catch(() => {}); }, 30000 + Math.random() * 30000);
 
 /* =====================================================================
    Ingreso
@@ -4532,6 +4578,75 @@ async function pAjustes(main) {
     $('#au-test').onclick = async (ev) => { busy(ev.target, true); try { const r = await api('ping'); toast('Conectado. Versión ' + r.version); } catch (e) { toast(e.message, true); } finally { busy(ev.target, false); } };
   }
   const fp = $('#flush'); if (fp) fp.onclick = async (ev) => { busy(ev.target, true); const n = await flushPending(); toast(`${n} respuesta(s) enviadas.`); pAjustes(main); };
+  if (esLeandro()) {
+    main.insertAdjacentHTML('beforeend', `<section class="sheet stack" style="margin-top:2rem" aria-labelledby="pc-t"><h2 id="pc-t" style="font-size:var(--text-lg)">Prueba de carga</h2>
+      <p class="small muted">Simula a muchas personas que abren una encuesta y responden al mismo tiempo, contra el servidor real y con los mismos reintentos de un teléfono. Usa una encuesta de prueba que se borra sola al terminar. Hazla cuando nadie esté respondiendo encuestas reales: dura de 1 a 5 minutos.</p>
+      <div class="grid-3"><div><label class="f" for="pc-n">Personas</label><input id="pc-n" type="number" min="10" max="1000" value="500"></div><div><label class="f" for="pc-c">Al mismo tiempo</label><input id="pc-c" type="number" min="5" max="200" value="100"></div></div>
+      <div class="row"><button class="btn btn--primary" id="pc-go">Iniciar prueba</button></div><div id="pc-out" aria-live="polite"></div></section>`);
+    $('#pc-go').onclick = async (ev) => {
+      const nP = Math.max(10, Math.min(1000, Number($('#pc-n').value) || 500)), nC = Math.max(5, Math.min(200, Number($('#pc-c').value) || 100));
+      if (!confirm(`Se simularán ${nP} personas respondiendo (${nC} al mismo tiempo) contra el servidor. Al terminar se borra todo lo de prueba. ¿Continuar?`)) return;
+      busy(ev.target, true, 'Probando...');
+      try { await pruebaCarga(nP, nC, $('#pc-out')); } catch (e) { $('#pc-out').innerHTML = errorBox(e); }
+      busy(ev.target, false);
+    };
+  }
+}
+
+/* Prueba de carga: N personas virtuales abren la encuesta y envían su respuesta en paralelo, con reintentos reales */
+async function pruebaCarga(nP, nC, out) {
+  const ID = 'prueba-carga-' + Date.now().toString(36);
+  const inst = { id: ID, codigo: 'PRUEBA', titulo: 'Prueba de carga (se elimina sola)', actor: 'estudiantes', destinatarios: 'Prueba técnica', cierre: 'Gracias.',
+    secciones: [{ titulo: 'Prueba', preguntas: [{ id: 'p1', tipo: 'unica', texto: 'Curso', opciones: CURSOS }, { id: 'p2', tipo: 'escala', texto: 'Frases de prueba', filas: ['Frase 1', 'Frase 2', 'Frase 3', 'Frase 4', 'Frase 5', 'Frase 6'], escala: ESC5 }, { id: 'p3', tipo: 'texto', texto: 'Comentario' }] }] };
+  out.innerHTML = '<p class="small muted">Creando la encuesta de prueba…</p>';
+  await api('saveInstrument', { instrumento: inst });
+  const directo = async (body) => { const b = Object.assign({ token: S.token }, body); const r = S.demo ? await Demo.run(b) : await llamarServidor(b, 90000); if (!r || r.ok === false) throw new Error((r && r.error) || 'Error del servidor'); return r; };
+  const dormir = (ms) => new Promise(r => setTimeout(r, ms));
+  const st = { ok: 0, mal: 0, reint: 0, hechos: 0, tiempos: [], errores: {}, folios: [] };
+  const t0 = performance.now();
+  const pintar = () => {
+    const seg = (performance.now() - t0) / 1000, pct = Math.round(100 * st.hechos / nP);
+    out.innerHTML = `<div class="stack"><div class="pc-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+      <p><b>${st.ok}</b> de ${nP} respuestas guardadas${st.mal ? `, <b>${st.mal}</b> sin guardar` : ''}. ${st.reint} reintentos. ${fmtNum(seg, 0)} s.</p></div>`;
+  };
+  const pedir = async (body) => {
+    const esperas = [2000, 4000, 7000, 11000, 16000, 22000];
+    for (let k = 0; ; k++) {
+      try { return await directo(k && body.action === 'submitResponse' ? Object.assign({}, body, { reenvio: true }) : body); }
+      catch (e) { if (k >= esperas.length || noReintentable(e)) throw e; st.reint++; await dormir(esperas[k] * (0.6 + Math.random() * 0.8)); }
+    }
+  };
+  const persona = async (i) => {
+    const ti = performance.now();
+    try {
+      await pedir({ action: 'getInstrument', id: ID });
+      const r = await pedir({ action: 'submitResponse', instrumentoId: ID, origen: 'qr', curso: CURSOS[i % CURSOS.length], cid: idEnvio(), respuestas: { p1: CURSOS[i % CURSOS.length], p2: [1, 2, 3, 4, 5, 3].map(x => ((x + i) % 5) + 1), p3: 'Respuesta de prueba ' + (i + 1) } });
+      st.ok++; st.tiempos.push(performance.now() - ti); if (r.folio) st.folios.push(r.folio);
+    } catch (e) { st.mal++; const m = String(e.message).slice(0, 90); st.errores[m] = (st.errores[m] || 0) + 1; }
+    st.hechos++; pintar();
+  };
+  let sig = 0; pintar();
+  await Promise.all(Array.from({ length: Math.min(nC, nP) }, async () => { while (sig < nP) { const i = sig++; await persona(i); } }));
+  const total = (performance.now() - t0) / 1000;
+  // Verificación: lo guardado en la hoja coincide, sin duplicados y con folios únicos
+  let filas = [], verif = '';
+  try { filas = (await api('getResponses', { instrumentoId: ID })).respuestas || []; } catch (e) { verif = 'No se pudo verificar en la hoja: ' + e.message; }
+  const foliosHoja = filas.map(f => f.folio).filter(Boolean), unicos = new Set(foliosHoja).size;
+  const ord = st.tiempos.slice().sort((a, b) => a - b), q = (p) => ord.length ? ord[Math.min(ord.length - 1, Math.floor(p * ord.length))] / 1000 : 0;
+  out.innerHTML = '<p class="small muted">Borrando la encuesta de prueba…</p>';
+  let limpio = true;
+  try { await api('deleteAplicadas', { instrumentoId: ID, respuestas: true, origen: 'todas', reiniciarLinea: true }); await api('deleteInstrument', { id: ID }); } catch (e) { limpio = false; }
+  const bien = st.ok === nP && filas.length === nP && unicos === filas.length;
+  out.innerHTML = `<div class="note ${bien ? '' : 'note--warn'} stack">
+    <p><b>${bien ? 'Resultado: la plataforma recibió a todas las personas.' : 'Resultado: hubo respuestas que no se guardaron.'}</b></p>
+    <ul class="small">
+      <li>${st.ok} de ${nP} respuestas guardadas en ${fmtNum(total, 0)} segundos, con ${nC} personas a la vez.</li>
+      <li>En la hoja: ${verif || `${filas.length} filas, ${unicos} folios distintos${filas.length > st.ok ? ` (${filas.length - st.ok} de más)` : ''}`}.</li>
+      <li>Espera por persona, desde que abre hasta que ve su folio: la mitad en menos de ${fmtNum(q(0.5), 1)} s; 9 de cada 10 en menos de ${fmtNum(q(0.9), 1)} s; la más lenta, ${fmtNum(q(1), 1)} s.</li>
+      <li>${st.reint} reintentos automáticos${st.reint ? ' (normales cuando el servidor está lleno: la persona solo espera unos segundos más)' : ''}.</li>
+      ${Object.keys(st.errores).length ? `<li>Errores finales: ${Object.entries(st.errores).map(([m, c]) => `${c} × ${h(m)}`).join('; ')}.</li>` : ''}
+      <li>${limpio ? 'La encuesta de prueba y sus respuestas se borraron.' : `No se pudo borrar todo: elimina la encuesta «${h(inst.titulo)}» en Instrumentos y QR.`}</li>
+    </ul></div>`;
 }
 function pendingBox() {
   const q = JSON.parse(localStorage.getItem('pgce.pendientes') || '[]');
@@ -4557,10 +4672,13 @@ async function route() {
   viewHome(params);
 }
 window.addEventListener('hashchange', () => { if (!location.hash.slice(1).startsWith('/panel')) { const a = $('.app'); if (a) a.remove(); } route(); });
-window.addEventListener('online', flushPending);
 
 (async function init() {
-  api('getSettings').then(r => { S.settings = r.settings || {}; loadConvLogo(); }).catch(() => {});
+  // La configuración y el logo quedan guardados en el teléfono: quien abre una encuesta no recarga el servidor con eso
+  let cfg = null; try { cfg = JSON.parse(localStorage.getItem('pgce.cfg') || 'null'); } catch (e) {}
+  if (cfg && cfg.s) { S.settings = cfg.s; loadConvLogo(); }
+  const enEncuesta = /^#\/r\//.test(location.hash);
+  if (!(enEncuesta && cfg && Date.now() - cfg.t < 12 * 3600e3)) api('getSettings').then(r => { S.settings = r.settings || {}; try { localStorage.setItem('pgce.cfg', JSON.stringify({ t: Date.now(), s: S.settings })); } catch (e) {} loadConvLogo(); }).catch(() => {});
   if (IN_GAS) {
     google.script.url.getLocation(loc => {
       const p = loc.parameter || {};
