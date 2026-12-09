@@ -1389,6 +1389,8 @@ const Demo = {
       case 'communitySet': { need('admin'); const x = db.comunidad.find(y => y.correo === b.correo); if (!x) throw new Error('Ese correo no está en la base.'); if (b.eliminar) db.comunidad = db.comunidad.filter(y => y !== x); else x.activo = !!b.activo; return out(); }
       case 'communityExport': need('admin'); return out({ personas: db.comunidad });
       case 'listMessages': need('analista', true); return out({ mensajes: db.mensajes });
+      case 'deleteMessage': { need('admin'); if (!esLeandro()) throw new Error('Solo Leandro Bascuñán puede eliminar mensajes.'); const ids = [].concat(b.ids || b.id || []); const n0 = db.mensajes.length; db.mensajes = db.mensajes.filter(x => !ids.includes(x.id)); if (db.mensajes.length === n0) throw new Error('El mensaje ya no existe.'); return out({ eliminados: n0 - db.mensajes.length }); }
+      case 'deleteAlert': { need('admin'); if (!esLeandro()) throw new Error('Solo Leandro Bascuñán puede eliminar alertas.'); const n0 = db.respuestas.length; db.respuestas = db.respuestas.filter(x => x.id !== b.id); const s = !!db.alertas[b.id]; delete db.alertas[b.id]; if (db.respuestas.length === n0 && !s) throw new Error('La alerta ya no existe.'); return out({ respuestas: n0 - db.respuestas.length }); }
       case 'setMessageState': { need('analista', true); const m = db.mensajes.find(x => x.id === b.id); Object.assign(m, { estado: b.estado, nota: b.nota, atendidoPor: me.usuario, fechaEstado: new Date().toISOString() }); return out(); }
       /* biblioteca, análisis integral y publicaciones */
       case 'listDocs': need('analista'); return out({ documentos: db.docs.map(d => Object.assign({}, d, { texto: undefined, pdf: undefined, caracteres: (d.texto || '').length })).reverse() });
@@ -2048,8 +2050,10 @@ function leerPendientes() { try { return JSON.parse(localStorage.getItem('pgce.p
 function guardarPendiente(p) { const q = leerPendientes().filter(x => x.cid !== p.cid); q.push(p); try { localStorage.setItem('pgce.pendientes', JSON.stringify(q)); } catch (e) {} }
 function quitarPendiente(cid) { try { localStorage.setItem('pgce.pendientes', JSON.stringify(leerPendientes().filter(x => x.cid !== cid))); } catch (e) {} }
 // Esperas crecientes con azar: si 500 personas envían juntas, los reintentos se reparten en el tiempo y no chocan
+// Unos 3 minutos en total: alcanza para que entren 500 envíos simultáneos (el servidor guarda 4 a 5 por segundo)
+const ESPERAS_ENVIO = [2000, 4000, 7000, 11000, 16000, 22000, 30000, 30000, 30000, 30000];
 async function enviarConReintentos(payload, aviso) {
-  const esperas = [2000, 4000, 7000, 11000, 16000, 22000];
+  const esperas = ESPERAS_ENVIO;
   for (let k = 0; ; k++) {
     try { return await api('submitResponse', k ? Object.assign({}, payload, { reenvio: true }) : payload); }
     catch (e) {
@@ -4177,9 +4181,9 @@ async function pAlertas(main, rest, params) {
     <div class="grid-3" style="margin-bottom:1.5rem"><div>${instSelect(conAl.map(i => i), inst.id)}</div><div><label class="f" for="est">Mostrar</label><select id="est">${[['abiertas', 'Pendientes y en seguimiento'], ['pendiente', 'Pendientes'], ['seguimiento', 'En seguimiento'], ['atendida', 'Atendidas'], ['todas', 'Todas']].map(([k, l]) => `<option value="${k}" ${k === filtro ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
     <div class="stats" style="margin-bottom:1.5rem"><div class="stat"><b>${cuenta('pendiente')}</b><span>pendientes</span></div><div class="stat"><b>${cuenta('seguimiento')}</b><span>en seguimiento</span></div><div class="stat"><b>${cuenta('atendida')}</b><span>atendidas</span></div></div>
     ${shown.length ? `<div class="sheet sheet--tight table-scroll"><table><thead><tr><th>Estudiante</th><th>Curso</th><th>Motivos</th><th>Estado y nota</th><th></th></tr></thead><tbody>
-      ${shown.map(x => `<tr data-id="${h(x.r.id)}"><td>${h(emailQ ? x.r.respuestas[emailQ.id] || 'Sin correo' : 'Anónimo')}<div class="small muted">${fmtFecha(x.r.fecha)}</div></td><td>${h(x.r.curso || '—')}</td><td>${x.motivos.map(m => `<span class="tag tag--err" style="margin:0 .25rem .25rem 0">${h(m)}</span>`).join('')}</td>
+      ${shown.map(x => `<tr data-id="${h(x.r.id)}"><td>${h(emailQ ? x.r.respuestas[emailQ.id] || 'Sin correo' : 'Anónimo')}<div class="small muted">${fmtFecha(x.r.fecha)}${x.r.folio ? ', folio ' + h(x.r.folio) : ''}</div></td><td>${h(x.r.curso || '—')}</td><td>${x.motivos.map(m => `<span class="tag tag--err" style="margin:0 .25rem .25rem 0">${h(m)}</span>`).join('')}</td>
         <td style="min-width:14rem"><select data-st aria-label="Estado">${['pendiente', 'seguimiento', 'atendida'].map(e => `<option value="${e}" ${x.est.estado === e ? 'selected' : ''}>${{ pendiente: 'Pendiente', seguimiento: 'En seguimiento', atendida: 'Atendida' }[e]}</option>`).join('')}</select><input data-nota aria-label="Nota" placeholder="Quién contacta y cuándo" value="${h(x.est.nota || '')}" style="margin-top:.35rem">${x.est.usuario ? `<div class="small muted">${h(x.est.usuario)}, ${fmtFecha(x.est.fecha)}</div>` : ''}</td>
-        <td><button class="btn btn--sm" data-save>Guardar</button></td></tr>`).join('')}
+        <td><div class="row"><button class="btn btn--sm" data-save>Guardar</button>${esLeandro() ? '<button class="btn btn--sm btn--danger" data-delal>Eliminar</button>' : ''}</div></td></tr>`).join('')}
     </tbody></table></div>` : `<div class="empty"><h3>No hay alertas en esta vista</h3><p>${items.length ? 'Cambia el filtro para ver las atendidas.' : 'Ninguna respuesta activó los criterios de alerta.'}</p></div>`}
     <p class="small muted" style="margin-top:1rem">Criterios: ${(inst.alertas || []).map(a => h(a.motivo)).join(', ')}. Defina antes de aplicar quién revisa y en qué plazo se contacta al estudiante.</p>`;
   $('#inst-sel').onchange = () => go(`/panel/alertas?i=${encodeURIComponent($('#inst-sel').value)}`);
@@ -4187,6 +4191,12 @@ async function pAlertas(main, rest, params) {
   $$('[data-save]').forEach(b => b.onclick = async () => {
     const tr = b.closest('tr'); busy(b, true);
     try { await api('setAlertState', { clave: tr.dataset.id, estado: $('[data-st]', tr).value, nota: $('[data-nota]', tr).value }); toast('Estado guardado.'); } catch (e) { toast(e.message, true); } finally { busy(b, false); }
+  });
+  $$('[data-delal]').forEach(b => b.onclick = async () => {
+    const tr = b.closest('tr');
+    if (!confirm('¿Eliminar esta alerta? Se borra la respuesta que la generó y su seguimiento, y deja de contar en los resultados. No se puede deshacer.')) return;
+    busy(b, true);
+    try { await api('deleteAlert', { id: tr.dataset.id }); toast('Alerta eliminada.'); tr.remove(); } catch (e) { toast(e.message, true); busy(b, false); }
   });
 }
 
@@ -4433,8 +4443,8 @@ async function pMensajes(main, rest, params) {
       <p style="white-space:pre-wrap">${h(m.mensaje)}</p>
       <div class="grid-2"><div><label class="f" for="ms-${h(m.id)}">Estado</label><select id="ms-${h(m.id)}" data-st>${Object.entries(EST_MSG).map(([k, l]) => `<option value="${k}" ${m.estado === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
         <div><label class="f" for="mn-${h(m.id)}">Nota de seguimiento</label><input id="mn-${h(m.id)}" data-nota type="text" value="${h(m.nota || '')}" placeholder="Quién responde, cuándo y cómo"></div></div>
-      <div class="spread"><span class="small muted">${m.atendidoPor ? `Actualizado por ${h(m.atendidoPor)}, ${fmtFecha(m.fechaEstado)}. ` : ''}${m.correo ? 'Aviso por correo: ' + h(m.correo.replace(/ \d{4}-.*/, '')) : ''}</span><button class="btn btn--sm btn--primary" data-save>Guardar</button></div>
-    </article>`).join('')}</div>` : `<div class="empty"><h3>No hay mensajes en esta vista</h3><p>${list.length ? 'Cambia los filtros para ver otros mensajes.' : 'Los mensajes enviados desde «Escríbenos» en la página aparecerán aquí.'}</p></div>`}
+      <div class="spread"><span class="small muted">${m.atendidoPor ? `Actualizado por ${h(m.atendidoPor)}, ${fmtFecha(m.fechaEstado)}. ` : ''}${m.correo ? 'Aviso por correo: ' + h(m.correo.replace(/ \d{4}-.*/, '')) : ''}</span><div class="row">${esLeandro() ? '<button class="btn btn--sm btn--danger" data-delmsg>Eliminar</button>' : ''}<button class="btn btn--sm btn--primary" data-save>Guardar</button></div></div>
+    </article>`).join('')}</div>${esLeandro() && shown.length > 1 ? `<p style="margin-top:1rem"><button class="btn btn--sm btn--danger" id="del-vista">Eliminar los ${shown.length} mensajes de esta vista</button></p>` : ''}` : `<div class="empty"><h3>No hay mensajes en esta vista</h3><p>${list.length ? 'Cambia los filtros para ver otros mensajes.' : 'Los mensajes enviados desde «Escríbenos» en la página aparecerán aquí.'}</p></div>`}
     <p class="small muted" style="margin-top:1rem">Si un mensaje da cuenta de una posible vulneración de derechos, activa el protocolo correspondiente y registra aquí la derivación, sin copiar detalles sensibles en la nota.</p>`;
   const nav = () => go(`/panel/mensajes?e=${$('#me').value}&t=${encodeURIComponent($('#mt').value)}`);
   $('#me').onchange = nav; $('#mt').onchange = nav;
@@ -4442,6 +4452,14 @@ async function pMensajes(main, rest, params) {
     const card = b.closest('[data-id]'); busy(b, true);
     try { await api('setMessageState', { id: card.dataset.id, estado: $('[data-st]', card).value, nota: $('[data-nota]', card).value }); toast('Seguimiento guardado.'); } catch (e) { toast(e.message, true); } finally { busy(b, false); }
   });
+  $$('[data-delmsg]', main).forEach(b => b.onclick = async () => {
+    const card = b.closest('[data-id]'); if (!confirm('¿Eliminar este mensaje? No se puede deshacer.')) return; busy(b, true);
+    try { await api('deleteMessage', { id: card.dataset.id }); toast('Mensaje eliminado.'); card.remove(); } catch (e) { toast(e.message, true); busy(b, false); }
+  });
+  const dv = $('#del-vista'); if (dv) dv.onclick = async () => {
+    if (!confirm(`¿Eliminar los ${shown.length} mensajes de esta vista? No se puede deshacer.`)) return; busy(dv, true);
+    try { const r = await api('deleteMessage', { ids: shown.map(m => m.id) }); toast(`Se eliminaron ${r.eliminados} mensajes.`); pMensajes(main, rest, params); } catch (e) { toast(e.message, true); busy(dv, false); }
+  };
 }
 /* ---------- Base de correos de la comunidad ---------- */
 /* Lee CSV (coma o punto y coma) o texto pegado desde Excel (tabulado) */
@@ -4610,7 +4628,7 @@ async function pruebaCarga(nP, nC, out) {
       <p><b>${st.ok}</b> de ${nP} respuestas guardadas${st.mal ? `, <b>${st.mal}</b> sin guardar` : ''}. ${st.reint} reintentos. ${fmtNum(seg, 0)} s.</p></div>`;
   };
   const pedir = async (body) => {
-    const esperas = [2000, 4000, 7000, 11000, 16000, 22000];
+    const esperas = ESPERAS_ENVIO;
     for (let k = 0; ; k++) {
       try { return await directo(k && body.action === 'submitResponse' ? Object.assign({}, body, { reenvio: true }) : body); }
       catch (e) { if (k >= esperas.length || noReintentable(e)) throw e; st.reint++; await dormir(esperas[k] * (0.6 + Math.random() * 0.8)); }
@@ -4630,21 +4648,28 @@ async function pruebaCarga(nP, nC, out) {
   const total = (performance.now() - t0) / 1000;
   // Verificación: lo guardado en la hoja coincide, sin duplicados y con folios únicos
   let filas = [], verif = '';
+  await new Promise(r => setTimeout(r, 3000));
   try { filas = (await api('getResponses', { instrumentoId: ID })).respuestas || []; } catch (e) { verif = 'No se pudo verificar en la hoja: ' + e.message; }
   const foliosHoja = filas.map(f => f.folio).filter(Boolean), unicos = new Set(foliosHoja).size;
   const ord = st.tiempos.slice().sort((a, b) => a - b), q = (p) => ord.length ? ord[Math.min(ord.length - 1, Math.floor(p * ord.length))] / 1000 : 0;
   out.innerHTML = '<p class="small muted">Borrando la encuesta de prueba…</p>';
   let limpio = true;
   try { await api('deleteAplicadas', { instrumentoId: ID, respuestas: true, origen: 'todas', reiniciarLinea: true }); await api('deleteInstrument', { id: ID }); } catch (e) { limpio = false; }
-  const bien = st.ok === nP && filas.length === nP && unicos === filas.length;
+  const enHoja = filas.length, perdidas = Math.max(0, st.ok - enHoja), sobran = Math.max(0, enHoja - st.ok), sinEntrar = nP - st.ok;
+  const bien = !verif && st.ok === nP && enHoja === nP && unicos === enHoja;
+  const titulo = verif ? 'No se pudo comprobar la hoja.'
+    : perdidas ? `Error: ${perdidas} respuestas recibieron folio pero no quedaron en la hoja.`
+    : sinEntrar ? `${sinEntrar} personas no alcanzaron a enviar en el tiempo de espera (su respuesta queda guardada en su teléfono y se envía después).`
+    : sobran ? `Atención: hay ${sobran} filas de más (respuestas duplicadas).`
+    : 'Todo bien: todas las respuestas llegaron y quedaron guardadas, sin duplicados.';
   out.innerHTML = `<div class="note ${bien ? '' : 'note--warn'} stack">
-    <p><b>${bien ? 'Resultado: la plataforma recibió a todas las personas.' : 'Resultado: hubo respuestas que no se guardaron.'}</b></p>
+    <p><b>${titulo}</b></p>
     <ul class="small">
-      <li>${st.ok} de ${nP} respuestas guardadas en ${fmtNum(total, 0)} segundos, con ${nC} personas a la vez.</li>
-      <li>En la hoja: ${verif || `${filas.length} filas, ${unicos} folios distintos${filas.length > st.ok ? ` (${filas.length - st.ok} de más)` : ''}`}.</li>
-      <li>Espera por persona, desde que abre hasta que ve su folio: la mitad en menos de ${fmtNum(q(0.5), 1)} s; 9 de cada 10 en menos de ${fmtNum(q(0.9), 1)} s; la más lenta, ${fmtNum(q(1), 1)} s.</li>
-      <li>${st.reint} reintentos automáticos${st.reint ? ' (normales cuando el servidor está lleno: la persona solo espera unos segundos más)' : ''}.</li>
-      ${Object.keys(st.errores).length ? `<li>Errores finales: ${Object.entries(st.errores).map(([m, c]) => `${c} × ${h(m)}`).join('; ')}.</li>` : ''}
+      <li><b>${st.ok} de ${nP}</b> personas vieron su folio (el servidor confirmó su respuesta), con ${nC} enviando al mismo tiempo, en ${fmtNum(total, 0)} segundos.</li>
+      <li><b>${verif ? '¿?' : enHoja}</b> respuestas quedaron escritas en la hoja${verif ? `: ${h(verif)}` : `, con ${unicos} folios distintos`}. ${!verif && enHoja === st.ok ? 'Coincide con lo confirmado.' : ''}</li>
+      <li>Espera de cada persona, desde que abre la encuesta hasta que ve su folio: la mitad, menos de ${fmtNum(q(0.5), 0)} s; 9 de cada 10, menos de ${fmtNum(q(0.9), 0)} s; la más lenta, ${fmtNum(q(1), 0)} s. ${q(0.9) > 60 ? 'Con tantas personas enviando en el mismo instante es normal esperar; en una jornada real las personas terminan a distintos ritmos y la espera es mucho menor.' : ''}</li>
+      <li>${st.reint} reintentos automáticos: cuando el servidor está lleno, el teléfono espera unos segundos y vuelve a intentar solo. La persona no tiene que hacer nada.</li>
+      ${Object.keys(st.errores).length ? `<li>No alcanzaron a enviar: ${Object.entries(st.errores).map(([m, c]) => `${c} × ${h(m)}`).join('; ')}.</li>` : ''}
       <li>${limpio ? 'La encuesta de prueba y sus respuestas se borraron.' : `No se pudo borrar todo: elimina la encuesta «${h(inst.titulo)}» en Instrumentos y QR.`}</li>
     </ul></div>`;
 }
