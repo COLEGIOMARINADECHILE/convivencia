@@ -935,6 +935,40 @@ img[data-ins], img[alt^="Insignia"] { object-fit: contain; aspect-ratio: 475 / 5
 .pc-bar i { display: block; height: 100%; background: var(--color-accent); transition: width .3s; }
 .afi-wrap { grid-template-columns: 1fr; } .afi-ctl { position: static; } }
 .ap-card.is-wide .row { margin-top: 0; }
+/* Tarjetas plegables */
+.ap-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); }
+.ap-head > .row { margin-top: 0; margin-left: auto; }
+.ap-fold { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; flex: none; border: 1px solid var(--color-rule); border-radius: 50%; background: var(--color-sheet); color: var(--color-ink); cursor: pointer; transition: background-color .15s, border-color .15s; }
+.ap-fold:hover { background: var(--w); border-color: var(--c); }
+.ap-fold:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.ap-fold svg { width: 1.1rem; height: 1.1rem; transition: transform .2s; }
+.ap-card.is-min .ap-fold svg { transform: rotate(-90deg); }
+.ap-mini { display: none; }
+.ap-card.is-min { gap: var(--space-2xs); padding-block: var(--space-sm); }
+.ap-card.is-min > :not(.ap-head):not(h3):not(.ap-mini) { display: none; }
+.ap-card.is-min .ap-mini { display: block; }
+.ap-card.is-min h3 { font-size: var(--text-base); }
+.ap-vista { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; margin-bottom: var(--space-md); }
+/* Progreso circular con tick de listo */
+.prog { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-sheet); }
+.prog svg { width: 3.25rem; height: 3.25rem; flex: none; transform: rotate(-90deg); }
+.prog circle { fill: none; stroke-width: 4; }
+.prog .prog-bg { stroke: var(--color-paper-2); }
+.prog .prog-fg { stroke: var(--color-accent); stroke-linecap: round; transition: stroke-dashoffset .45s ease-out, stroke .2s; }
+.prog .prog-ok { fill: none; stroke: var(--color-green); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; transform: rotate(90deg); transform-origin: 22px 22px; transition: stroke-dashoffset .4s ease-out .15s; }
+.prog .prog-x { fill: none; stroke: var(--color-red); stroke-width: 4; stroke-linecap: round; opacity: 0; transform: rotate(90deg); transform-origin: 22px 22px; }
+.prog .prog-pct { fill: var(--color-ink); font: 700 11px var(--font-body); transform: rotate(90deg); transform-origin: 22px 22px; }
+.prog > div { display: grid; min-width: 0; }
+.prog b { color: var(--color-ink); }
+.prog span { font-size: var(--text-sm); color: var(--color-ink-2); overflow-wrap: break-word; }
+.prog.is-done .prog-fg { stroke: var(--color-green); }
+.prog.is-done .prog-ok { stroke-dashoffset: 0; }
+.prog.is-done .prog-pct, .prog.is-err .prog-pct { opacity: 0; }
+.prog.is-err .prog-fg { stroke: var(--color-red); }
+.prog.is-err .prog-x { opacity: 1; }
+.prog.is-done { border-color: var(--color-green); background: var(--color-green-wash); }
+.prog.is-err { border-color: var(--color-red); background: var(--color-red-wash); }
+@media (prefers-reduced-motion: reduce) { .prog .prog-fg, .prog .prog-ok, .ap-fold svg { transition: none; } }
 .ap-tools { display: flex; flex-wrap: wrap; gap: var(--space-2xs); padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); }
 .ap-tool { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; padding: .35rem .75rem; border: 1px solid var(--color-rule); border-radius: 2rem; background: var(--color-sheet); color: var(--color-ink); font: 600 var(--text-sm)/1.1 var(--font-body); cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
 .ap-tool svg { width: 1.05rem; height: 1.05rem; color: var(--c); flex: none; }
@@ -1224,6 +1258,22 @@ function busy(btn, on, label) {
   if (!btn) return;
   if (on) { btn.dataset.label = btn.textContent; btn.setAttribute('aria-busy', 'true'); btn.disabled = true; if (label) btn.textContent = label; }
   else { btn.removeAttribute('aria-busy'); btn.disabled = false; if (btn.dataset.label) btn.textContent = btn.dataset.label; }
+}
+/* Progreso circular: se va completando y termina con un tick (o una cruz si falla) */
+function anillo(host, titulo) {
+  host.innerHTML = `<div class="prog" role="status" aria-live="polite"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="prog-bg" cx="22" cy="22" r="19"/><circle class="prog-fg" cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><text class="prog-pct" x="22" y="26" text-anchor="middle">0%</text><path class="prog-ok" pathLength="100" d="M13.5 22.5l6 6L31 16.5"/><path class="prog-x" d="M16 16l12 12M28 16L16 28"/></svg><div><b>${h(titulo || 'Subiendo')}</b><span class="prog-txt">Preparando…</span></div></div>`;
+  const el = $('.prog', host), fg = $('.prog-fg', el), pct = $('.prog-pct', el), txt = $('.prog-txt', el), tit = $('b', el);
+  let v = 0, timer = null;
+  const pintar = (x) => { v = Math.max(v, Math.min(0.99, x)); fg.setAttribute('stroke-dashoffset', String(100 - v * 100)); pct.textContent = Math.round(v * 100) + '%'; };
+  const parar = () => { if (timer) clearInterval(timer); timer = null; };
+  return {
+    set(x, t) { parar(); pintar(x); if (t) txt.textContent = t; },
+    // Avanza solo, cada vez más lento, hacia «hasta» mientras se espera al servidor
+    hacia(desde, hasta, t) { parar(); pintar(desde); if (t) txt.textContent = t; timer = setInterval(() => pintar(v + (hasta - v) * 0.06), 700); },
+    texto(t) { txt.textContent = t; },
+    listo(t, ti) { parar(); v = 1; fg.setAttribute('stroke-dashoffset', '0'); pct.textContent = '100%'; el.classList.add('is-done'); tit.textContent = ti || 'Listo'; txt.textContent = t || ''; },
+    error(t, ti) { parar(); el.classList.add('is-err'); tit.textContent = ti || 'No se pudo completar'; txt.textContent = t || ''; }
+  };
 }
 function fileToBase64(file) {
   return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(file); });
@@ -2553,14 +2603,21 @@ async function pInstrumentos(main) {
     edit: sv('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
     req: sv('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'),
     on: sv('<path d="M18.4 6.6a9 9 0 1 1-12.8 0"/><path d="M12 2v10"/>'),
-    mas: sv('<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>')
+    mas: sv('<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'),
+    fold: sv('<path d="M6 9l6 6 6-6"/>')
   };
+  // Cada tarjeta se puede minimizar o ampliar; se recuerda en este equipo. Por defecto se ven minimizadas.
+  const plegado = (() => { try { return JSON.parse(localStorage.getItem('pgce.tarjetas') || '{}'); } catch (e) { return {}; } })();
+  const esMin = (id) => plegado[id] !== 'max';
+  const guardarPlegado = () => { try { localStorage.setItem('pgce.tarjetas', JSON.stringify(plegado)); } catch (e) {} };
   const aplicadas = list.map((i) => {
     const p = st[i.id] || { total: 0, origen: {} }; const lotes = apl.aplicaciones.filter(a => a.instrumentoId === i.id);
     const impresos = lotes.reduce((m, a) => Math.max(m, a.hasta), 0); const papel = (p.origen.papel || 0) + (p.origen.pdf || 0);
     const ac = actorInfo(actorDe(i.instrumento)), id = h(i.id), q0 = i.instrumento && i.instrumento.qrPrefill && findQ(i.instrumento, i.instrumento.qrPrefill);
-    return `<article class="ap-card" id="card-${id}" data-actor="${ac.k}" style="--c:${ac.c};--w:${ac.w}"><div class="spread"><span class="ap-code">${h(i.codigo)}</span><span class="row">${i.instrumento.confidencial ? '<span class="tag tag--warn">Confidencial</span>' : ''}${i.activo ? '<span class="tag tag--on">Abierta</span>' : '<span class="tag">Cerrada</span>'}</span></div>
+    const mini = esMin(i.id);
+    return `<article class="ap-card${mini ? ' is-min' : ''}" id="card-${id}" data-actor="${ac.k}" style="--c:${ac.c};--w:${ac.w}"><div class="ap-head"><span class="ap-code">${h(i.codigo)}</span><span class="row">${i.instrumento.confidencial ? '<span class="tag tag--warn">Confidencial</span>' : ''}${i.activo ? '<span class="tag tag--on">Abierta</span>' : '<span class="tag">Cerrada</span>'}</span><button class="ap-fold" data-act="fold" data-id="${id}" aria-expanded="${!mini}" aria-label="${mini ? 'Ampliar' : 'Minimizar'} ${h(i.titulo)}" title="${mini ? 'Ampliar' : 'Minimizar'}">${TI.fold}</button></div>
       <h3>${h(i.titulo)}</h3>
+      <p class="ap-mini small muted">${p.total} ${p.total === 1 ? 'respuesta' : 'respuestas'}: ${p.origen.qr || 0} en línea y ${papel} en papel.</p>
       <div class="ap-nums"><div><b>${p.total}</b><span>respuestas</span></div><div><b>${p.origen.qr || 0}</b><span>en línea</span></div><div><b>${papel}</b><span>en papel</span></div><div><b>${impresos}</b><span>folios impresos</span></div></div>
       <p class="small muted">${allQs(i.instrumento).length} preguntas en ${i.instrumento.secciones.length} secciones, ${allQs(i.instrumento).filter(q => q.requerido).length} obligatorias. Folios en papel: ${impresos ? `0001 a ${String(impresos).padStart(4, '0')} en ${lotes.length} ${lotes.length === 1 ? 'lote' : 'lotes'}` : 'aún no se descargan'}. En línea: ${(apl.enLinea || {})[i.id] ? 'L-0001 a L-' + String(apl.enLinea[i.id]).padStart(4, '0') : 'sin respuestas'}.</p>
       <div class="row"><a class="btn btn--sm btn--primary" href="#/panel/papel/${encodeURIComponent(i.id)}">Descargar en PDF</a>${hasRole('analista') ? `<a class="btn btn--sm" href="#/panel/analisis?i=${encodeURIComponent(i.id)}">Ver resultados</a>` : ''}<a class="btn btn--sm btn--quiet" href="#/r/${encodeURIComponent(i.id)}" target="_blank" rel="noopener">Abrir encuesta</a></div>
@@ -2596,12 +2653,12 @@ async function pInstrumentos(main) {
   main.innerHTML = head('Instrumentos y QR', 'Abre o cierra cada instrumento, genera su QR y su versión en papel.') + `
     ${admin && faltaBase.length ? `<div class="note" style="margin-bottom:1.5rem"><p><b>Instrumento base disponible:</b> ${faltaBase.map(b => h(b.titulo + ' (' + b.codigo + ')')).join(', ')}.</p><p style="margin-top:.5rem"><button class="btn btn--sm btn--primary" id="load-base">Cargar instrumento base</button></p></div>` : ''}
     <div class="req-ed q-ed" id="nueva-box" hidden></div>
-    ${list.length || admin ? `<h2 class="blk-t">Encuestas, por quién responde</h2><p class="small muted" style="margin-top:-.5rem">Todo se hace en la tarjeta de cada encuesta: QR y afiche, editar preguntas, obligatorias, abrir o cerrar.</p>${bloquesActor}` : ''}
+    ${list.length || admin ? `<h2 class="blk-t">Encuestas, por quién responde</h2><p class="small muted" style="margin-top:-.5rem">Todo se hace en la tarjeta de cada encuesta: QR y afiche, editar preguntas, obligatorias, abrir o cerrar. Usa la flecha de cada tarjeta para ampliarla o minimizarla.</p>${list.length > 1 ? '<div class="ap-vista" role="group" aria-label="Tamaño de las tarjetas"><button class="btn btn--sm" data-act="fold-all" data-on="min">Minimizar todas</button><button class="btn btn--sm" data-act="fold-all" data-on="max">Ampliar todas</button></div>' : ''}${bloquesActor}` : ''}
     ${list.length ? '' : `<div class="empty"><h3>No hay instrumentos cargados</h3><p>${admin ? 'Carga el instrumento base o sube uno propio abajo.' : 'Pide al administrador que cargue los instrumentos.'}</p></div>`}
     ${admin ? `<section class="well stack" style="margin-top:2rem"><h2 style="font-size:var(--text-lg)">Subir un instrumento</h2>
       <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="doc">Desde Word o PDF (con IA)</button><button role="tab" aria-selected="false" data-tab="json">Desde JSON</button></div>
       <div data-panel="doc" class="stack"><p class="small muted">Sube el cuestionario en .docx, .pdf o .txt. La IA lo convierte al formato digital sin cambiar la redacción; lo revisas antes de guardar.</p>
-        <input type="file" id="doc-file" accept=".docx,.pdf,.txt"><div class="row"><button class="btn btn--primary" id="doc-go">Convertir documento</button></div></div>
+        <input type="file" id="doc-file" accept=".docx,.pdf,.txt"><div class="row"><button class="btn btn--primary" id="doc-go">Convertir documento</button></div><div id="conv-prog" hidden></div></div>
       <div data-panel="json" class="stack" hidden><p class="small muted">Pega o sube un instrumento en el formato de la plataforma. <button class="btn btn--sm btn--quiet" id="tpl">Descargar plantilla</button></p>
         <input type="file" id="json-file" accept=".json,application/json"></div>
       <div id="conv-out"></div>
@@ -2625,6 +2682,10 @@ async function pInstrumentos(main) {
     const id = b.dataset.id; const it = list.find(x => x.id === id);
     const cur = ($(`[data-cur="${id}"]`) || {}).value || '';
     const card = b.closest('.ap-card');
+    const plegar = (c, min) => { c.classList.toggle('is-min', min); const f = $('.ap-fold', c); const nom = $('h3', c).textContent; f.setAttribute('aria-expanded', String(!min)); f.title = min ? 'Ampliar' : 'Minimizar'; f.setAttribute('aria-label', (min ? 'Ampliar ' : 'Minimizar ') + nom); plegado[c.id.slice(5)] = min ? 'min' : 'max'; if (min) { c.classList.remove('is-wide'); $$('.ap-panel, .req-ed', c).forEach(x => { x.hidden = true; if (x.classList.contains('q-ed')) x.innerHTML = ''; }); $$('.ap-tool[aria-expanded]', c).forEach(x => x.setAttribute('aria-expanded', 'false')); } };
+    if (b.dataset.act === 'fold') { plegar(card, !card.classList.contains('is-min')); guardarPlegado(); return; }
+    if (b.dataset.act === 'fold-all') { $$('.ap-card', main).forEach(c => plegar(c, b.dataset.on === 'min')); guardarPlegado(); return; }
+    if (card && card.classList.contains('is-min')) { plegar(card, false); guardarPlegado(); }
     // Paneles dentro de la tarjeta: se abre uno a la vez y la tarjeta se ensancha para trabajar cómodo
     const panel = (sel, abrir) => {
       const box = $(sel, card); if (!box) return;
@@ -2656,27 +2717,87 @@ async function pInstrumentos(main) {
   $('#json-file').onchange = async (ev) => { const f = ev.target.files[0]; if (!f) return; try { previewInst(JSON.parse(await f.text())); } catch (e) { toast('El archivo no es un JSON válido.', true); } };
   $('#doc-go').onclick = async (ev) => {
     const f = $('#doc-file').files[0]; if (!f) return toast('Elige un archivo.', true);
-    const b = ev.target; busy(b, true, 'Convirtiendo, puede tardar 1 a 2 minutos...');
+    const b = ev.target; busy(b, true, 'Convirtiendo...');
+    const box = $('#conv-prog'); box.hidden = false; const pr = anillo(box, 'Convirtiendo «' + f.name + '»');
     try {
-      let payload = {};
-      if (/\.docx$/i.test(f.name)) payload.texto = await docxText(await f.arrayBuffer());
-      else if (/\.pdf$/i.test(f.name)) payload.pdf = await fileToBase64(f);
-      else payload.texto = await f.text();
-      const r = await api('convertDocument', payload);
+      pr.hacia(0, 0.08, 'Leyendo el documento…');
+      let texto = '', pdf = null;
+      if (/\.docx$/i.test(f.name)) texto = await docxText(await f.arrayBuffer());
+      else if (/\.pdf$/i.test(f.name)) { try { texto = (await pdfTexto(f)).texto.replace(/^=== P\d+$/gm, ''); } catch (e) {} if (texto.replace(/\s/g, '').length < 200) { texto = ''; pdf = await fileToBase64(f); } }
+      else texto = await f.text();
+      let r;
+      if (pdf) { pr.hacia(0.1, 0.9, 'El PDF es una imagen escaneada: se envía completo a la IA (necesita una clave de Gemini, Claude u OpenAI)…'); r = await api('convertDocument', { pdf }); }
+      else r = await convertirPorPartes(texto, pr);
+      pr.listo(`${allQs(r.instrumento).length} preguntas en ${r.instrumento.secciones.length} ${r.instrumento.secciones.length === 1 ? 'sección' : 'secciones'}. Revísalas abajo antes de guardar.`, 'Listo: documento convertido');
       previewInst(r.instrumento, r.proveedor);
-    } catch (e) { toast(e.message, true); } finally { busy(b, false); }
-  };
-  function previewInst(inst, prov) {
+    } catch (e) { pr.error(e.message); toast(e.message, true); } finally { busy(b, false); }
+  };  function previewInst(inst, prov) {
     const out = $('#conv-out');
     const okShape = inst && inst.id && inst.titulo && Array.isArray(inst.secciones);
     out.innerHTML = `<div class="sheet stack"><div class="spread"><h3>${h(inst.titulo || 'Sin título')}</h3><span class="small muted">${prov ? 'Convertido con ' + h(prov) : ''}</span></div>
-      ${okShape ? `<p class="small muted">${allQs(inst).length} preguntas en ${inst.secciones.length} secciones. Revisa el JSON antes de guardar.</p>` : '<p class="note note--error small">Falta id, título o secciones.</p>'}
+      ${okShape ? `<p class="small muted">${allQs(inst).length} preguntas en ${inst.secciones.length} ${inst.secciones.length === 1 ? 'sección' : 'secciones'}. Revisa el JSON antes de guardar.</p>` : '<p class="note note--error small">Falta id, título o secciones.</p>'}
       <label class="f" for="inst-json">JSON del instrumento</label><textarea id="inst-json" rows="14" class="num" style="font-size:var(--text-xs)">${h(JSON.stringify(inst, null, 2))}</textarea>
       <div class="row"><button class="btn btn--primary" id="inst-save">Guardar instrumento</button><button class="btn" id="inst-prev">Vista previa</button></div><div id="inst-prev-box"></div></div>`;
     $('#inst-prev').onclick = () => { try { const d = JSON.parse($('#inst-json').value); $('#inst-prev-box').innerHTML = `<div class="paper-doc" style="margin-top:1rem">${paperHtml(d)}</div>`; } catch (e) { toast('JSON con errores: ' + e.message, true); } };
     $('#inst-save').onclick = async (ev) => { let d; try { d = JSON.parse($('#inst-json').value); } catch (e) { return toast('JSON con errores: ' + e.message, true); } busy(ev.target, true, 'Guardando...'); try { await api('saveInstrument', { instrumento: d }); toast('Instrumento guardado.'); pInstrumentos(main); } catch (e) { toast(e.message, true); busy(ev.target, false); } };
     out.scrollIntoView({ block: 'start' });
   }
+}
+
+/* Conversión con IA por partes: cada parte es corta, así cabe en el límite por minuto de las claves gratuitas (Groq) */
+function partesTexto(texto, max) {
+  const lineas = String(texto).replace(/\r/g, '').split('\n'), partes = []; let cur = '';
+  const inicio = (l) => /^\s*(\d{1,3}\s*[.)-]|[IVXL]{1,5}\s*[.)-]|secci[oó]n|parte\s+\d|dimensi[oó]n)/i.test(l);
+  for (const l of lineas) {
+    if (cur.length > max * 0.6 && inicio(l) || cur.length + l.length > max) { if (cur.trim()) partes.push(cur); cur = ''; }
+    cur += l + '\n';
+  }
+  if (cur.trim()) partes.push(cur);
+  return partes;
+}
+function unirPartes(trozos) {
+  const base = Object.assign({}, trozos[0]); base.secciones = []; let n = 0; const alertas = [], indicadores = [];
+  trozos.forEach((ins, k) => {
+    const mapa = {};
+    (ins.secciones || []).forEach((s, j) => {
+      (s.preguntas || []).forEach(q => { const nuevo = 'p' + (++n); mapa[q.id] = nuevo; q.id = nuevo; });
+      const prev = base.secciones[base.secciones.length - 1];
+      if (k > 0 && j === 0 && prev && (/contin/i.test(s.titulo || '') || !s.titulo || s.titulo === prev.titulo)) prev.preguntas = prev.preguntas.concat(s.preguntas || []);
+      else base.secciones.push(Object.assign({}, s, { preguntas: s.preguntas || [] }));
+    });
+    const m = (id) => mapa[id] || id;
+    if (k === 0) { ['segmentos'].forEach(c => { if (Array.isArray(ins[c])) base[c] = ins[c].map(x => Object.assign({}, x, { id: m(x.id) })); }); if (ins.qrPrefill) base.qrPrefill = m(ins.qrPrefill); if (Array.isArray(ins.cursoCampos)) base.cursoCampos = ins.cursoCampos.map(m); }
+    (ins.alertas || []).forEach(a => alertas.push(Object.assign({}, a, { pregunta: m(a.pregunta) })));
+    (ins.indicadores || []).forEach(a => indicadores.push(Object.assign({}, a, { pregunta: m(a.pregunta) })));
+    if (k > 0 && ins.cierre) base.cierre = ins.cierre;
+  });
+  if (alertas.length) base.alertas = alertas; if (indicadores.length) base.indicadores = indicadores;
+  return base;
+}
+async function convertirPorPartes(texto, pr) {
+  const MAX = 3600, cola = partesTexto(texto, MAX).map(x => ({ x, partido: 0 })), total = texto.length || 1;
+  const hechos = []; let listoCh = 0, prov = '';
+  while (cola.length) {
+    const it = cola.shift(), i = hechos.length + 1, n = hechos.length + cola.length + 1;
+    const desde = 0.08 + 0.9 * listoCh / total, hasta = 0.08 + 0.9 * (listoCh + it.x.length) / total;
+    for (let intento = 1; ; intento++) {
+      pr.hacia(desde, hasta, n > 1 ? `Convirtiendo la parte ${i} de ${n} con IA…` : 'Convirtiendo con IA, puede tardar hasta un minuto…');
+      try {
+        const r = await api('convertDocument', { texto: it.x, parte: n > 1 ? { i, n } : null });
+        hechos.push(r.instrumento); prov = r.proveedor; break;
+      } catch (e) {
+        const m = String(e.message || '');
+        // La parte todavía es grande para la clave gratuita: se divide en dos
+        if (/tokens|cortada|extenso|demasiado/i.test(m) && it.x.length > 900 && it.partido < 3) { const mitad = partesTexto(it.x, Math.ceil(it.x.length / 2) + 50); cola.unshift(...mitad.map(x => ({ x, partido: it.partido + 1 }))); break; }
+        // Límite por minuto: se espera y se vuelve a intentar
+        if (/por minuto|rate limit|ocupad|no respondi/i.test(m) && intento < 4) { pr.texto('La IA gratuita pide esperar un momento entre partes. Sigo en unos segundos…'); await new Promise(r => setTimeout(r, 20000 * intento)); continue; }
+        throw new Error(n > 1 ? `Parte ${i} de ${n}: ${m}` : m);
+      }
+    }
+    if (hechos.length === i) listoCh += it.x.length;
+  }
+  if (!hechos.length) throw new Error('La IA no devolvió preguntas.');
+  return { instrumento: hechos.length > 1 ? unirPartes(hechos) : hechos[0], proveedor: prov + (hechos.length > 1 ? `, en ${hechos.length} partes` : '') };
 }
 
 /* Lector mínimo de .docx (zip + deflate) para extraer el texto del cuestionario */
@@ -3890,7 +4011,7 @@ async function pBiblioteca(main) {
           <div><label class="f" for="ddet">Detalle (opcional)</label><input id="ddet" placeholder="ej. versión aprobada por el Consejo Escolar, marzo 2026"></div></div>
         <p class="small muted">El archivo original (PDF o Word) y el enlace quedan guardados en Drive, privados del equipo, para verlos y para que la IA los analice.</p>
         <div id="dprev" class="stack"></div>
-        <div class="row"><button class="btn btn--primary">Leer y guardar</button><span class="small muted" id="dst"></span></div>
+        <div class="row"><button class="btn btn--primary">Leer y guardar</button></div><div id="dst" class="small muted"></div>
       </form>
       <p class="small muted">El texto se lee en tu navegador; los enlaces los lee el servidor. Un PDF escaneado como imagen se guarda igual, pero la IA no podrá leer su contenido: guárdalo antes con reconocimiento de texto (OCR). Para Word antiguo (.doc), usa «Guardar como .docx» o PDF. Los Google Docs y archivos de Drive deben estar compartidos con la cuenta que publicó la plataforma o con «Cualquier persona con el enlace».</p></section></details>
     ${list.length ? '' : '<div class="empty" style="margin-top:1.5rem"><h3>La biblioteca está vacía</h3><p>Sube los informes DIA de cada curso, el Reglamento Interno y la normativa vigente para que el análisis integral los contraste.</p></div>'}`;
@@ -3953,14 +4074,15 @@ async function pBiblioteca(main) {
     const urls = $('#durl').value.split(/\s+/).map(x => x.trim()).filter(x => /^https?:\/\//i.test(x));
     if (!files.length && !urls.length) return toast('Elige un archivo o pega un enlace que empiece con https://', true);
     const total = files.length + urls.length, unico = total === 1 && $('#dtit').value.trim();
-    busy(b, true, 'Leyendo...'); let ok = 0, k = 0; $('#dprev').innerHTML = '';
+    busy(b, true, 'Subiendo...'); let ok = 0, k = 0; $('#dprev').innerHTML = '';
+    const pr = anillo($('#dst'), total === 1 ? 'Subiendo 1 documento' : `Subiendo ${total} documentos`); const paso = (t) => pr.hacia((k - 1) / total, k / total - 0.02, t);
     for (const file of files) {
-      $('#dst').textContent = `${++k} de ${total}: ${file.name}`; const item = filaPrev(file.name);
+      ++k; paso(`Leyendo y guardando ${file.name}${total > 1 ? `, ${k} de ${total}` : ''}…`); const item = filaPrev(file.name);
       try { const doc = await leerArchivo(file, { titulo: unico || '' }); await api('uploadDoc', { doc }); listo(item, doc); ok++; }
       catch (e) { item.innerHTML = `<b>${h(file.name)}</b> <span class="tag tag--err">No se guardó</span> <span class="small">${h(e.message)}</span>`; }
     }
     for (const url of urls) {
-      $('#dst').textContent = `${++k} de ${total}: ${url}`; const item = filaPrev(url);
+      ++k; paso(`Leyendo el enlace ${url}${total > 1 ? `, ${k} de ${total}` : ''}…`); const item = filaPrev(url);
       try {
         let doc, r = null, aviso = '';
         try { r = await api('leerEnlace', { url }); } catch (e) { aviso = e.message; }
@@ -3979,7 +4101,10 @@ async function pBiblioteca(main) {
         ok++;
       } catch (e) { item.innerHTML = `<b>${h(url)}</b> <span class="tag tag--err">No se guardó</span> <span class="small">${h(e.message)}</span>`; }
     }
-    busy(b, false); $('#dst').textContent = `${ok} de ${total} guardados.`;
+    busy(b, false);
+    if (ok === total) pr.listo(total === 1 ? 'El documento quedó guardado en la biblioteca.' : `Los ${total} documentos quedaron guardados en la biblioteca.`, 'Listo');
+    else if (ok) pr.listo(`Se guardaron ${ok} de ${total}. Revisa abajo los que no se guardaron.`, 'Listo, con avisos');
+    else pr.error('Ningún documento se guardó. Revisa el motivo de cada uno abajo.');
     if (ok) { toast(`${ok} documento${ok > 1 ? 's' : ''} guardado${ok > 1 ? 's' : ''} en la biblioteca.`); setTimeout(() => pBiblioteca(main), 3000); }
   };
 }
@@ -4298,7 +4423,7 @@ function uploaderHtml(id, lugarSel = true) {
       ${lugarSel ? `<div><label class="f" for="${id}-l">Dónde se muestran</label><select id="${id}-l"><option value="portada">Fondo de la portada</option><option value="galeria">Galería («Más momentos»)</option></select></div>` : `<div><label class="f" for="${id}-l">Usar también de fondo en la portada</label><select id="${id}-l"><option value="galeria">No</option><option value="portada">Sí</option></select></div>`}</div>
     <div><label class="f" for="${id}-d">Descripción breve (opcional)</label><input id="${id}-d" type="text"></div>
     <div class="up-prev" id="${id}-prev"></div>
-    <div class="row"><button class="btn btn--primary">Subir fotos</button><span class="small muted" id="${id}-st"></span></div></form>`;
+    <div class="row"><button class="btn btn--primary">Subir fotos</button><div class="small muted" id="${id}-st"></div></div></form>`;
 }
 function bindUploader(id, extra, done) {
   const f = $('#' + id); if (!f) return;
@@ -4306,16 +4431,17 @@ function bindUploader(id, extra, done) {
   f.onsubmit = async (ev) => {
     ev.preventDefault(); const b = $('.btn--primary', f); const files = Array.from($(`#${id}-file`).files);
     if (!files.length) return toast('Elige al menos una foto.', true);
-    busy(b, true, 'Subiendo...'); let ok = 0;
+    busy(b, true, 'Subiendo...'); let ok = 0; const st = $(`#${id}-st`); st.style.flex = '1 1 18rem';
+    const pr = anillo(st, files.length === 1 ? 'Subiendo 1 foto' : `Subiendo ${files.length} fotos`);
     for (const [i, file] of files.entries()) {
-      $(`#${id}-st`).textContent = `Foto ${i + 1} de ${files.length}`;
+      pr.hacia(i / files.length, (i + 1) / files.length - 0.02, `Foto ${i + 1} de ${files.length}: ${file.name}`);
       try {
         const data = (await resizeImage(file, S.demo ? 900 : 1600, S.demo ? 0.7 : 0.82)).split(',')[1];
         await api('uploadImage', Object.assign({ data, nombre: file.name, titulo: $(`#${id}-t`).value.trim(), descripcion: $(`#${id}-d`).value.trim(), lugar: $(`#${id}-l`).value }, extra));
         ok++;
       } catch (e) { toast(`${file.name}: ${e.message}`, true); }
     }
-    if (ok) { toast(`${ok} foto(s) subida(s).`); done(); } else busy(b, false);
+    if (ok) { pr.listo(ok === files.length ? 'Todas las fotos quedaron subidas.' : `Se subieron ${ok} de ${files.length}.`, 'Listo'); toast(`${ok} foto(s) subida(s).`); setTimeout(done, 1600); } else { pr.error('No se subió ninguna foto.'); busy(b, false); }
   };
 }
 function imgGridHtml(list) {
