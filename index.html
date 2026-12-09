@@ -868,6 +868,8 @@ textarea.mono { font-family: var(--font-outlier); font-size: var(--text-sm); }
 .alc:has(input:checked) { border-color: var(--ac); background: var(--ac-w); box-shadow: inset 0 0 0 1px var(--ac); }
 .alc:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .src-actor { display: grid; gap: var(--space-2xs); }
+.src--off { opacity: .62; cursor: not-allowed; }
+.src--off input { cursor: not-allowed; }
 .src-actor + .src-actor { margin-top: var(--space-sm); }
 .src-actor > .actor-tag { justify-self: start; margin-bottom: var(--space-2xs); }
 .actor-blk { margin-bottom: var(--space-xl); }
@@ -903,6 +905,9 @@ textarea.mono { font-family: var(--font-outlier); font-size: var(--text-sm); }
 @media (max-width: 40rem) { .actor-h { grid-template-columns: auto minmax(0, 1fr); } .actor-h .btn { grid-column: 1 / -1; } .qe-acts { margin-left: 0; } }.papel-row { gap: .35rem; align-items: center; }
 .cr-autor { display: flex; justify-content: center; padding: var(--space-lg) var(--space-md); background: var(--color-white); }
 .cr-autor img { width: min(100%, 20rem); height: auto; display: block; }
+/* La insignia conserva siempre su forma (475 x 599), en cualquier tamaño */
+img[data-ins], img[alt^="Insignia"] { object-fit: contain; aspect-ratio: 475 / 599; height: auto; }
+.lh img[alt^="Insignia"] { aspect-ratio: auto; }
 /* ---------- Folios, encuestas aplicadas, correo, obligatorias ---------- */
 .folio-next { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: center; padding: var(--space-sm) var(--space-md); background: var(--color-sheet); border: 1px solid var(--color-rule); border-left: 5px solid var(--color-gold); border-radius: var(--radius-card); }
 .folio-next b { font: 700 var(--text-xl)/1 var(--font-display); color: var(--color-ink); }
@@ -918,6 +923,26 @@ textarea.mono { font-family: var(--font-outlier); font-size: var(--text-sm); }
 .ap-nums b { font: 700 var(--text-lg)/1.1 var(--font-display); color: var(--color-ink); }
 .ap-nums span { font-size: var(--text-xs); color: var(--color-ink-2); }
 .ap-card .row { margin-top: auto; }
+.ap-card.is-wide { grid-column: 1 / -1; }
+.afi-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: var(--space-lg); align-items: start; }
+.afi-prev { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-md); display: grid; place-items: center; min-width: 0; }
+.afi-prev img { max-width: 100%; max-height: 78vh; height: auto; box-shadow: var(--shadow-sm); border-radius: .4rem; }
+.afi-prev img:not([src]) { display: none; }
+.afi-ctl { position: sticky; top: var(--space-md); }
+@media (max-width: 52rem) { .afi-wrap { grid-template-columns: 1fr; } .afi-ctl { position: static; } }
+.ap-card.is-wide .row { margin-top: 0; }
+.ap-tools { display: flex; flex-wrap: wrap; gap: var(--space-2xs); padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); }
+.ap-tool { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; padding: .35rem .75rem; border: 1px solid var(--color-rule); border-radius: 2rem; background: var(--color-sheet); color: var(--color-ink); font: 600 var(--text-sm)/1.1 var(--font-body); cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.ap-tool svg { width: 1.05rem; height: 1.05rem; color: var(--c); flex: none; }
+.ap-tool:hover { background: var(--w); border-color: var(--c); }
+.ap-tool:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.ap-tool[aria-expanded="true"] { background: var(--c); border-color: var(--c); color: var(--color-sheet); }
+.ap-tool[aria-expanded="true"] svg { color: var(--color-sheet); }
+.ap-tool--go { border-color: var(--c); color: var(--c); }
+.ap-panel { border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); }
+.ap-panel .qr-box { border-top: 0; padding: 0; }
+.ap-card .req-ed:not([hidden]) { border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); }
+@media (max-width: 40rem) { .ap-tool span { font-size: var(--text-xs); } .ap-panel .qr-box { grid-template-columns: 1fr; justify-items: center; } }
 .req-ed { background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-md); }
 .req-ed h3 { font-size: var(--text-md); }
 .req-sec { border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-sheet); margin: var(--space-sm) 0 0; padding: var(--space-xs) var(--space-md) var(--space-sm); }
@@ -1210,22 +1235,49 @@ async function loadConvLogo() {
   if (!(S.settings && S.settings.logos && S.settings.logos.convivencia)) return;
   try { const r = await api('publicLogo'); if (r.dataUrl) { S.convLogo = r.dataUrl; $$('img[data-conv]').forEach(i => { i.src = r.dataUrl; }); } } catch (e) {}
 }
-function badgeImg(cls = '', alt = 'Insignia del Colegio Marina de Chile') { return `<img class="${cls}" src="${badgeSrc()}" alt="${h(alt)}" onerror="this.onerror=null;this.src=BADGE_DATA">`; }
+function badgeImg(cls = '', alt = 'Insignia del Colegio Marina de Chile') { return `<img data-ins class="${cls}" src="${badgeSrc()}" alt="${h(alt)}" onerror="this.onerror=null;this.src=BADGE_DATA">`; }
 
 /* =====================================================================
    API (Apps Script o modo demostración)
    ===================================================================== */
+/* Conexión con el servidor: como máximo 4 solicitudes a la vez (Apps Script corta si llegan demasiadas juntas),
+   tiempo máximo por solicitud y mensajes claros cuando falla la red. */
+const COLA_API = { activos: 0, espera: [] };
+function turnoApi(fn) {
+  return new Promise((ok, mal) => {
+    const correr = () => { COLA_API.activos++; fn().then(ok, mal).finally(() => { COLA_API.activos--; const sig = COLA_API.espera.shift(); if (sig) sig(); }); };
+    if (COLA_API.activos < 4) correr(); else COLA_API.espera.push(correr);
+  });
+}
+function errorRed(msg) { const e = new Error(msg); e.red = true; return e; }
+async function llamarServidor(body, ms) {
+  if (IN_GAS) {
+    return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler((e) => rej(/network|red|timeout|tiempo/i.test(String(e && e.message)) ? errorRed('Se cortó la conexión con el servidor. Reintenta en unos segundos.') : e)).apiRun(body));
+  }
+  const ctl = new AbortController(), reloj = setTimeout(() => ctl.abort(), ms);
+  let resp;
+  try { resp = await fetch(S.apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow', signal: ctl.signal }); }
+  catch (e) {
+    if (!navigator.onLine) throw errorRed('No hay conexión a internet. Revisa el wifi o los datos y vuelve a intentar.');
+    throw errorRed(e.name === 'AbortError' ? 'El servidor tardó demasiado en responder. Vuelve a intentar.' : 'El servidor de Google no respondió a tiempo (suele pasar cuando está ocupado). Vuelve a intentar en unos segundos.');
+  } finally { clearTimeout(reloj); }
+  const txt = await resp.text();
+  try { return JSON.parse(txt); }
+  catch (e) { if (resp.status >= 500 || /<html/i.test(txt)) throw errorRed('El servidor de Google está ocupado. Vuelve a intentar en unos segundos.'); throw new Error('El servidor no respondió con datos. Revisa que el Apps Script esté publicado con acceso para «Cualquier persona».'); }
+}
 async function api(action, data = {}) {
   const body = Object.assign({ action, token: S.token }, data);
   if (S.demo) return Demo.run(body);
-  let r;
-  if (IN_GAS) {
-    r = await new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej).apiRun(body));
-  } else {
-    const resp = await fetch(S.apiUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' });
-    const txt = await resp.text();
-    try { r = JSON.parse(txt); } catch (e) { throw new Error('El servidor no respondió con datos. Revisa que el Apps Script esté publicado con acceso para «Cualquier persona».'); }
+  // Lecturas: se reintentan solas si se corta la conexión. Escrituras: un solo intento (salvo las que traen identificador propio).
+  const lectura = /^(get|list|public|ping|image|load|read|ver|stats|resumen|preview)/i.test(action) || !!data.cid;
+  const largo = /analysis|report|integral|import|extract|upload|subir|share|send|generar/i.test(action);
+  let r, ultimo;
+  for (let k = 0; k < (lectura ? 4 : 1); k++) {
+    if (k) await new Promise(ok => setTimeout(ok, [0, 1200, 3000, 6000][k] + Math.random() * 800));
+    try { r = await turnoApi(() => llamarServidor(body, largo ? 360000 : 90000)); ultimo = null; break; }
+    catch (e) { ultimo = e; if (!e.red) break; }
   }
+  if (ultimo) throw ultimo;
   if (!r || r.ok === false) {
     const msg = (r && r.error) || 'Error desconocido';
     if (/sesi[oó]n/i.test(msg) && S.token && action !== 'login') { logoutLocal(); go('/ingresar'); }
@@ -1333,8 +1385,9 @@ const Demo = {
       case 'setMessageState': { need('analista', true); const m = db.mensajes.find(x => x.id === b.id); Object.assign(m, { estado: b.estado, nota: b.nota, atendidoPor: me.usuario, fechaEstado: new Date().toISOString() }); return out(); }
       /* biblioteca, análisis integral y publicaciones */
       case 'listDocs': need('analista'); return out({ documentos: db.docs.map(d => Object.assign({}, d, { texto: undefined, pdf: undefined, caracteres: (d.texto || '').length })).reverse() });
-      case 'getDocFile': { need('analista'); const x = db.docs.find(y => y.id === b.id); if (!x) throw new Error('El documento no existe.'); const pdf = x.pdf || DEMO_PDF[x.id]; if (!pdf) throw new Error(x.conPdf ? 'En modo demostración los PDF grandes solo se conservan hasta recargar la página. Con el servidor publicado se guardan en Drive.' : 'Este documento no tiene el PDF original guardado; solo su texto.'); return out({ b64: pdf, mime: 'application/pdf', nombre: x.titulo + '.pdf' }); }
-      case 'uploadDoc': { need('analista'); const d = b.doc; if ((d.texto || '').length < 200 && !d.datos) throw new Error('El documento casi no tiene texto. Si es un PDF escaneado, guárdalo como PDF con texto (OCR) o súbelo como .txt.'); const x = { id: this.uid(), tipo: d.tipo, titulo: d.titulo, detalle: d.detalle || '', curso: d.curso || '', anio: d.anio || '', periodo: d.periodo || '', fecha: new Date().toISOString(), usuario: me.usuario, conPdf: !!d.pdf, datos: d.datos || null, texto: String(d.texto || '').slice(0, 60000) }; if (d.pdf) { DEMO_PDF[x.id] = d.pdf; if (d.pdf.length < 1500000) x.pdf = d.pdf; } db.docs.push(x); try { this.save(db); } catch (e) { db.docs.pop(); throw new Error('El navegador no tiene espacio para más documentos en modo demostración.'); } return out({ id: x.id }); }
+      case 'getDocFile': { need('analista'); const x = db.docs.find(y => y.id === b.id); if (!x) throw new Error('El documento no existe.'); const pdf = x.pdf || DEMO_PDF[x.id]; if (!pdf) throw new Error(x.conPdf ? 'En modo demostración los PDF grandes solo se conservan hasta recargar la página. Con el servidor publicado se guardan en Drive.' : 'Este documento no tiene el PDF original guardado; solo su texto.'); return out({ b64: pdf, mime: x.mime || 'application/pdf', nombre: x.nombreArchivo || x.titulo + '.pdf' }); }
+      case 'leerEnlace': need('analista'); throw new Error('En modo demostración el servidor no lee enlaces.');
+      case 'uploadDoc': { need('analista'); const d = b.doc; if (d.archivo && !d.pdf && /pdf/i.test(d.mime || '')) d.pdf = d.archivo; if ((d.texto || '').length < 200 && !d.datos && !d.archivo && !d.url) throw new Error('El documento casi no tiene texto. Si es un PDF escaneado, guárdalo como PDF con texto (OCR) o súbelo como .txt.'); const x = { id: this.uid(), tipo: d.tipo, titulo: d.titulo, detalle: d.detalle || '', curso: d.curso || '', anio: d.anio || '', periodo: d.periodo || '', fecha: new Date().toISOString(), usuario: me.usuario, conPdf: !!d.pdf, conArchivo: !!d.archivo, mime: d.mime || '', url: d.url || '', nombreArchivo: d.nombreArchivo || '', datos: d.datos || null, texto: String(d.texto || '').slice(0, 60000) }; const orig = d.archivo || d.pdf; if (orig) { DEMO_PDF[x.id] = orig; if (orig.length < 1500000) x.pdf = orig; } db.docs.push(x); try { this.save(db); } catch (e) { db.docs.pop(); throw new Error('El navegador no tiene espacio para más documentos en modo demostración.'); } return out({ id: x.id }); }
       case 'getDocText': { need('analista'); const x = db.docs.find(y => y.id === b.id); if (!x) throw new Error('El documento no existe.'); return out({ texto: x.texto || '' }); }
       case 'deleteDoc': need('analista'); db.docs = db.docs.filter(x => x.id !== b.id); return out();
       case 'integralAnalysis': { need('analista'); const f = b.fuentes || {}; const docs = db.docs.filter(d => (f.documentos || []).includes(d.id)); if (!(f.encuestas || []).length && !docs.length) throw new Error('Elige al menos una fuente de datos.');
@@ -2164,7 +2217,7 @@ function head(title, sub, actions = '') {
   return `<div class="page-head"><div>${$('#main').dataset.menu || ''}<h1 style="margin-top:.25rem">${h(title)}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div class="row">${actions}</div></div>`;
 }
 function loading() { return `<div class="sheet"><div class="skeleton w-40"></div><div class="skeleton w-80"></div><div class="skeleton w-60"></div></div>`; }
-function errorBox(e, retry) { return `<div class="note note--error"><p><b>No se pudo cargar.</b> ${h(e.message)}</p>${retry ? `<p style="margin-top:.5rem"><button class="btn btn--sm" onclick="${retry}">Reintentar</button></p>` : ''}</div>`; }
+function errorBox(e, retry) { return `<div class="note note--error"><p><b>No se pudo cargar.</b> ${h(e.message)}</p><p style="margin-top:.5rem"><button class="btn btn--sm" onclick="${retry || 'window.dispatchEvent(new HashChangeEvent(\'hashchange\'))'}">Reintentar</button></p></div>`; }
 function instSelect(list, sel, id = 'inst-sel') {
   const op = (i) => `<option value="${h(i.id)}" ${i.id === sel ? 'selected' : ''}>${h(i.codigo)}: ${h(i.titulo)}</option>`;
   return `<label class="f" for="${id}">Instrumento</label><select id="${id}">${ACTORES.map(a => { const l = list.filter(i => actorDe(i.instrumento) === a.k); return l.length ? `<optgroup label="${a.nombre}">${l.map(op).join('')}</optgroup>` : ''; }).join('')}</select>`;
@@ -2443,47 +2496,58 @@ async function pInstrumentos(main) {
   let st = {}, apl = { aplicaciones: [], enLinea: {} };
   try { [list, st, apl] = await Promise.all([loadInstrumentos(true), api('stats').then(r => r.porInstrumento || {}).catch(() => ({})), api('listAplicaciones').catch(() => ({ aplicaciones: [], enLinea: {} }))]); } catch (e) { main.innerHTML = head('Instrumentos y QR') + errorBox(e, "pInstrumentos(document.getElementById('main'))"); return; }
   const admin = hasRole('admin');
-  // Encuestas aplicadas: respuestas recibidas por vía y folios en papel ya descargados
-  const aplicadas = list.map((i, k) => {
+  // Una tarjeta por encuesta con todo en el mismo lugar: cifras, PDF, resultados, QR y afiche, edición y ajustes
+  const sv = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const TI = {
+    qr: sv('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-4M14 18v3"/>'),
+    edit: sv('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+    req: sv('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'),
+    on: sv('<path d="M18.4 6.6a9 9 0 1 1-12.8 0"/><path d="M12 2v10"/>'),
+    mas: sv('<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>')
+  };
+  const aplicadas = list.map((i) => {
     const p = st[i.id] || { total: 0, origen: {} }; const lotes = apl.aplicaciones.filter(a => a.instrumentoId === i.id);
     const impresos = lotes.reduce((m, a) => Math.max(m, a.hasta), 0); const papel = (p.origen.papel || 0) + (p.origen.pdf || 0);
-    const ac = actorInfo(actorDe(i.instrumento));
-    return `<article class="ap-card" data-actor="${ac.k}" style="--c:${ac.c};--w:${ac.w}"><div class="spread"><span class="ap-code">${h(i.codigo)}</span>${i.activo ? '<span class="tag tag--on">Abierta</span>' : '<span class="tag">Cerrada</span>'}</div>
+    const ac = actorInfo(actorDe(i.instrumento)), id = h(i.id), q0 = i.instrumento && i.instrumento.qrPrefill && findQ(i.instrumento, i.instrumento.qrPrefill);
+    return `<article class="ap-card" id="card-${id}" data-actor="${ac.k}" style="--c:${ac.c};--w:${ac.w}"><div class="spread"><span class="ap-code">${h(i.codigo)}</span><span class="row">${i.instrumento.confidencial ? '<span class="tag tag--warn">Confidencial</span>' : ''}${i.activo ? '<span class="tag tag--on">Abierta</span>' : '<span class="tag">Cerrada</span>'}</span></div>
       <h3>${h(i.titulo)}</h3>
       <div class="ap-nums"><div><b>${p.total}</b><span>respuestas</span></div><div><b>${p.origen.qr || 0}</b><span>en línea</span></div><div><b>${papel}</b><span>en papel</span></div><div><b>${impresos}</b><span>folios impresos</span></div></div>
-      <p class="small muted">Folios en papel: ${impresos ? `0001 a ${String(impresos).padStart(4, '0')} en ${lotes.length} ${lotes.length === 1 ? 'lote' : 'lotes'}` : 'aún no se descargan'}. En línea: ${(apl.enLinea || {})[i.id] ? 'L-0001 a L-' + String(apl.enLinea[i.id]).padStart(4, '0') : 'sin respuestas'}.</p>
-      <div class="row"><a class="btn btn--sm btn--primary" href="#/panel/papel/${encodeURIComponent(i.id)}">Descargar en PDF</a>${hasRole('analista') ? `<a class="btn btn--sm" href="#/panel/analisis?i=${encodeURIComponent(i.id)}">Ver resultados</a>` : ''}<a class="btn btn--sm btn--quiet" href="#/r/${encodeURIComponent(i.id)}" target="_blank" rel="noopener">Abrir encuesta</a>${esLeandro() ? `<button class="btn btn--sm btn--danger" data-act="purge" data-id="${h(i.id)}">Eliminar aplicadas</button>` : ''}</div></article>`;
+      <p class="small muted">${allQs(i.instrumento).length} preguntas en ${i.instrumento.secciones.length} secciones, ${allQs(i.instrumento).filter(q => q.requerido).length} obligatorias. Folios en papel: ${impresos ? `0001 a ${String(impresos).padStart(4, '0')} en ${lotes.length} ${lotes.length === 1 ? 'lote' : 'lotes'}` : 'aún no se descargan'}. En línea: ${(apl.enLinea || {})[i.id] ? 'L-0001 a L-' + String(apl.enLinea[i.id]).padStart(4, '0') : 'sin respuestas'}.</p>
+      <div class="row"><a class="btn btn--sm btn--primary" href="#/panel/papel/${encodeURIComponent(i.id)}">Descargar en PDF</a>${hasRole('analista') ? `<a class="btn btn--sm" href="#/panel/analisis?i=${encodeURIComponent(i.id)}">Ver resultados</a>` : ''}<a class="btn btn--sm btn--quiet" href="#/r/${encodeURIComponent(i.id)}" target="_blank" rel="noopener">Abrir encuesta</a></div>
+      <div class="ap-tools" role="group" aria-label="Herramientas de ${h(i.titulo)}">
+        <button class="ap-tool" data-act="qr" data-id="${id}" aria-expanded="false">${TI.qr}<span>QR y afiche</span></button>
+        ${admin ? `<button class="ap-tool" data-act="edit" data-id="${id}" aria-expanded="false">${TI.edit}<span>Editar preguntas</span></button>
+        <button class="ap-tool" data-act="req" data-id="${id}" aria-expanded="false">${TI.req}<span>Obligatorias</span></button>
+        <button class="ap-tool ${i.activo ? '' : 'ap-tool--go'}" data-act="toggle" data-id="${id}" data-on="${i.activo ? 0 : 1}">${TI.on}<span>${i.activo ? 'Cerrar respuestas' : 'Abrir respuestas'}</span></button>` : ''}
+        <button class="ap-tool" data-act="mas" data-id="${id}" aria-expanded="false">${TI.mas}<span>Más</span></button>
+      </div>
+      <div class="ap-panel" id="qrp-${id}" hidden>
+        <div class="qr-box"><div class="qr" id="qr-${id}"><div class="skeleton" style="height:11rem"></div></div>
+          <div class="stack">
+            <div><label class="f" for="cur-${id}">QR para un curso (opcional)</label><select id="cur-${id}" data-cur="${id}"><option value="">Todos los cursos</option>${q0 ? q0.opciones.map(o => `<option>${h(o)}</option>`).join('') : ''}</select></div>
+            <p class="qr-url" id="url-${id}"></p>
+            <div class="row"><button class="btn btn--sm btn--primary" data-act="poster" data-id="${id}">Afiche con QR</button><button class="btn btn--sm" data-act="png" data-id="${id}">Descargar solo el QR</button><button class="btn btn--sm" data-act="copy" data-id="${id}">Copiar enlace</button></div>
+            ${!i.activo ? '<p class="note note--warn small">Esta encuesta está cerrada: el QR mostrará que no recibe respuestas.</p>' : ''}
+          </div></div>
+      </div>
+      <div class="req-ed" id="req-${id}" hidden></div><div class="req-ed q-ed" id="qed-${id}" hidden></div>
+      <div class="ap-panel stack" id="mas-${id}" hidden>
+        <div class="row"><a class="btn btn--sm" href="#/panel/papel/${encodeURIComponent(i.id)}">Imprimir</a><button class="btn btn--sm" data-act="json" data-id="${id}">Exportar JSON</button>
+        ${admin ? `<button class="btn btn--sm" data-act="conf" data-id="${id}" data-on="${i.instrumento.confidencial ? 0 : 1}">${i.instrumento.confidencial ? 'Quitar confidencial' : 'Marcar confidencial'}</button>` : ''}
+        ${esLeandro() ? `<button class="btn btn--sm btn--danger" data-act="purge" data-id="${id}">Eliminar aplicadas</button>` : ''}
+        ${admin ? `<button class="btn btn--sm btn--danger" data-act="del" data-id="${id}">Eliminar encuesta</button>` : ''}</div>
+        ${i.instrumento.confidencial ? '<p class="small muted">Confidencial: sus respuestas, análisis e informes los ven solo los administradores y los usuarios marcados como equipo de convivencia. Al generar el informe con IA no se envían las respuestas abiertas.</p>' : ''}
+        ${i.instrumento.destinatarios ? `<p class="small muted">Dirigida a: ${h(i.instrumento.destinatarios)}</p>` : ''}
+      </div></article>`;
   });
   const bloquesActor = ACTORES.map(a => { const cards = list.map((i, k) => actorDe(i.instrumento) === a.k ? aplicadas[k] : '').filter(Boolean); return `<section class="actor-blk" style="--ac:${a.c};--ac-w:${a.w}" aria-labelledby="ab-${a.k}"><header class="actor-h"><span class="actor-ic">${a.ic}</span><div><h3 id="ab-${a.k}">${a.nombre}</h3><p class="small muted">${cards.length ? cards.length + (cards.length === 1 ? ' encuesta. ' : ' encuestas. ') : 'Aún no hay encuestas. '}${a.desc}</p></div>${admin ? `<button class="btn btn--sm" data-act="nueva" data-actor="${a.k}">Nueva encuesta</button>` : ''}</header>${cards.length ? `<div class="ap-grid">${cards.join('')}</div>` : ''}</section>`; }).join('');
   const faltaBase = BUILTIN.filter(b => !list.some(i => i.id === b.id));
-  const rows = list.map(i => `<details class="disc" data-id="${h(i.id)}"><summary><span><span class="num small muted">${h(i.codigo)}</span> ${h(i.titulo)}</span><span>${actorTag(actorDe(i.instrumento))} ${i.instrumento.confidencial ? '<span class="tag tag--warn">Confidencial</span> ' : ''}${i.activo ? '<span class="tag tag--on">Abierto</span>' : '<span class="tag">Cerrado</span>'}</span></summary>
-    <div class="disc-body stack">
-      <div class="qr-box"><div class="qr" id="qr-${h(i.id)}"><div class="skeleton" style="height:11rem"></div></div>
-        <div class="stack">
-          <div class="grid-2"><div><label class="f" for="cur-${h(i.id)}">QR para un curso (opcional)</label><select id="cur-${h(i.id)}" data-cur="${h(i.id)}"><option value="">Todos los cursos</option>${(() => { const q0 = i.instrumento && i.instrumento.qrPrefill && findQ(i.instrumento, i.instrumento.qrPrefill); return q0 ? q0.opciones.map(o => `<option>${h(o)}</option>`).join('') : ''; })()}</select></div></div>
-          <p class="qr-url" id="url-${h(i.id)}"></p>
-          <div class="row"><button class="btn btn--sm" data-act="copy" data-id="${h(i.id)}">Copiar enlace</button><button class="btn btn--sm" data-act="png" data-id="${h(i.id)}">Descargar QR</button><button class="btn btn--sm" data-act="poster" data-id="${h(i.id)}">Afiche para imprimir</button><a class="btn btn--sm" href="#/r/${encodeURIComponent(i.id)}" target="_blank" rel="noopener">Abrir</a></div>
-          ${!i.activo ? '<p class="note note--warn small">Este instrumento está cerrado: el QR mostrará que no recibe respuestas.</p>' : ''}
-        </div></div>
-      <div class="row">
-        <a class="btn btn--sm" href="#/panel/papel/${encodeURIComponent(i.id)}">Imprimir o PDF</a>
-        <button class="btn btn--sm" data-act="json" data-id="${h(i.id)}">Exportar JSON</button>
-        ${admin ? `<button class="btn btn--sm ${i.activo ? '' : 'btn--primary'}" data-act="toggle" data-id="${h(i.id)}" data-on="${i.activo ? 0 : 1}">${i.activo ? 'Cerrar respuestas' : 'Abrir respuestas'}</button>
-        <button class="btn btn--sm" data-act="edit" data-id="${h(i.id)}">Editar preguntas</button>
-        <button class="btn btn--sm" data-act="req" data-id="${h(i.id)}">Preguntas obligatorias</button>
-        <button class="btn btn--sm" data-act="conf" data-id="${h(i.id)}" data-on="${i.instrumento.confidencial ? 0 : 1}">${i.instrumento.confidencial ? 'Quitar confidencial' : 'Marcar confidencial'}</button>
-        <button class="btn btn--sm btn--danger" data-act="del" data-id="${h(i.id)}">Eliminar</button>` : ''}
-      </div>
-      ${i.instrumento.confidencial ? '<p class="small muted">Confidencial: sus respuestas, análisis e informes los ven solo los administradores y los usuarios marcados como equipo de convivencia. Al generar el informe con IA no se envían las respuestas abiertas.</p>' : ''}
-      <div class="req-ed" id="req-${h(i.id)}" hidden></div><div class="req-ed q-ed" id="qed-${h(i.id)}" hidden></div>
-      <p class="small muted">${allQs(i.instrumento).length} preguntas en ${i.instrumento.secciones.length} secciones, ${allQs(i.instrumento).filter(q => q.requerido).length} obligatorias. ${h(i.instrumento.destinatarios || '')}</p>
-    </div></details>`).join('');
 
   main.innerHTML = head('Instrumentos y QR', 'Abre o cierra cada instrumento, genera su QR y su versión en papel.') + `
     ${admin && faltaBase.length ? `<div class="note" style="margin-bottom:1.5rem"><p><b>Instrumento base disponible:</b> ${faltaBase.map(b => h(b.titulo + ' (' + b.codigo + ')')).join(', ')}.</p><p style="margin-top:.5rem"><button class="btn btn--sm btn--primary" id="load-base">Cargar instrumento base</button></p></div>` : ''}
     <div class="req-ed q-ed" id="nueva-box" hidden></div>
-    ${list.length || admin ? `<h2 class="blk-t">Encuestas aplicadas, por quién responde</h2>${bloquesActor}` : ''}
-    ${list.length ? `<h2 class="blk-t">Instrumentos: QR, papel y ajustes</h2><div>${rows}</div>` : `<div class="empty"><h3>No hay instrumentos cargados</h3><p>${admin ? 'Carga el instrumento base o sube uno propio abajo.' : 'Pide al administrador que cargue los instrumentos.'}</p></div>`}
+    ${list.length || admin ? `<h2 class="blk-t">Encuestas, por quién responde</h2><p class="small muted" style="margin-top:-.5rem">Todo se hace en la tarjeta de cada encuesta: QR y afiche, editar preguntas, obligatorias, abrir o cerrar.</p>${bloquesActor}` : ''}
+    ${list.length ? '' : `<div class="empty"><h3>No hay instrumentos cargados</h3><p>${admin ? 'Carga el instrumento base o sube uno propio abajo.' : 'Pide al administrador que cargue los instrumentos.'}</p></div>`}
     ${admin ? `<section class="well stack" style="margin-top:2rem"><h2 style="font-size:var(--text-lg)">Subir un instrumento</h2>
       <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="doc">Desde Word o PDF (con IA)</button><button role="tab" aria-selected="false" data-tab="json">Desde JSON</button></div>
       <div data-panel="doc" class="stack"><p class="small muted">Sube el cuestionario en .docx, .pdf o .txt. La IA lo convierte al formato digital sin cambiar la redacción; lo revisas antes de guardar.</p>
@@ -2503,12 +2567,25 @@ async function pInstrumentos(main) {
     const url = respondUrl(id, cur); $(`#url-${id}`).textContent = url || 'Configura la URL pública en Ajustes.';
     try { $(`#qr-${id}`).innerHTML = url ? await qrSvg(url) : ''; } catch (e) { $(`#qr-${id}`).innerHTML = `<p class="small">${h(e.message)}</p>`; }
   };
-  $$('details.disc[data-id]', main).forEach(d => d.addEventListener('toggle', () => { if (d.open) draw(d.dataset.id); }));
   $$('[data-cur]', main).forEach(s => s.onchange = () => draw(s.dataset.cur));
   main.onclick = async (ev) => {
+    // Al cerrar un panel con su propio botón, la tarjeta vuelve a su tamaño
+    setTimeout(() => $$('.ap-card.is-wide', main).forEach(c => { if (!c.querySelector('.ap-panel:not([hidden]), .req-ed:not([hidden])')) { c.classList.remove('is-wide'); $$('.ap-tool[aria-expanded]', c).forEach(x => x.setAttribute('aria-expanded', 'false')); } }), 0);
     const b = ev.target.closest('[data-act]'); if (!b) return;
     const id = b.dataset.id; const it = list.find(x => x.id === id);
     const cur = ($(`[data-cur="${id}"]`) || {}).value || '';
+    const card = b.closest('.ap-card');
+    // Paneles dentro de la tarjeta: se abre uno a la vez y la tarjeta se ensancha para trabajar cómodo
+    const panel = (sel, abrir) => {
+      const box = $(sel, card); if (!box) return;
+      $$('.ap-panel, .req-ed', card).forEach(x => { if (x !== box && !x.hidden) { x.hidden = true; if (x.classList.contains('q-ed')) x.innerHTML = ''; } });
+      if (abrir) abrir(box); else box.hidden = !box.hidden;
+      $$('.ap-tool[aria-expanded]', card).forEach(t => t.setAttribute('aria-expanded', t === b && !box.hidden));
+      card.classList.toggle('is-wide', !box.hidden);
+      if (!box.hidden) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+    if (b.dataset.act === 'qr') { panel('#qrp-' + CSS.escape(id)); if (!$('#qrp-' + CSS.escape(id), card).hidden) draw(id); return; }
+    if (b.dataset.act === 'mas') return panel('#mas-' + CSS.escape(id));
     if (b.dataset.act === 'copy') { await navigator.clipboard.writeText(respondUrl(id, cur)); toast('Enlace copiado.'); }
     if (b.dataset.act === 'png') { const a = document.createElement('a'); a.href = await qrPng(respondUrl(id, cur)); a.download = `QR-${it.codigo}${cur ? '-' + norm(cur).replace(/ /g, '-') : ''}.png`; a.click(); }
     if (b.dataset.act === 'poster') go(`/panel/afiche/${encodeURIComponent(id)}${cur ? '?c=' + encodeURIComponent(cur) : ''}`);
@@ -2516,9 +2593,9 @@ async function pInstrumentos(main) {
     if (b.dataset.act === 'conf') { busy(b, true); try { await api('setInstrumentConfidential', { id, confidencial: b.dataset.on === '1' }); toast(b.dataset.on === '1' ? 'Ahora es confidencial.' : 'Ya no es confidencial.'); pInstrumentos(main); } catch (e) { toast(e.message, true); busy(b, false); } }
     if (b.dataset.act === 'toggle') { busy(b, true); try { await api('toggleInstrument', { id, activo: b.dataset.on === '1' }); toast('Listo.'); pInstrumentos(main); } catch (e) { toast(e.message, true); busy(b, false); } }
     if (b.dataset.act === 'purge') eliminarAplicadas(it, st[id] || { total: 0, origen: {} }, apl.aplicaciones.filter(a => a.instrumentoId === id).length, () => pInstrumentos(main));
-    if (b.dataset.act === 'edit') editarPreguntas($('#qed-' + CSS.escape(id)), it, () => pInstrumentos(main), { respuestas: (st[id] || {}).total || 0 });
+    if (b.dataset.act === 'edit') panel('#qed-' + CSS.escape(id), (box) => editarPreguntas(box, it, () => pInstrumentos(main), { respuestas: (st[id] || {}).total || 0, alCancelar: () => card.classList.remove('is-wide') }));
     if (b.dataset.act === 'nueva') { const box = $('#nueva-box'); box.hidden = true; editarPreguntas(box, { instrumento: plantillaEncuesta(b.dataset.actor) }, () => pInstrumentos(main), { nuevo: true }); }
-    if (b.dataset.act === 'req') editarObligatorias($('#req-' + CSS.escape(id)), it, () => pInstrumentos(main));
+    if (b.dataset.act === 'req') panel('#req-' + CSS.escape(id), (box) => editarObligatorias(box, it, () => pInstrumentos(main)));
     if (b.dataset.act === 'del') { if (!confirm(`¿Eliminar «${it.titulo}»? Las respuestas ya recibidas se conservan en la base.`)) return; busy(b, true); try { await api('deleteInstrument', { id }); toast('Instrumento eliminado.'); pInstrumentos(main); } catch (e) { toast(e.message, true); busy(b, false); } }
   };
   if (!admin) return;
@@ -2642,7 +2719,7 @@ body { margin: 0; font: 400 10pt/1.4 var(--f-body); color: var(--ink-2); backgro
 .bar button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .copy { width: min(100%, 210mm); margin: 1.5rem auto; background: var(--white); padding: 12mm; box-shadow: 0 4px 24px rgba(10,19,45,.12); }
 .lh { display: grid; grid-template-columns: 20mm minmax(0, 1fr) 42mm; gap: 5mm; align-items: center; }
-.lh img { width: 100%; max-height: 22mm; object-fit: contain; }
+.lh img { width: auto; height: auto; max-width: 100%; max-height: 22mm; justify-self: center; display: block; }
 .lh b { display: block; font: 700 12.5pt/1.2 var(--f-display); color: var(--ink); }
 .lh div > span { display: block; font-size: 8.5pt; color: var(--muted); }
 .id { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1mm 2mm; align-items: center; border: 1.5px solid var(--ink); border-radius: 2mm; padding: 2mm 3mm; }
@@ -2752,16 +2829,158 @@ async function pPapel(main, rest) {
   $$('[data-dellote]').forEach(b => b.onclick = async () => { if (!confirm('¿Eliminar este lote de folios? Si es el último, esos números se vuelven a usar en la próxima descarga. Las respuestas ya cargadas no se borran.')) return; busy(b, true); try { await api('deleteAplicadas', { instrumentoId: it.id, loteId: b.dataset.dellote }); toast('Lote eliminado.'); pPapel(main, rest); } catch (e) { toast(e.message, true); busy(b, false); } });
   $$('[data-re]').forEach(b => b.onclick = async () => { const [d, c] = b.dataset.re.split('-').map(Number); const o = { copias: c, desde: d, folios: true }; busy(b, true, 'Generando PDF...'); try { bajarBlob(await generar(o), nombre(o)); } catch (e) { toast(e.message, true); } busy(b, false); });
 }
-async function pAfiche(main, rest, params) {
-  const list = await loadInstrumentos(); const it = list.find(i => i.id === decodeURIComponent(rest[0] || ''));
-  if (!it) { main.innerHTML = head('Afiche') + errorBox(new Error('Instrumento no encontrado.')); return; }
-  const cur = params.get('c') || ''; const url = respondUrl(it.id, cur);
-  main.innerHTML = head('Afiche con QR', '', `<button class="btn btn--primary" onclick="print()">Imprimir</button><a class="btn" href="#/panel/instrumentos">Volver</a>`) + `
-    <div class="poster">${badgeImg('b')}<p class="muted">${h(APP.colegio)}</p><h1>${h(it.titulo)}</h1>${cur ? `<p style="font-size:var(--text-md);margin-top:.5rem"><b>${h(cur)}</b></p>` : ''}
-    <div class="qr" id="poster-qr"></div><p style="font-size:var(--text-md)">Escanea con la cámara de tu celular para responder.</p><p class="qr-url" style="margin-top:1rem">${h(url)}</p></div>`;
-  $('#poster-qr').innerHTML = await qrSvg(url, 10);
+/* ---------- Afiche con QR: se dibuja como imagen para descargar, compartir o imprimir ---------- */
+const AFICHE_FMT = {
+  carta: { nombre: 'Carta (para imprimir)', w: 1275, h: 1650, papel: 'carta' },
+  oficio: { nombre: 'Oficio (para imprimir)', w: 1275, h: 1950, papel: 'oficio' },
+  cuadrado: { nombre: 'Cuadrado (WhatsApp, redes)', w: 1080, h: 1080 },
+  historia: { nombre: 'Vertical (estados, historias)', w: 1080, h: 1920 }
+};
+function colorCss(v) { const s = document.createElement('span'); s.style.color = v; document.body.appendChild(s); const c = getComputedStyle(s).color; s.remove(); return c; }
+function cargarImg(src) { return new Promise((ok) => { if (!src) return ok(null); const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }); }
+function cargarLib(src, listo) { return listo() ? Promise.resolve() : new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => mal(new Error('No se pudo cargar el generador de PDF. Revisa la conexión.')); document.head.appendChild(s); }); }
+function lineasTexto(ctx, texto, ancho) {
+  const out = []; let l = '';
+  String(texto).split(/\s+/).forEach(p => { const t = l ? l + ' ' + p : p; if (ctx.measureText(t).width > ancho && l) { out.push(l); l = p; } else l = t; });
+  if (l) out.push(l); return out;
 }
-
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+async function dibujarAfiche(it, cur, fmtK) {
+  const F = AFICHE_FMT[fmtK] || AFICHE_FMT.carta, W = F.w, H = F.h, u = W / 1000;
+  const inst = it.instrumento || {}, ac = actorInfo(actorDe(inst));
+  const col = colorCss(ac.c), wash = colorCss(ac.w), tinta = colorCss('var(--color-ink)'), tinta2 = colorCss('var(--color-ink-2)'), azul = colorCss('var(--color-accent)');
+  const url = respondUrl(it.id, cur);
+  try { await Promise.all(['700 60px "Roboto Slab"', '400 30px "Roboto"', '700 30px "Roboto"'].map(f => document.fonts.load(f))); } catch (e) {}
+  const [ins, logo, qr] = await Promise.all([cargarImg(badgeSrc()), cargarImg(convLogoSrc()), cargarImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(await qrSvg(url, 16)))]);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  // Fondo y franja superior con el color del actor
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+  const banda = Math.round(Math.min(H * 0.2, 250 * u));
+  ctx.fillStyle = col; ctx.fillRect(0, 0, W, banda);
+  ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = '#ffffff';
+  ctx.beginPath(); ctx.arc(W * 0.92, banda * 0.1, banda * 0.9, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(W * 0.78, banda * 1.05, banda * 0.45, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  // Insignia y nombre del colegio
+  const m = 60 * u, ib = banda * 0.62, iy = (banda - ib) / 2;
+  let iw = ib; if (ins) { const ih = ib, w0 = ins.naturalWidth || 475, h0 = ins.naturalHeight || 599; iw = ih * w0 / h0; }
+  ctx.fillStyle = '#ffffff'; rrect(ctx, m - 10 * u, iy - 8 * u, iw + 20 * u, ib + 16 * u, 18 * u); ctx.fill();
+  if (ins) ctx.drawImage(ins, m, iy, iw, ib);
+  ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'alphabetic';
+  ctx.font = `700 ${Math.round(40 * u)}px "Roboto Slab", Georgia, serif`; ctx.fillText(APP.colegio, m + iw + 36 * u, banda / 2 - 4 * u);
+  ctx.font = `400 ${Math.round(28 * u)}px Roboto, Arial, sans-serif`; ctx.fillText('Convivencia Escolar', m + iw + 36 * u, banda / 2 + 34 * u);
+  if (logo) { const lb = banda * 0.7; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(W - m - lb / 2, banda / 2, lb / 2 + 6 * u, 0, Math.PI * 2); ctx.fill(); ctx.drawImage(logo, W - m - lb, banda / 2 - lb / 2, lb, lb); }
+  // Formato cuadrado: título a la izquierda, QR a la derecha
+  if (W / H > 0.85) {
+    const fh = 64 * u, top = banda + 56 * u, bot = H - fh - 10 * u - 50 * u, colW = W * 0.5 - m;
+    const qs = Math.min(W * 0.36, bot - top - 68 * u), pad = 28 * u, cw = qs + pad * 2, cx = W - m - cw, cy = top + (bot - top - cw) / 2;
+    ctx.textAlign = 'left';
+    const pill = `Para ${ac.nombre.toLowerCase()}${cur ? ', ' + cur : ''}`;
+    ctx.font = `700 ${Math.round(30 * u)}px Roboto, Arial, sans-serif`;
+    const pw = ctx.measureText(pill).width + 48 * u, ph = 56 * u;
+    let fs = 78 * u, lin;
+    for (; fs > 34 * u; fs -= 3 * u) { ctx.font = `700 ${Math.round(fs)}px "Roboto Slab", Georgia, serif`; lin = lineasTexto(ctx, it.titulo, colW); if (lin.length <= 5 && ph + 36 * u + lin.length * fs * 1.15 + 150 * u < bot - top) break; }
+    const alto = ph + 36 * u + lin.length * fs * 1.15 + 150 * u; let y = top + (bot - top - alto) / 2;
+    ctx.fillStyle = wash; rrect(ctx, m, y, pw, ph, ph / 2); ctx.fill(); ctx.fillStyle = col; ctx.font = `700 ${Math.round(30 * u)}px Roboto, Arial, sans-serif`; ctx.fillText(pill, m + 24 * u, y + ph / 2 + 10 * u);
+    y += ph + 36 * u; ctx.fillStyle = tinta; ctx.font = `700 ${Math.round(fs)}px "Roboto Slab", Georgia, serif`;
+    lin.forEach((l, k) => ctx.fillText(l, m, y + fs + k * fs * 1.15)); y += lin.length * fs * 1.15 + 70 * u;
+    ctx.fillStyle = col; ctx.font = `700 ${Math.round(44 * u)}px "Roboto Slab", Georgia, serif`; ctx.fillText('Escanea y responde', m, y);
+    ctx.fillStyle = tinta2; ctx.font = `400 ${Math.round(27 * u)}px Roboto, Arial, sans-serif`; ctx.fillText('Con la cámara de tu celular', m, y + 44 * u);
+    ctx.save(); ctx.shadowColor = 'rgba(10,19,45,.16)'; ctx.shadowBlur = 36 * u; ctx.shadowOffsetY = 10 * u; ctx.fillStyle = '#ffffff'; rrect(ctx, cx, cy, cw, cw, 30 * u); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = col; ctx.lineWidth = 9 * u; ctx.lineCap = 'round'; const k2 = 46 * u, o = 11 * u;
+    [[cx - o, cy - o, 1, 1], [cx + cw + o, cy - o, -1, 1], [cx - o, cy + cw + o, 1, -1], [cx + cw + o, cy + cw + o, -1, -1]].forEach(([x0, y0, sx, sy]) => { ctx.beginPath(); ctx.moveTo(x0, y0 + sy * k2); ctx.lineTo(x0, y0); ctx.lineTo(x0 + sx * k2, y0); ctx.stroke(); });
+    if (qr) { ctx.imageSmoothingEnabled = false; ctx.drawImage(qr, cx + pad, cy + pad, qs, qs); ctx.imageSmoothingEnabled = true; }
+    ctx.textAlign = 'center'; ctx.fillStyle = colorCss('var(--color-navy, #0A132D)'); ctx.fillRect(0, H - fh, W, fh);
+    ctx.fillStyle = '#ffffff'; ctx.font = `400 ${Math.round(22 * u)}px Roboto, Arial, sans-serif`; ctx.fillText('Plan de Gestión de la Convivencia Educativa 2027–2030', W / 2, H - fh / 2 + 8 * u);
+    ctx.fillStyle = '#0F69B4'; ctx.fillRect(0, H - fh - 10 * u, W / 2, 10 * u); ctx.fillStyle = '#E1323E'; ctx.fillRect(W / 2, H - fh - 10 * u, W / 2, 10 * u);
+    ctx.textAlign = 'left'; return cv;
+  }
+  // Para quién es
+  let y = banda + 70 * u;
+  const pill = `Para ${ac.nombre.toLowerCase()}${cur ? ', ' + cur : ''}`;
+  ctx.font = `700 ${Math.round(32 * u)}px Roboto, Arial, sans-serif`;
+  const pw = ctx.measureText(pill).width + 56 * u, ph = 62 * u;
+  ctx.fillStyle = wash; rrect(ctx, (W - pw) / 2, y, pw, ph, ph / 2); ctx.fill();
+  ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.fillText(pill, W / 2, y + ph / 2 + 11 * u);
+  y += ph + 50 * u;
+  // Nombre de la encuesta, lo más grande que quepa
+  const fondoRes = 330 * u, maxQR = W * 0.5, minQR = W * 0.3;
+  let fs = 96 * u, lin;
+  for (; fs > 40 * u; fs -= 4 * u) { ctx.font = `700 ${Math.round(fs)}px "Roboto Slab", Georgia, serif`; lin = lineasTexto(ctx, it.titulo, W - 2 * m - 40 * u); if (lin.length <= 4 && y + lin.length * fs * 1.15 + Math.min(maxQR, W * 0.42) + 120 * u + fondoRes < H) break; }
+  ctx.fillStyle = tinta;
+  lin.forEach((l, k) => ctx.fillText(l, W / 2, y + fs + k * fs * 1.15));
+  y += lin.length * fs * 1.15 + 50 * u;
+  // QR en tarjeta con esquinas de enfoque
+  const qs = Math.max(minQR, Math.min(maxQR, H - y - fondoRes - 2 * 34 * u)), pad = 34 * u, cw = qs + pad * 2, cx = (W - cw) / 2;
+  ctx.save(); ctx.shadowColor = 'rgba(10,19,45,.16)'; ctx.shadowBlur = 40 * u; ctx.shadowOffsetY = 12 * u; ctx.fillStyle = '#ffffff'; rrect(ctx, cx, y, cw, cw, 36 * u); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = col; ctx.lineWidth = 10 * u; ctx.lineCap = 'round'; const k2 = 54 * u, o = 12 * u;
+  [[cx - o, y - o, 1, 1], [cx + cw + o, y - o, -1, 1], [cx - o, y + cw + o, 1, -1], [cx + cw + o, y + cw + o, -1, -1]].forEach(([x0, y0, sx, sy]) => { ctx.beginPath(); ctx.moveTo(x0, y0 + sy * k2); ctx.lineTo(x0, y0); ctx.lineTo(x0 + sx * k2, y0); ctx.stroke(); });
+  if (qr) { ctx.imageSmoothingEnabled = false; ctx.drawImage(qr, cx + pad, y + pad, qs, qs); ctx.imageSmoothingEnabled = true; }
+  y += cw + 76 * u;
+  // Llamado
+  ctx.fillStyle = tinta; ctx.font = `700 ${Math.round(46 * u)}px "Roboto Slab", Georgia, serif`; ctx.fillText('Escanea y responde', W / 2, y);
+  ctx.fillStyle = tinta2; ctx.font = `400 ${Math.round(30 * u)}px Roboto, Arial, sans-serif`; ctx.fillText('Apunta la cámara de tu celular al código', W / 2, y + 48 * u);
+  let fu = 22 * u; ctx.font = `400 ${Math.round(fu)}px "Roboto Mono", monospace`; while (ctx.measureText(url).width > W - 2 * m && fu > 12 * u) { fu -= 1 * u; ctx.font = `400 ${Math.round(fu)}px "Roboto Mono", monospace`; }
+  ctx.fillStyle = azul; ctx.fillText(url, W / 2, y + 100 * u);
+  // Pie: franja azul y roja
+  const fh = 70 * u; ctx.fillStyle = colorCss('var(--color-navy, #0A132D)'); ctx.fillRect(0, H - fh, W, fh);
+  ctx.fillStyle = '#ffffff'; ctx.font = `400 ${Math.round(24 * u)}px Roboto, Arial, sans-serif`; ctx.fillText('Plan de Gestión de la Convivencia Educativa 2027–2030', W / 2, H - fh / 2 + 8 * u);
+  ctx.fillStyle = '#0F69B4'; ctx.fillRect(0, H - fh - 10 * u, W / 2, 10 * u); ctx.fillStyle = '#E1323E'; ctx.fillRect(W / 2, H - fh - 10 * u, W / 2, 10 * u);
+  ctx.textAlign = 'left';
+  return cv;
+}
+async function pAfiche(main, rest, params) {
+  let list; try { list = await loadInstrumentos(); } catch (e) { main.innerHTML = head('Afiche con QR') + errorBox(e); return; }
+  const it = list.find(i => i.id === decodeURIComponent(rest[0] || ''));
+  if (!it) { main.innerHTML = head('Afiche con QR') + errorBox(new Error('Encuesta no encontrada.')); return; }
+  const q0 = it.instrumento && it.instrumento.qrPrefill && findQ(it.instrumento, it.instrumento.qrPrefill);
+  let cur = params.get('c') || '', fmt = localStorage.getItem('pgce.afiche') || (papelActual() === 'oficio' ? 'oficio' : 'carta');
+  main.innerHTML = head('Afiche con QR', 'Descárgalo como imagen para compartirlo por WhatsApp o correo, o imprímelo.', `<a class="btn" href="#/panel/instrumentos">Volver</a>`) + `
+    <div class="afi-wrap">
+      <div class="afi-prev"><img id="afi-img" alt="Afiche de ${h(it.titulo)} con su código QR"><div class="skeleton" id="afi-sk" style="height:28rem"></div></div>
+      <div class="stack afi-ctl">
+        <div><label class="f" for="afi-fmt">Formato</label><select id="afi-fmt">${Object.entries(AFICHE_FMT).map(([k, f]) => `<option value="${k}" ${k === fmt ? 'selected' : ''}>${f.nombre}</option>`).join('')}</select></div>
+        ${q0 ? `<div><label class="f" for="afi-cur">Curso (opcional)</label><select id="afi-cur"><option value="">Todos los cursos</option>${q0.opciones.map(o => `<option ${o === cur ? 'selected' : ''}>${h(o)}</option>`).join('')}</select></div>` : ''}
+        <button class="btn btn--primary" id="afi-png">Descargar imagen</button>
+        <button class="btn" id="afi-pdf">Descargar PDF</button>
+        <button class="btn" id="afi-share" hidden>Compartir</button>
+        <button class="btn btn--quiet" id="afi-print">Imprimir</button>
+        ${!it.activo ? '<p class="note note--warn small">Esta encuesta está cerrada: abre sus respuestas antes de compartir el afiche.</p>' : ''}
+      </div>
+    </div>`;
+  let cv;
+  const nombre = (ext) => `Afiche-${norm(it.titulo).replace(/[^a-z0-9 ]/g, '').trim().replace(/\s+/g, '-').slice(0, 60)}${cur ? '-' + norm(cur).replace(/[^a-z0-9]+/g, '-') : ''}.${ext}`;
+  const pintar = async () => { $('#afi-sk').hidden = false; cv = await dibujarAfiche(it, cur, fmt); $('#afi-img').src = cv.toDataURL('image/png'); $('#afi-sk').hidden = true; };
+  const blobPng = () => new Promise(ok => cv.toBlob(ok, 'image/png'));
+  try { await pintar(); } catch (e) { main.insertAdjacentHTML('beforeend', errorBox(e)); return; }
+  $('#afi-fmt').onchange = (e) => { fmt = e.target.value; localStorage.setItem('pgce.afiche', fmt); pintar(); };
+  if ($('#afi-cur')) $('#afi-cur').onchange = (e) => { cur = e.target.value; pintar(); };
+  $('#afi-png').onclick = async () => bajarBlob(await blobPng(), nombre('png'));
+  $('#afi-pdf').onclick = async (ev) => {
+    busy(ev.target, true, 'Generando PDF...');
+    try {
+      await cargarLib(PDF_LIBS[1], () => window.jspdf);
+      const F = AFICHE_FMT[fmt], pap = PAPELES[F.papel || papelActual()];
+      const pdf = F.papel ? new window.jspdf.jsPDF({ unit: 'mm', format: [pap.w, pap.h] }) : new window.jspdf.jsPDF({ unit: 'px', format: [F.w, F.h], orientation: F.w > F.h ? 'l' : 'p', hotfixes: ['px_scaling'] });
+      const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      const esc = Math.min(pw / cv.width, ph / cv.height), w = cv.width * esc, hh = cv.height * esc;
+      pdf.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', (pw - w) / 2, (ph - hh) / 2, w, hh);
+      pdf.setProperties({ title: it.titulo, author: AUTORIA.nombre, creator: AUTORIA.obra });
+      bajarBlob(pdf.output('blob'), nombre('pdf'));
+    } catch (e) { toast(e.message, true); }
+    busy(ev.target, false);
+  };
+  const sh = $('#afi-share');
+  if (navigator.canShare && navigator.canShare({ files: [new File([new Blob()], 'a.png', { type: 'image/png' })] })) {
+    sh.hidden = false;
+    sh.onclick = async () => { try { await navigator.share({ files: [new File([await blobPng()], nombre('png'), { type: 'image/png' })], title: it.titulo, text: `${it.titulo}: ${respondUrl(it.id, cur)}` }); } catch (e) { if (e.name !== 'AbortError') toast(e.message, true); } };
+  }
+  $('#afi-print').onclick = () => {
+    const F = AFICHE_FMT[fmt], pap = PAPELES[F.papel || papelActual()];
+    const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;visibility:hidden';
+    f.srcdoc = `<!DOCTYPE html><html><head><title>${h(it.titulo)}</title><style>@page{size:${pap.css};margin:8mm}html,body{margin:0;height:100%}body{display:flex;align-items:center;justify-content:center}img{max-width:100%;max-height:100vh;object-fit:contain}</style></head><body><img src="${cv.toDataURL('image/png')}" onload="setTimeout(()=>{focus();print();},150)"></body></html>`;
+    document.body.appendChild(f); setTimeout(() => f.remove(), 60000);
+  };
+}
 /* ---------- Cargar respuestas ---------- */
 async function pCargar(main, rest, params) {
   main.innerHTML = head('Cargar respuestas', 'Digita hojas en papel, traspasa PDF escaneados con IA o importa un CSV de Google Forms.') + loading();
@@ -3417,7 +3636,7 @@ body { margin: 0; font: 400 11pt/1.55 var(--f-body); color: var(--ink-2); backgr
 .bar button { font: 600 10.5pt var(--f-body); padding: .6rem 1.2rem; border-radius: 6px; border: 0; background: var(--white); color: var(--ink); cursor: pointer; }
 .bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lh { display: grid; grid-template-columns: 22mm minmax(0, 1fr) 30mm; gap: 6mm; align-items: center; padding-bottom: 4mm; border-bottom: 2px solid var(--ink); }
-.lh img { width: 100%; max-height: 26mm; object-fit: contain; }
+.lh img { width: auto; height: auto; max-width: 100%; max-height: 26mm; justify-self: center; display: block; }
 .lh .slep { justify-self: end; }
 .lh div { text-align: center; }
 .lh b { display: block; font: 600 13pt/1.25 var(--f-display); color: var(--ink); }
@@ -3600,29 +3819,30 @@ async function pBiblioteca(main) {
   const DESC = { dia: 'Resultados del Diagnóstico Integral de Aprendizajes por curso: dimensiones y preguntas con su % de respuestas favorables.', rie: 'Reglamento Interno Escolar vigente: normas, faltas, medidas y procedimientos.', norma: 'Leyes, decretos y circulares (Superintendencia, Mineduc) que rigen la convivencia.', plan: 'Plan de Gestión de la Convivencia y sus actualizaciones.', protocolo: 'Protocolos de actuación ante situaciones específicas.', otro: 'Otros documentos de apoyo.' };
   const ICO = { dia: ICON.chart, rie: ICON.book, norma: ICON.scale, plan: ICON.calendar, protocolo: ICON.form, otro: ICON.doc };
   const card = (d) => {
-    const facts = d.tipo === 'dia' ? [d.curso, d.periodo, d.anio, d.datos && d.datos.n ? d.datos.n + ' estudiantes' : '', d.datos && d.datos.preguntas ? d.datos.preguntas.length + ' preguntas' : ''] : [d.caracteres ? fmtNum(d.caracteres / 1000, 0) + ' mil caracteres' : '', d.conPdf ? 'PDF original' : 'Solo texto'];
+    const facts = d.tipo === 'dia' ? [d.curso, d.periodo, d.anio, d.datos && d.datos.n ? d.datos.n + ' estudiantes' : '', d.datos && d.datos.preguntas ? d.datos.preguntas.length + ' preguntas' : ''] : [d.caracteres ? fmtNum(d.caracteres / 1000, 0) + ' mil caracteres' : 'Sin texto legible', d.conArchivo || d.conPdf ? (/word|msword/i.test(d.mime || '') ? 'Word original' : /plain/i.test(d.mime || '') ? 'TXT original' : 'PDF original') : '', d.url ? 'Enlace' : '', !d.conArchivo && !d.conPdf && !d.url ? 'Solo texto' : ''];
     return `<article class="doc-card" id="c-${h(d.id)}"><h3>${h(d.titulo)}</h3>${d.detalle ? `<p class="dmeta">${h(d.detalle)}</p>` : ''}
       <div class="dfacts">${facts.filter(Boolean).map(x => `<span>${h(x)}</span>`).join('')}</div>
       <p class="dmeta">Subido el ${fmtFecha(d.fecha)}${d.usuario ? ' por ' + h(d.usuario) : ''}</p>
-      <div class="row">${d.conPdf ? `<button class="btn btn--sm btn--primary" data-pdf="${h(d.id)}">Ver PDF</button>` : ''}<button class="btn btn--sm" data-ver="${h(d.id)}">${d.tipo === 'dia' ? 'Ver gráficos' : 'Ver texto'}</button><button class="btn btn--sm btn--danger" data-del="${h(d.id)}">Eliminar</button></div></article>`;
+      <div class="row">${d.conPdf ? `<button class="btn btn--sm btn--primary" data-pdf="${h(d.id)}">Ver PDF</button>` : d.conArchivo ? `<button class="btn btn--sm btn--primary" data-pdf="${h(d.id)}">Original</button>` : ''}${d.url ? `<a class="btn btn--sm" href="${h(d.url)}" target="_blank" rel="noopener">Abrir enlace</a>` : ''}<button class="btn btn--sm" data-ver="${h(d.id)}">${d.tipo === 'dia' ? 'Ver gráficos' : 'Ver texto'}</button><button class="btn btn--sm btn--danger" data-del="${h(d.id)}">Eliminar</button></div></article>`;
   };
   main.innerHTML = head('Biblioteca de documentos', sub) + `
     <div class="kpis">${['dia', 'rie', 'norma', 'plan'].map(t => `<div class="kpi kpi--${t}"><b>${list.filter(d => d.tipo === t).length}</b><span>${{ dia: 'Informes DIA', rie: 'Reglamento Interno', norma: 'Normas vigentes', plan: 'Planes de convivencia' }[t]}</span></div>`).join('')}</div>
     <div style="margin-top:1.5rem">${Object.keys(TIPO_DOC).map(t => { const ds = list.filter(d => d.tipo === t); if (!ds.length && (t === 'protocolo' || t === 'otro')) return '';
       return `<details class="shelf shelf--${t}" data-shelf="${t}" ${ds.length && list.length <= 4 ? 'open' : ''}><summary><span class="shelf-ic">${ICO[t]}</span><span class="shelf-t"><b>${TIPO_DOC[t]}</b><span>${DESC[t]}</span></span><span class="shelf-n"><b>${ds.length}</b><i aria-hidden="true"></i></span></summary>
         <div class="shelf-body">${ds.length ? `<div class="docs">${ds.map(card).join('')}</div><div class="doc-panel" hidden></div>` : `<p class="small muted">Aún no hay documentos de este tipo. Súbelos más abajo.</p>`}</div></details>`; }).join('')}</div>
-    <details class="shelf shelf--up" style="margin-top:1.5rem" ${list.length ? '' : 'open'}><summary><span class="shelf-ic">${ICON.plus}</span><span class="shelf-t"><b>Subir documentos</b><span>PDF o TXT; los informes DIA se reconocen solos.</span></span><span class="shelf-n"><i aria-hidden="true"></i></span></summary>
+    <details class="shelf shelf--up" style="margin-top:1.5rem" ${list.length ? '' : 'open'}><summary><span class="shelf-ic">${ICON.plus}</span><span class="shelf-t"><b>Subir documentos o enlaces</b><span>PDF, Word o TXT, o el enlace a una página, un PDF en línea, un Google Doc o un archivo de Drive. Los informes DIA se reconocen solos.</span></span><span class="shelf-n"><i aria-hidden="true"></i></span></summary>
     <section class="shelf-body stack">
       <form id="df" class="stack">
         <div class="grid-2"><div><label class="f" for="dt">Tipo de documento</label><select id="dt"><option value="auto">Detectar solo (los informes DIA se reconocen)</option>${Object.entries(TIPO_DOC).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
-          <div><label class="f" for="dfile">Archivos PDF o TXT (puedes elegir varios)</label><input id="dfile" type="file" accept="application/pdf,.pdf,.txt,text/plain" multiple required></div></div>
+          <div><label class="f" for="dfile">Archivos PDF, Word (.docx) o TXT (puedes elegir varios)</label><input id="dfile" type="file" accept="application/pdf,.pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.txt,text/plain" multiple></div></div>
+        <div><label class="f" for="durl">O pega enlaces, uno por línea</label><textarea id="durl" rows="2" placeholder="ej. https://www.bcn.cl/leychile/navegar?idNorma=1070614&#10;https://docs.google.com/document/d/..."></textarea></div>
         <div class="grid-2"><div><label class="f" for="dtit">Título (opcional; con varios archivos se usa el nombre de cada uno)</label><input id="dtit" placeholder="ej. Reglamento Interno Escolar 2026"></div>
           <div><label class="f" for="ddet">Detalle (opcional)</label><input id="ddet" placeholder="ej. versión aprobada por el Consejo Escolar, marzo 2026"></div></div>
-        <label class="row small"><input type="checkbox" id="dpdf" checked> Guardar también el PDF original en Drive (privado del equipo)</label>
+        <p class="small muted">El archivo original (PDF o Word) y el enlace quedan guardados en Drive, privados del equipo, para verlos y para que la IA los analice.</p>
         <div id="dprev" class="stack"></div>
         <div class="row"><button class="btn btn--primary">Leer y guardar</button><span class="small muted" id="dst"></span></div>
       </form>
-      <p class="small muted">El texto se lee en tu navegador. Los PDF escaneados como imagen no traen texto: guárdalos antes con reconocimiento de texto (OCR). Para Word, usa «Guardar como PDF».</p></section></details>
+      <p class="small muted">El texto se lee en tu navegador; los enlaces los lee el servidor. Un PDF escaneado como imagen se guarda igual, pero la IA no podrá leer su contenido: guárdalo antes con reconocimiento de texto (OCR). Para Word antiguo (.doc), usa «Guardar como .docx» o PDF. Los Google Docs y archivos de Drive deben estar compartidos con la cuenta que publicó la plataforma o con «Cualquier persona con el enlace».</p></section></details>
     ${list.length ? '' : '<div class="empty" style="margin-top:1.5rem"><h3>La biblioteca está vacía</h3><p>Sube los informes DIA de cada curso, el Reglamento Interno y la normativa vigente para que el análisis integral los contraste.</p></div>'}`;
   // Visor dentro del estante: PDF original, gráficos del DIA o texto leído
   const abrir = (d, modo, html) => {
@@ -3648,38 +3868,69 @@ async function pBiblioteca(main) {
       const r = await api('getDocFile', { id: d.id });
       const bin = atob(r.b64); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       const url = URL.createObjectURL(new Blob([u8], { type: r.mime || 'application/pdf' }));
-      $('[data-acc]', panel).innerHTML = `<a class="btn btn--sm" href="${url}" target="_blank" rel="noopener">Abrir en pestaña nueva</a><a class="btn btn--sm" href="${url}" download="${h(r.nombre || d.titulo + '.pdf')}">Descargar</a>${r.url ? `<a class="btn btn--sm" href="${h(r.url)}" target="_blank" rel="noopener">Abrir en Drive</a>` : ''}`;
-      $('[data-cont]', panel).innerHTML = `<iframe class="pdf-frame" src="${url}" title="PDF: ${h(d.titulo)}"></iframe>`;
+      $('[data-acc]', panel).innerHTML = `<a class="btn btn--sm" href="${url}" target="_blank" rel="noopener">Abrir en pestaña nueva</a><a class="btn btn--sm" href="${url}" download="${h(r.nombre || d.nombreArchivo || d.titulo + '.pdf')}">Descargar</a>${r.url ? `<a class="btn btn--sm" href="${h(r.url)}" target="_blank" rel="noopener">Abrir en Drive</a>` : ''}`;
+      $('[data-cont]', panel).innerHTML = /pdf/i.test(r.mime || 'application/pdf') ? `<iframe class="pdf-frame" src="${url}" title="PDF: ${h(d.titulo)}"></iframe>` : `<p class="small muted">Los archivos Word no se pueden mostrar aquí: descárgalo o ábrelo en Drive. Su texto está en «Ver texto».</p>`;
     } catch (e) { $('[data-cont]', panel).innerHTML = errorBox(e); }
   });
   $$('[data-del]').forEach(b => b.onclick = async () => { const d = list.find(x => x.id === b.dataset.del); if (!confirm(`¿Eliminar «${d.titulo}» de la biblioteca? Los análisis ya guardados no cambian.`)) return; busy(b, true); try { await api('deleteDoc', { id: d.id }); toast('Documento eliminado.'); pBiblioteca(main); } catch (e) { toast(e.message, true); busy(b, false); } });
   $('#dfile').onchange = () => { $('#dprev').innerHTML = ''; };
-  $('#df').onsubmit = async (ev) => {
-    ev.preventDefault(); const b = $('#df .btn--primary'); const files = Array.from($('#dfile').files); if (!files.length) return;
-    busy(b, true, 'Leyendo...'); let ok = 0; const prev = $('#dprev'); prev.innerHTML = '';
-    for (const [i, file] of files.entries()) {
-      $('#dst').textContent = `Archivo ${i + 1} de ${files.length}: ${file.name}`;
-      const item = document.createElement('div'); item.className = 'up-item'; item.innerHTML = `<b>${h(file.name)}</b> <span class="small muted">leyendo…</span>`; prev.appendChild(item);
-      try {
-        const esPdf = /pdf$/i.test(file.type) || /\.pdf$/i.test(file.name);
-        const texto = esPdf ? (await pdfTexto(file)).texto : await file.text();
-        let tipo = $('#dt').value; if (tipo === 'auto') tipo = esDIA(texto) ? 'dia' : /reglamento interno/i.test(texto.slice(0, 4000)) ? 'rie' : /\bley\b|decreto|circular/i.test(texto.slice(0, 3000)) ? 'norma' : 'otro';
-        const doc = { tipo, titulo: (files.length === 1 && $('#dtit').value.trim()) || file.name.replace(/\.(pdf|txt)$/i, '').replace(/_/g, ' '), detalle: $('#ddet').value.trim(), texto, nombreArchivo: file.name };
-        if (tipo === 'dia') {
-          const x = parseDIA(texto);
-          if (!x.ok) throw new Error('No se reconocieron las tablas del informe DIA. Revisa que sea el PDF original de la Agencia.');
-          Object.assign(doc, { titulo: x.titulo || doc.titulo, curso: x.curso, anio: x.anio, periodo: x.periodo, datos: { titulo: x.titulo, n: x.n, dimensiones: x.dimensiones, preguntas: x.preguntas } });
-          doc.texto = ''; // del DIA basta con los datos estructurados (el texto trae nombres del equipo directivo)
-        }
-        if (esPdf && $('#dpdf').checked && file.size < 12 * 1024 * 1024) doc.pdf = await fileB64(file);
-        await api('uploadDoc', { doc });
-        item.innerHTML = `<b>${h(doc.titulo)}</b> <span class="tag tag--ok">${h(TIPO_DOC[tipo])}</span>${doc.curso ? ` <span class="small muted">${h(doc.curso)}, ${h(doc.periodo)} ${h(doc.anio)}, ${h(doc.datos.n)} estudiantes</span>` : ''}`;
-        if (doc.datos) item.insertAdjacentHTML('beforeend', diaCharts(doc).split('</figure>')[0] + '</figure>');
-        ok++;
-      } catch (e) { item.innerHTML = `<b>${h(file.name)}</b> <span class="tag tag--err">No se guardó</span> <span class="small">${h(e.message)}</span>`; }
+  const MIME_DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  // Lee el texto de un archivo (PDF, Word o TXT) y arma el documento con su original
+  const leerArchivo = async (file, extra = {}) => {
+    const esPdf = /pdf/i.test(file.type) || /\.pdf$/i.test(file.name), esDocx = /wordprocessingml/i.test(file.type) || /\.docx$/i.test(file.name);
+    if (/\.doc$/i.test(file.name)) throw new Error('Word antiguo (.doc): guárdalo como .docx o PDF y vuelve a subirlo.');
+    let texto = '';
+    try { texto = esPdf ? (await pdfTexto(file)).texto : esDocx ? await docxText(await file.arrayBuffer()) : await file.text(); } catch (e) { if (!esPdf) throw e; }
+    if (file.size > 20 * 1024 * 1024) throw new Error('El archivo supera 20 MB. Súbelo a Drive y agrégalo como enlace.');
+    let tipo = $('#dt').value; if (tipo === 'auto') tipo = esDIA(texto) ? 'dia' : /reglamento interno/i.test(texto.slice(0, 4000)) ? 'rie' : /\bley\b|decreto|circular/i.test(texto.slice(0, 3000)) ? 'norma' : /protocolo/i.test(texto.slice(0, 3000)) ? 'protocolo' : /plan de gesti[oó]n/i.test(texto.slice(0, 3000)) ? 'plan' : 'otro';
+    const doc = Object.assign({ tipo, titulo: extra.titulo || file.name.replace(/\.(pdf|txt|docx)$/i, '').replace(/_/g, ' '), detalle: $('#ddet').value.trim(), texto, nombreArchivo: file.name, mime: file.type || (esPdf ? 'application/pdf' : esDocx ? MIME_DOCX : 'text/plain') }, extra.url ? { url: extra.url } : {});
+    if (tipo === 'dia') {
+      const x = parseDIA(texto);
+      if (!x.ok) throw new Error('No se reconocieron las tablas del informe DIA. Revisa que sea el PDF original de la Agencia.');
+      Object.assign(doc, { titulo: x.titulo || doc.titulo, curso: x.curso, anio: x.anio, periodo: x.periodo, datos: { titulo: x.titulo, n: x.n, dimensiones: x.dimensiones, preguntas: x.preguntas } });
+      doc.texto = ''; // del DIA basta con los datos estructurados (el texto trae nombres del equipo directivo)
     }
-    busy(b, false); $('#dst').textContent = `${ok} de ${files.length} guardados.`;
-    if (ok) { toast(`${ok} documento${ok > 1 ? 's' : ''} guardado${ok > 1 ? 's' : ''} en la biblioteca.`); setTimeout(() => pBiblioteca(main), 2500); }
+    doc.archivo = await fileB64(file);
+    return doc;
+  };
+  const filaPrev = (nombre) => { const item = document.createElement('div'); item.className = 'up-item'; item.innerHTML = `<b>${h(nombre)}</b> <span class="small muted">leyendo…</span>`; $('#dprev').appendChild(item); return item; };
+  const listo = (item, doc) => {
+    item.innerHTML = `<b>${h(doc.titulo)}</b> <span class="tag tag--ok">${h(TIPO_DOC[doc.tipo])}</span>${doc.curso ? ` <span class="small muted">${h(doc.curso)}, ${h(doc.periodo)} ${h(doc.anio)}, ${h(doc.datos.n)} estudiantes</span>` : ''}${(doc.texto || '').length < 200 && !doc.datos ? ' <span class="tag tag--warn">Guardado, pero casi sin texto: la IA no podrá leerlo</span>' : ''}`;
+    if (doc.datos) item.insertAdjacentHTML('beforeend', diaCharts(doc).split('</figure>')[0] + '</figure>');
+  };
+  $('#df').onsubmit = async (ev) => {
+    ev.preventDefault(); const b = $('#df .btn--primary'); const files = Array.from($('#dfile').files);
+    const urls = $('#durl').value.split(/\s+/).map(x => x.trim()).filter(x => /^https?:\/\//i.test(x));
+    if (!files.length && !urls.length) return toast('Elige un archivo o pega un enlace que empiece con https://', true);
+    const total = files.length + urls.length, unico = total === 1 && $('#dtit').value.trim();
+    busy(b, true, 'Leyendo...'); let ok = 0, k = 0; $('#dprev').innerHTML = '';
+    for (const file of files) {
+      $('#dst').textContent = `${++k} de ${total}: ${file.name}`; const item = filaPrev(file.name);
+      try { const doc = await leerArchivo(file, { titulo: unico || '' }); await api('uploadDoc', { doc }); listo(item, doc); ok++; }
+      catch (e) { item.innerHTML = `<b>${h(file.name)}</b> <span class="tag tag--err">No se guardó</span> <span class="small">${h(e.message)}</span>`; }
+    }
+    for (const url of urls) {
+      $('#dst').textContent = `${++k} de ${total}: ${url}`; const item = filaPrev(url);
+      try {
+        let doc, r = null, aviso = '';
+        try { r = await api('leerEnlace', { url }); } catch (e) { aviso = e.message; }
+        if (r && r.tipo === 'archivo') {
+          const bin = atob(r.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+          const nom = r.nombre && /\.\w{2,4}$/.test(r.nombre) ? r.nombre : (r.nombre || 'documento') + (/pdf/i.test(r.mime) ? '.pdf' : /word/i.test(r.mime) ? '.docx' : '');
+          doc = await leerArchivo(new File([u8], nom, { type: r.mime }), { url, titulo: unico || '' });
+        } else {
+          const texto = (r && r.texto) || '';
+          let tipo = $('#dt').value; if (tipo === 'auto') tipo = /reglamento interno/i.test(texto.slice(0, 4000)) ? 'rie' : /\bley\b|decreto|circular|bcn\.cl|leychile|supereduc|mineduc/i.test(url + ' ' + texto.slice(0, 3000)) ? 'norma' : 'otro';
+          if (tipo === 'dia') tipo = 'otro';
+          doc = { tipo, titulo: unico || (r && r.titulo) || url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 90), detalle: $('#ddet').value.trim(), texto, url };
+        }
+        await api('uploadDoc', { doc }); listo(item, doc);
+        if (aviso) item.insertAdjacentHTML('beforeend', `<p class="small muted">Se guardó solo el enlace: ${h(aviso)}</p>`);
+        ok++;
+      } catch (e) { item.innerHTML = `<b>${h(url)}</b> <span class="tag tag--err">No se guardó</span> <span class="small">${h(e.message)}</span>`; }
+    }
+    busy(b, false); $('#dst').textContent = `${ok} de ${total} guardados.`;
+    if (ok) { toast(`${ok} documento${ok > 1 ? 's' : ''} guardado${ok > 1 ? 's' : ''} en la biblioteca.`); setTimeout(() => pBiblioteca(main), 3000); }
   };
 }
 
@@ -3706,10 +3957,12 @@ async function pIntegral(main, rest, params) {
   let insts, docs, arch, st;
   try { [insts, docs, arch, st] = await Promise.all([loadInstrumentos(), api('listDocs').then(r => r.documentos || []), api('listAnalyses').then(r => r.analisis || []), api('stats').then(r => r.porInstrumento || {})]); }
   catch (e) { main.innerHTML = head('Análisis integral', sub) + errorBox(e); return; }
-  const encs = insts.filter(i => (canConf() || !i.instrumento.confidencial) && (st[i.id] || {}).total >= MIN_GRUPO);
+  const visibles = insts.filter(i => canConf() || !i.instrumento.confidencial);
+  const encs = visibles.filter(i => (st[i.id] || {}).total >= MIN_GRUPO);
+  const nResp = (i) => (st[i.id] || {}).total || 0;
   const grupos = {}; arch.forEach(a => { (grupos[a.grupoId] = grupos[a.grupoId] || []).push(a); });
   const gl = Object.values(grupos).map(vs => vs.sort((a, b) => b.version - a.version)).sort((a, b) => String(b[0].fecha).localeCompare(String(a[0].fecha)));
-  const fuenteChk = (id, tipo, label, extra) => `<label class="src"><input type="checkbox" data-src="${tipo}" value="${h(id)}" checked><span><b>${h(label)}</b>${extra ? `<span class="small muted">${extra}</span>` : ''}</span></label>`;
+  const fuenteChk = (id, tipo, label, extra, off) => `<label class="src${off ? ' src--off' : ''}"><input type="checkbox" data-src="${tipo}" value="${h(id)}" ${off ? 'disabled' : 'checked'}><span><b>${h(label)}</b>${extra ? `<span class="small muted">${extra}</span>` : ''}</span></label>`;
   const byTipo = (t) => docs.filter(d => d.tipo === t);
   const mejorar = params.get('mejorar') || '';
   main.innerHTML = head('Análisis integral', sub) + `
@@ -3721,7 +3974,7 @@ async function pIntegral(main, rest, params) {
       </div>
       <div class="spread"><h2 style="font-size:var(--text-lg)">2. Fuentes que se contrastan</h2><label class="row small"><input type="checkbox" id="src-all" checked> Usar todos los datos</label></div>
       <div class="src-grid">
-        <fieldset><legend>Encuestas aplicadas</legend>${encs.length ? ACTORES.map(a => { const l = encs.filter(i => actorDe(i.instrumento) === a.k); return l.length ? `<div class="src-actor" data-actor="${a.k}">${actorTag(a.k)}${l.map(i => fuenteChk(i.id, 'enc', i.titulo, `${(st[i.id] || {}).total} respuestas${i.instrumento.confidencial ? ', confidencial' : ''}`)).join('')}</div>` : ''; }).join('') : '<p class="small muted">Aún no hay encuestas con 5 respuestas o más.</p>'}</fieldset>
+        <fieldset><legend>Encuestas aplicadas</legend>${visibles.length ? ACTORES.map(a => { const l = visibles.filter(i => actorDe(i.instrumento) === a.k); return l.length ? `<div class="src-actor" data-actor="${a.k}">${actorTag(a.k)}${l.map(i => { const n = nResp(i), off = n < MIN_GRUPO; return fuenteChk(i.id, 'enc', i.titulo, off ? (n ? `${n} ${n === 1 ? 'respuesta' : 'respuestas'}: faltan ${MIN_GRUPO - n} para incluirla` : 'Sin respuestas todavía') : `${n} respuestas${i.instrumento.confidencial ? ', confidencial' : ''}`, off); }).join('')}</div>` : ''; }).join('') + `<p class="small muted">Una encuesta entra al análisis desde ${MIN_GRUPO} respuestas: con menos se podría reconocer quién respondió.</p>` : '<p class="small muted">Aún no hay encuestas creadas.</p>'}</fieldset>
         <fieldset><legend>Informes DIA</legend>${byTipo('dia').length ? byTipo('dia').map(d => fuenteChk(d.id, 'doc', d.titulo, [d.curso, d.periodo, d.anio].filter(Boolean).join(', '))).join('') : '<p class="small muted">Sube informes DIA en la <a href="#/panel/biblioteca">Biblioteca</a>.</p>'}</fieldset>
         <fieldset><legend>Reglamento, normativa y planes</legend>${docs.filter(d => d.tipo !== 'dia').length ? docs.filter(d => d.tipo !== 'dia').map(d => fuenteChk(d.id, 'doc', d.titulo, TIPO_DOC[d.tipo])).join('') : '<p class="small muted">Sube el RIE y la normativa vigente en la <a href="#/panel/biblioteca">Biblioteca</a> para que las propuestas se ajusten a ellos.</p>'}</fieldset>
       </div>
@@ -3742,11 +3995,11 @@ async function pIntegral(main, rest, params) {
       : '<div class="empty"><h3>El archivo está vacío</h3><p>Los análisis que generes quedan guardados aquí, con todas sus versiones.</p></div>'}
     </section>`;
   const all = $('#src-all');
-  all.onchange = () => $$('[data-src]').forEach(c => { if (!c.closest('[hidden]')) c.checked = all.checked; });
+  all.onchange = () => $$('[data-src]').forEach(c => { if (!c.closest('[hidden]') && !c.disabled) c.checked = all.checked; });
   const alcance = () => ($('input[name=alc]:checked') || {}).value || 'general';
   $$('input[name=alc]').forEach(r => r.onchange = () => {
     const k = alcance();
-    $$('.src-actor').forEach(g => { const ok = k === 'general' || g.dataset.actor === k; g.hidden = !ok; $$('[data-src="enc"]', g).forEach(c => { c.checked = ok; }); });
+    $$('.src-actor').forEach(g => { const ok = k === 'general' || g.dataset.actor === k; g.hidden = !ok; $$('[data-src="enc"]', g).forEach(c => { c.checked = ok && !c.disabled; }); });
     if (!$('#ia-grp').value) $('#ia-tit').placeholder = k === 'general' ? 'ej. Análisis integral de convivencia 2026' : `ej. Análisis integral: ${actorInfo(k).nombre.toLowerCase()} 2026`;
   });
   $$('[data-src]').forEach(c => c.onchange = () => { all.checked = $$('[data-src]').every(x => x.checked); });
