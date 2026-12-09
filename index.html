@@ -1,7 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<!-- Plataforma de convivencia escolar PGCE 2027–2030. Creada por Leandro Bascuñán Valdebenito. Todos los derechos reservados. -->
+<html lang="es" data-autoria="TGVhbmRybyBCYXNjdcOxw6FuIFZhbGRlYmVuaXRv">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Leandro Bascuñán Valdebenito">
+<meta name="creator" content="Leandro Bascuñán Valdebenito">
+<meta name="generator" content="Plataforma PGCE · Leandro Bascuñán Valdebenito">
+<meta name="copyright" content="© Leandro Bascuñán Valdebenito">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Convivencia 2027 · Colegio Marina de Chile</title>
 <meta name="description" content="Instrumentos del Plan de Gestión de la Convivencia Educativa 2027–2030 del Colegio Marina de Chile: responder, traspasar y analizar.">
@@ -488,7 +493,7 @@ tbody tr.is-now td:first-child { box-shadow: inset 3px 0 0 var(--color-accent); 
   font: 500 var(--text-sm)/1 var(--font-outlier); color: var(--color-ink); cursor: pointer;
   transition: background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease);
 }
-.pill--word span { font-family: var(--font-display); font-weight: 500; }
+.pill--word span { font-family: var(--font-display); font-weight: 500; white-space: normal; text-align: center; line-height: 1.15; padding: .35rem .8rem; overflow-wrap: normal; }
 .pill:hover span { border-color: var(--color-ink); }
 .pill input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .pill input:checked + span { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
@@ -631,7 +636,8 @@ details.disc > .disc-body { padding-bottom: var(--space-lg); }
   .srow { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-md); }
   .pills { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); }
   .pill span { min-width: 0; padding: 0 var(--space-2xs); text-align: center; line-height: 1.1; }
-  .pill--word span { font-size: var(--text-xs); }
+  .pills--word { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pill--word span { font-size: var(--text-sm); min-height: 2.75rem; padding: .3rem .5rem; }
   .foot .wrap { grid-template-columns: minmax(0, 1fr); }
   .cal-head { grid-template-columns: minmax(0, 1fr); }
   .sheet { padding: var(--space-lg) var(--space-md); }
@@ -853,6 +859,50 @@ textarea.mono { font-family: var(--font-outlier); font-size: var(--text-sm); }
 @media (max-width: 40rem) { .shelf > summary { grid-template-columns: 2.5rem minmax(0, 1fr) auto; padding: var(--space-sm) var(--space-md); gap: var(--space-sm); } .shelf-ic { width: 2.5rem; height: 2.5rem; } .shelf-body { padding: var(--space-sm); } }
 @media (prefers-reduced-motion: reduce) { .shelf-n i { transition: none; } }
 
+/* ---------- Actores y editor de preguntas ---------- */
+.alc-grid { display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.alc { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); align-items: start; padding: var(--space-sm) var(--space-md); border: 1.5px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-sheet); cursor: pointer; }
+.alc input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.alc .actor-ic { width: 2.5rem; height: 2.5rem; } .alc .actor-ic svg { width: 1.3rem; height: 1.3rem; }
+.alc b { display: block; color: var(--color-ink); }
+.alc:has(input:checked) { border-color: var(--ac); background: var(--ac-w); box-shadow: inset 0 0 0 1px var(--ac); }
+.alc:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.src-actor { display: grid; gap: var(--space-2xs); }
+.src-actor + .src-actor { margin-top: var(--space-sm); }
+.src-actor > .actor-tag { justify-self: start; margin-bottom: var(--space-2xs); }
+.actor-blk { margin-bottom: var(--space-xl); }
+.actor-h { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-md); align-items: center; padding: var(--space-sm) var(--space-md); margin-bottom: var(--space-md); border-radius: var(--radius-card); background: var(--ac-w); border-left: 5px solid var(--ac); }
+.actor-h h3 { font-size: var(--text-lg); color: var(--color-ink); }
+.actor-ic { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--ac); color: var(--color-white); }
+.actor-ic svg { width: 1.6rem; height: 1.6rem; }
+.actor-tag { display: inline-flex; align-items: center; gap: .3rem; padding: .1rem .55rem .1rem .4rem; border-radius: var(--radius-pill); background: var(--ac-w); color: var(--color-ink); font-size: var(--text-xs); font-weight: 500; vertical-align: middle; }
+.actor-tag svg { width: 1rem; height: 1rem; color: var(--ac); }
+.icard[data-actor] .top { background: var(--ac); }
+.pub-actor { margin-top: var(--space-lg); }
+.pub-actor:first-child { margin-top: 0; }
+.pub-actor > h3 { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--text-lg); margin-bottom: var(--space-md); color: var(--color-ink); }
+.pub-actor > h3 .actor-ic { width: 2.5rem; height: 2.5rem; }
+.pub-actor > h3 .actor-ic svg { width: 1.3rem; height: 1.3rem; }
+.q-ed { padding: var(--space-md) var(--space-lg); }
+#nueva-box:not([hidden]) { margin-bottom: var(--space-xl); }
+.fl { display: grid; gap: var(--space-2xs); min-width: 0; }
+.qe-h { font-size: var(--text-md); margin-top: var(--space-md); }
+.qe-sec { border: 1px solid var(--color-rule); border-left: 5px solid var(--c); border-radius: var(--radius-card); background: var(--color-sheet); }
+.qe-sec + .qe-sec { margin-top: var(--space-sm); }
+.qe-sec > summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-sm); align-items: center; padding: var(--space-sm) var(--space-md); cursor: pointer; font-weight: 500; color: var(--color-ink); background: var(--cw); }
+.qe-sec > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.qe-sn { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--c); color: var(--color-white); font-weight: 700; }
+.qe-body { padding: var(--space-md); }
+.qe { display: grid; gap: var(--space-sm); padding: var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); min-width: 0; }
+.qe-top { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.qe-top .n { display: inline-grid; place-items: center; min-width: 2.5rem; height: 1.75rem; border-radius: var(--radius-pill); background: var(--c); color: var(--color-white); font-weight: 700; font-size: var(--text-sm); }
+.qe-top select { width: auto; }
+.qe-acts { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-left: auto; }
+.qe-del { color: var(--color-red); }
+.qe-save { position: sticky; bottom: 0; padding: var(--space-sm) 0; background: var(--color-sheet); }
+@media (max-width: 40rem) { .actor-h { grid-template-columns: auto minmax(0, 1fr); } .actor-h .btn { grid-column: 1 / -1; } .qe-acts { margin-left: 0; } }.papel-row { gap: .35rem; align-items: center; }
+.cr-autor { display: flex; justify-content: center; padding: var(--space-lg) var(--space-md); background: var(--color-white); }
+.cr-autor img { width: min(100%, 20rem); height: auto; display: block; }
 /* ---------- Folios, encuestas aplicadas, correo, obligatorias ---------- */
 .folio-next { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: center; padding: var(--space-sm) var(--space-md); background: var(--color-sheet); border: 1px solid var(--color-rule); border-left: 5px solid var(--color-gold); border-radius: var(--radius-card); }
 .folio-next b { font: 700 var(--text-xl)/1 var(--font-display); color: var(--color-ink); }
@@ -901,6 +951,28 @@ textarea.mono { font-family: var(--font-outlier); font-size: var(--text-sm); }
 /* =====================================================================
    Configuración
    ===================================================================== */
+/* ---------- Autoría ---------- */
+const _b64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)));
+const AUTORIA = Object.freeze({ nombre: _b64('TGVhbmRybyBCYXNjdcOxw6FuIFZhbGRlYmVuaXRv'), obra: 'Plataforma de convivencia escolar PGCE 2027–2030', logo: 'data:image/jpeg;base64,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' });
+const firmaTxt = () => AUTORIA.obra + '. Creada por ' + AUTORIA.nombre + '. ©' + new Date().getFullYear() + ' ' + AUTORIA.nombre + ', todos los derechos reservados.';
+// Va en cada documento generado (informes, encuestas en papel): metadatos del PDF y texto invisible en cada hoja
+function firmaDoc() { return '<meta name="author" content="' + h(AUTORIA.nombre) + '"><meta name="generator" content="' + h(AUTORIA.obra + ' · ' + AUTORIA.nombre) + '"><script>window.PGCE_AUTOR=' + JSON.stringify(AUTORIA.nombre) + ';window.PGCE_CREADOR=' + JSON.stringify(AUTORIA.obra + ' · ' + AUTORIA.nombre) + ';window.PGCE_FIRMA=' + JSON.stringify(firmaTxt()) + ';<\/script>'; }
+// Crédito visible solo al final de la portada, con el logo del autor
+const creditoHtml = () => '<div class="cr-autor" data-cr><img src="' + AUTORIA.logo + '" alt="Creado por ' + h(AUTORIA.nombre) + '" width="320" height="104" loading="lazy" decoding="async"></div>';
+// Firma oculta en el documento: si se quita, vuelve
+// El logo del autor va solo al final de la portada
+function esPortada() { return /^#?\/?(\?.*)?$/.test(location.hash); }
+function sellarAutoria() {
+  document.documentElement.setAttribute('data-autoria', btoa(unescape(encodeURIComponent(AUTORIA.nombre))));
+  if (!document.getElementById('pgce-autoria')) { const s = document.createElement('span'); s.id = 'pgce-autoria'; s.hidden = true; s.setAttribute('aria-hidden', 'true'); s.textContent = firmaTxt(); document.body.appendChild(s); }
+  const m = document.querySelector('meta[name=author]'); if (!m) { const x = document.createElement('meta'); x.name = 'author'; x.content = AUTORIA.nombre; document.head.appendChild(x); } else if (m.content !== AUTORIA.nombre) m.content = AUTORIA.nombre;
+  const pie = document.querySelector('#app > footer.foot, #app footer.foot');
+  if (pie && esPortada() && document.querySelector('#hero') && !pie.querySelector('[data-cr]')) pie.insertAdjacentHTML('beforeend', creditoHtml());
+  if (!esPortada()) document.querySelectorAll('[data-cr]').forEach(x => x.remove());
+}
+new MutationObserver(() => { if (!document.getElementById('pgce-autoria') || (!esPortada() && document.querySelector('[data-cr]')) || (esPortada() && document.querySelector('#hero') && document.querySelector('footer.foot') && !document.querySelector('[data-cr]'))) sellarAutoria(); }).observe(document.documentElement, { childList: true, subtree: true });
+try { console.info('%c' + AUTORIA.obra + '%c\nCreada por ' + AUTORIA.nombre, 'font:700 14px sans-serif;color:#0F69B4', 'font:12px sans-serif'); } catch (e) {}
+
 const APP = {
   apiDefault: 'https://script.google.com/macros/s/AKfycbw93N2Z3en2XgmL0qrFioKIi5cwC1-_j6eaxN03KkejxCgjaLSSK8Cp7DkyWtPT9jIk_Q/exec',
   colegio: 'Colegio Marina de Chile',
@@ -1211,10 +1283,10 @@ const Demo = {
       case 'saveSettings': need('admin'); Object.assign(db.settings, b.settings); return out();
       case 'getPrivateSettings': need('admin'); return out({ contactEmails: db.settings.contactEmails || '', cuotaCorreo: -1 });
       case 'testEmail': throw new Error('El modo demostración no envía correos.');
-      case 'publicInstruments': return out({ instrumentos: db.instrumentos.filter(i => i.activo).map(i => ({ id: i.id, codigo: i.codigo, titulo: i.titulo, destinatarios: i.instrumento.destinatarios, jornada: i.instrumento.jornada, confidencial: !!i.instrumento.confidencial })) });
+      case 'publicInstruments': return out({ instrumentos: db.instrumentos.filter(i => i.activo).map(i => ({ id: i.id, codigo: i.codigo, titulo: i.titulo, actor: actorDe(i.instrumento), estamento: i.instrumento.estamento, destinatarios: i.instrumento.destinatarios, jornada: i.instrumento.jornada, confidencial: !!i.instrumento.confidencial })) });
       case 'getInstrument': { const i = db.instrumentos.find(x => x.id === b.id); if (!i) throw new Error('El instrumento no existe.'); if (!i.activo) throw new Error('Este instrumento no está recibiendo respuestas.'); return out({ instrumento: i.instrumento }); }
       case 'listInstruments': need('digitador'); return out({ instrumentos: db.instrumentos });
-      case 'saveInstrument': { need('admin'); const d = b.instrumento; const i = db.instrumentos.find(x => x.id === d.id); const row = { id: d.id, codigo: d.codigo || d.id, titulo: d.titulo, activo: i ? i.activo : true, actualizado: new Date().toISOString(), instrumento: d }; if (i) Object.assign(i, row); else db.instrumentos.push(row); return out(); }
+      case 'saveInstrument': { need('admin'); const d = b.instrumento; const i = db.instrumentos.find(x => x.id === d.id); const row = { id: d.id, codigo: d.codigo || d.id, titulo: d.titulo, activo: i ? i.activo : b.activo !== false, actualizado: new Date().toISOString(), instrumento: d }; if (i) Object.assign(i, row); else db.instrumentos.push(row); return out(); }
       case 'setInstrumentConfidential': { need('admin'); const i = db.instrumentos.find(x => x.id === b.id); i.instrumento.confidencial = !!b.confidencial; return out(); }
       case 'toggleInstrument': { need('admin'); const i = db.instrumentos.find(x => x.id === b.id); i.activo = !!b.activo; return out(); }
       case 'deleteInstrument': need('admin'); db.instrumentos = db.instrumentos.filter(x => x.id !== b.id); return out();
@@ -1268,11 +1340,11 @@ const Demo = {
       case 'integralAnalysis': { need('analista'); const f = b.fuentes || {}; const docs = db.docs.filter(d => (f.documentos || []).includes(d.id)); if (!(f.encuestas || []).length && !docs.length) throw new Error('Elige al menos una fuente de datos.');
         const prev = b.grupoId ? db.analisis.filter(a => a.grupoId === b.grupoId).sort((x, y) => y.version - x.version)[0] : null; const version = prev ? prev.version + 1 : 1;
         const a = { id: this.uid(), grupoId: prev ? prev.grupoId : this.uid(), version, titulo: b.titulo || (prev && prev.titulo) || 'Análisis integral de convivencia', fecha: new Date().toISOString(), usuario: me.usuario, enfoque: (b.enfoques || []).join(','), proveedor: 'modo demostración (texto de ejemplo, sin IA)', graficos: b.graficos || [],
-          fuentes: { encuestas: (f.encuestas || []).map(e => ({ id: e.id, titulo: e.titulo, n: (e.resumen || {}).n })), documentos: docs.map(d => ({ id: d.id, tipo: d.tipo, titulo: d.titulo, curso: d.curso, periodo: d.periodo, anio: d.anio })) } };
+          fuentes: { alcance: b.alcance || 'general', encuestas: (f.encuestas || []).map(e => ({ id: e.id, titulo: e.titulo, actor: e.actor, n: (e.resumen || {}).n })), documentos: docs.map(d => ({ id: d.id, tipo: d.tipo, titulo: d.titulo, curso: d.curso, periodo: d.periodo, anio: d.anio })) } };
         a.markdown = demoAnalisis(a, docs, prev); db.analisis.push(a); return out({ analisis: a }); }
       case 'listAnalyses': need('analista'); return out({ analisis: db.analisis.map(a => Object.assign({}, a, { markdown: undefined, graficos: undefined })) });
       case 'getAnalysis': { need('analista'); const a = db.analisis.find(x => x.id === b.id); if (!a) throw new Error('El análisis no existe.'); return out({ analisis: a }); }
-      case 'deleteAnalysis': need('admin'); db.analisis = db.analisis.filter(x => x.id !== b.id); return out();
+      case 'deleteAnalysis': { need('admin'); if (!esLeandro()) throw new Error('Solo Leandro Bascuñán puede eliminar análisis.'); const n0 = db.analisis.length; db.analisis = db.analisis.filter(x => b.grupoId ? x.grupoId !== b.grupoId : x.id !== b.id); if (db.analisis.length === n0) throw new Error('El análisis no existe.'); return out({ eliminadas: n0 - db.analisis.length }); }
       case 'publicPosts': return out({ publicaciones: db.posts.filter(p => p.publica).map(p => Object.assign({}, p, { cuerpo: undefined, conTexto: !!(p.cuerpo || '').trim() })).sort((x, y) => String(y.fecha).localeCompare(String(x.fecha))) });
       case 'publicPost': { const p = db.posts.find(x => x.id === b.id && x.publica); if (!p) throw new Error('Esta publicación no está disponible.'); return out({ publicacion: p }); }
       case 'listPosts': need('analista'); return out({ publicaciones: db.posts.slice().reverse() });
@@ -1353,7 +1425,7 @@ function qHtml(inst, q, val, n) {
     const cols = q.tipo === 'escala' ? range(q.escala.min, q.escala.max) : q.columnas;
     const key = q.tipo === 'escala' ? `<p class="scale-key">${q.escala.etiquetas.map((e, i) => `<span><b>${q.escala.min + i}</b> ${h(e)}</span>`).join('')}</p>` : '';
     const vals = val || [];
-    const rows = q.filas.map((f, i) => `<fieldset class="srow"><legend class="sr">${h(f)}</legend><p aria-hidden="true">${h(f)}</p><div class="pills" style="--cols:${cols.length}">${cols.map(c => `<label class="pill ${q.tipo === 'matriz' ? 'pill--word' : ''}" ${q.semaforo ? `data-sem="${h(c)}"` : ''}><input type="radio" name="${nm}__${i}" value="${h(c)}" ${String(vals[i]) === String(c) ? 'checked' : ''}><span>${h(c)}</span></label>`).join('')}</div></fieldset>`).join('');
+    const rows = q.filas.map((f, i) => `<fieldset class="srow"><legend class="sr">${h(f)}</legend><p aria-hidden="true">${h(f)}</p><div class="pills${q.tipo === 'matriz' ? ' pills--word' : ''}" style="--cols:${cols.length}">${cols.map(c => `<label class="pill ${q.tipo === 'matriz' ? 'pill--word' : ''}" ${q.semaforo ? `data-sem="${h(c)}"` : ''}><input type="radio" name="${nm}__${i}" value="${h(c)}" ${String(vals[i]) === String(c) ? 'checked' : ''}><span>${h(c)}</span></label>`).join('')}</div></fieldset>`).join('');
     return `<div class="q" ${data}><div class="q-title" id="t-${q.id}">${num}${h(q.texto)}${req}</div>${help}${key}<div role="group" aria-labelledby="t-${q.id}">${rows}</div>${err}</div>`;
   }
   if (q.tipo === 'orden') {
@@ -1399,7 +1471,7 @@ function readSection(root, inst, sec, ans, validate = true) {
 function sectionHtml(inst, sec, ans, startN) {
   let n = startN; const num = {};
   sec.preguntas.forEach(q => { n++; num[q.id] = n; });
-  // Curso y letra: un solo bloque, primero la letra y luego el curso, con botones compactos
+  // Curso y letra: un solo bloque, primero el curso y luego la letra, con botones compactos
   const [idCurso, idLetra] = inst.cursoCampos || [];
   const qc = sec.preguntas.find(q => q.id === idCurso && q.tipo === 'unica'), ql = sec.preguntas.find(q => q.id === idLetra && q.tipo === 'unica');
   const combo = qc && ql && visible(qc.mostrarSi, ans) && visible(ql.mostrarSi, ans);
@@ -1416,11 +1488,10 @@ function cursoPickHtml(qc, ql, ans, num) {
   const grupo = (t, l) => l.length ? `<div class="chip-group"><p class="chip-label">${t}</p><div class="chips">${chips(qc, l)}</div></div>` : '';
   const req = (q) => q.requerido ? ' <span class="req" aria-hidden="true">*</span>' : '';
   return `<div class="curso-pick">
-    <div class="q q--chips" data-q="${ql.id}" data-tipo="unica"><fieldset aria-describedby="e-${ql.id}"><legend class="q-title"><span class="n">${Math.min(num[ql.id], num[qc.id])}</span>${h(ql.texto)}${req(ql)}</legend><div class="chips chips--big">${chips(ql, ql.opciones)}</div></fieldset><p class="q-err" id="e-${ql.id}" role="alert"></p></div>
-    <div class="q q--chips" data-q="${qc.id}" data-tipo="unica"><fieldset aria-describedby="e-${qc.id}"><legend class="q-title"><span class="n">${Math.max(num[ql.id], num[qc.id])}</span>${h(qc.texto)}${req(qc)}</legend>${grupo('Educación básica', bas)}${grupo('Educación media', med)}${grupo('Otros', otros)}</fieldset><p class="q-err" id="e-${qc.id}" role="alert"></p></div>
+    <div class="q q--chips" data-q="${qc.id}" data-tipo="unica"><fieldset aria-describedby="e-${qc.id}"><legend class="q-title"><span class="n">${Math.min(num[ql.id], num[qc.id])}</span>${h(qc.texto)}${req(qc)}</legend>${grupo('Educación básica', bas)}${grupo('Educación media', med)}${grupo('Otros', otros)}</fieldset><p class="q-err" id="e-${qc.id}" role="alert"></p></div>
+    <div class="q q--chips" data-q="${ql.id}" data-tipo="unica"><fieldset aria-describedby="e-${ql.id}"><legend class="q-title"><span class="n">${Math.max(num[ql.id], num[qc.id])}</span>${h(ql.texto)}${req(ql)}</legend><div class="chips chips--big">${chips(ql, ql.opciones)}</div></fieldset><p class="q-err" id="e-${ql.id}" role="alert"></p></div>
   </div>`;
-}
-function bindFormBehaviour(root, inst, sec, ans, rerender) {
+}function bindFormBehaviour(root, inst, sec, ans, rerender) {
   root.addEventListener('change', (ev) => {
     const box = ev.target.closest('[data-q]'); if (!box) return;
     const excl = box.dataset.excl;
@@ -1541,7 +1612,7 @@ if ('serviceWorker' in navigator && !IN_GAS && (location.protocol === 'https:' |
 function publicFoot() {
   return `<footer class="foot"><div class="rainbow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="wrap">${convLogoImg()}
     <div><b>${h(APP.colegio)}</b>${h(APP.territorio)}<br>Plan de Gestión de la Convivencia Educativa 2027–2030</div>
-    <a href="#/ingresar">Panel del equipo</a></div><div class="gov-stripe" aria-hidden="true"><i></i><i></i></div></footer>`;
+    <a href="#/ingresar">Panel del equipo</a></div><div class="gov-stripe" aria-hidden="true"><i></i><i></i></div>${esPortada() ? creditoHtml() : ''}</footer>`;
 }
 function viewHome(params) {
   clearInterval(heroTimer);
@@ -1613,7 +1684,10 @@ function viewHome(params) {
 
   api('publicInstruments').then(r => {
     const list = r.instrumentos || [];
-    $('#pub-list').innerHTML = list.length ? list.map(i => `<article class="icard"><div class="top"></div><div class="body"><span class="code">${h(i.codigo)}</span><h3>${h(i.titulo)}</h3><p>${h([i.jornada, i.destinatarios].filter(Boolean).join('. '))}</p>${i.confidencial ? '<p class="small"><b>Confidencial:</b> solo la lee el equipo de convivencia.</p>' : ''}<a class="btn btn--primary" href="#/r/${encodeURIComponent(i.id)}">Responder ahora</a></div></article>`).join('')
+    const card = (i) => { const a = actorInfo(actorDe(i)); return `<article class="icard" data-actor="${a.k}" style="--ac:${a.c};--ac-w:${a.w}"><div class="top"></div><div class="body"><span class="code">${h(i.codigo)}</span><h3>${h(i.titulo)}</h3><p>${h([i.jornada, i.destinatarios].filter(Boolean).join('. '))}</p>${i.confidencial ? '<p class="small"><b>Confidencial:</b> solo la lee el equipo de convivencia.</p>' : ''}<a class="btn btn--primary" href="#/r/${encodeURIComponent(i.id)}">Responder ahora</a></div></article>`; };
+    const grupos = ACTORES.map(a => ({ a, l: list.filter(i => actorDe(i) === a.k) })).filter(g => g.l.length);
+    $('#pub-list').classList.toggle('inst-cards', !list.length);
+    $('#pub-list').innerHTML = list.length ? grupos.map(({ a, l }) => `<section class="pub-actor" style="--ac:${a.c};--ac-w:${a.w}"><h3><span class="actor-ic">${a.ic}</span>Para ${a.nombre.toLowerCase()}</h3><div class="inst-cards">${l.map(card).join('')}</div></section>`).join('')
       : `<article class="icard"><div class="top"></div><div class="body"><h3>No hay encuestas abiertas ahora</h3><p>El equipo de convivencia abrirá cada encuesta en su fecha. Vuelve cuando te lo indiquen.</p></div></article>`;
   }).catch(e => {
     $('#pub-list').innerHTML = `<article class="icard"><div class="top"></div><div class="body"><h3>No se pudo conectar con el servidor</h3><p>${h(e.message)}</p><button class="btn" onclick="viewHome()">Reintentar</button></div></article>`;
@@ -1874,9 +1948,9 @@ async function viewRespond(id, params) {
     const vis = new Set(secs().flatMap(s => s.preguntas.filter(q => visible(q.mostrarSi, st.ans)).map(q => q.id)));
     const ans = {}; Object.keys(st.ans).forEach(k => { if (vis.has(k)) ans[k] = st.ans[k]; });
     wrap.innerHTML = `<div class="sheet"><p>Enviando tus respuestas...</p><div class="skeleton w-60"></div></div>`;
-    const payload = { instrumentoId: inst.id, respuestas: ans, curso: cursoDe(inst, ans), origen: 'qr' };
+    const payload = { instrumentoId: inst.id, respuestas: ans, curso: cursoDe(inst, ans), origen: 'qr', cid: idEnvio() };
     try {
-      const res = await api('submitResponse', payload);
+      const res = await enviarConReintentos(payload, (k) => { const p = $('.respond .wrap p'); if (p) p.textContent = `Hay muchas personas respondiendo. Reintentando (${k} de 4)...`; });
       localStorage.removeItem(draftKey);
       wrap.innerHTML = `<div class="sheet done stack"><h2>Respuestas recibidas</h2>${res.folio ? `<p class="folio-next"><b>${h(res.folio)}</b><span>Folio de tu respuesta en línea. Guárdalo si necesitas consultar algo al equipo de convivencia.</span></p>` : ''}<p>${h(inst.cierre || 'Gracias por participar.')}</p>
         <p class="small muted">Si necesitas conversar con alguien, acércate a la psicóloga, orientación, la trabajadora social o inspectoría.</p>
@@ -1890,10 +1964,23 @@ async function viewRespond(id, params) {
   }
   render();
 }
+// Cada respuesta lleva un identificador propio: si se reintenta, el servidor no la duplica
+const idEnvio = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+async function enviarConReintentos(payload, aviso) {
+  const esperas = [1500, 3500, 7000, 12000];
+  for (let k = 0; ; k++) {
+    try { return await api('submitResponse', payload); }
+    catch (e) {
+      if (k >= esperas.length || /no est[aá] recibiendo|demasiado larga|no existe/i.test(e.message)) throw e;
+      if (aviso) aviso(k + 1);
+      await new Promise(r => setTimeout(r, esperas[k] + Math.random() * 1500));
+    }
+  }
+}
 async function flushPending() {
   const q = JSON.parse(localStorage.getItem('pgce.pendientes') || '[]'); if (!q.length) return 0;
   const rest = []; let ok = 0;
-  for (const p of q) { try { await api('submitResponse', p); ok++; } catch (e) { rest.push(p); } }
+  for (const p of q) { if (!p.cid) p.cid = idEnvio(); try { await api('submitResponse', p); ok++; } catch (e) { rest.push(p); } }
   localStorage.setItem('pgce.pendientes', JSON.stringify(rest)); return ok;
 }
 
@@ -2079,7 +2166,8 @@ function head(title, sub, actions = '') {
 function loading() { return `<div class="sheet"><div class="skeleton w-40"></div><div class="skeleton w-80"></div><div class="skeleton w-60"></div></div>`; }
 function errorBox(e, retry) { return `<div class="note note--error"><p><b>No se pudo cargar.</b> ${h(e.message)}</p>${retry ? `<p style="margin-top:.5rem"><button class="btn btn--sm" onclick="${retry}">Reintentar</button></p>` : ''}</div>`; }
 function instSelect(list, sel, id = 'inst-sel') {
-  return `<label class="f" for="${id}">Instrumento</label><select id="${id}">${list.map(i => `<option value="${h(i.id)}" ${i.id === sel ? 'selected' : ''}>${h(i.codigo)}: ${h(i.titulo)}</option>`).join('')}</select>`;
+  const op = (i) => `<option value="${h(i.id)}" ${i.id === sel ? 'selected' : ''}>${h(i.codigo)}: ${h(i.titulo)}</option>`;
+  return `<label class="f" for="${id}">Instrumento</label><select id="${id}">${ACTORES.map(a => { const l = list.filter(i => actorDe(i.instrumento) === a.k); return l.length ? `<optgroup label="${a.nombre}">${l.map(op).join('')}</optgroup>` : ''; }).join('')}</select>`;
 }
 
 /* ---------- Resumen ---------- */
@@ -2167,6 +2255,187 @@ function editarObligatorias(box, it, alGuardar) {
   };
 }
 
+/* ---------- Actores: estudiantes, funcionarios y familias ---------- */
+const ACTORES = [
+  { k: 'estudiantes', nombre: 'Estudiantes', uno: 'Estudiante', dest: 'Estudiantes de 5° básico a 4° medio', desc: 'Encuestas que responden las y los estudiantes.', c: 'var(--sec-1)', w: 'var(--sec-1-wash)',
+    ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg>' },
+  { k: 'funcionarios', nombre: 'Funcionarios', uno: 'Funcionario/a', dest: 'Docentes, asistentes de la educación y equipo directivo', desc: 'Docentes, asistentes de la educación y equipo directivo.', c: 'var(--sec-2)', w: 'var(--sec-2-wash)',
+    ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/><path d="M11 13v2h2v-2"/></svg>' },
+  { k: 'familias', nombre: 'Familias', uno: 'Apoderado/a', dest: 'Madres, padres y apoderados', desc: 'Madres, padres y apoderados de cada curso.', c: 'var(--sec-3)', w: 'var(--sec-3-wash)',
+    ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="12" cy="12.5" r="2"/><path d="M3 21v-5a4 4 0 0 1 8 0"/><path d="M13 21v-5a4 4 0 0 1 8 0"/><path d="M9.5 21v-2a2.5 2.5 0 0 1 5 0v2"/></svg>' }
+];
+const ICON_TODOS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M7 21v-3a5 5 0 0 1 10 0v3"/><path d="M2 20v-2a3 3 0 0 1 4-2.8"/><path d="M22 20v-2a3 3 0 0 0-4-2.8"/></svg>';
+function actorDe(inst) {
+  inst = inst || {};
+  if (ACTORES.some(a => a.k === inst.actor)) return inst.actor;
+  const e = norm([inst.estamento, inst.destinatarios, inst.titulo].join(' '));
+  if (/apoderad|famili|padre|madre|tutor/.test(e)) return 'familias';
+  if (/docente|funcionari|asistente|profesor|directiv|personal|trabajador/.test(e)) return 'funcionarios';
+  return 'estudiantes';
+}
+const actorInfo = (k) => ACTORES.find(a => a.k === k) || ACTORES[0];
+const actorTag = (k) => { const a = actorInfo(k); return `<span class="actor-tag" style="--ac:${a.c};--ac-w:${a.w}">${a.ic}${a.nombre}</span>`; };
+
+/* ---------- Editor de preguntas (y de encuestas nuevas) ---------- */
+const TIPOS_Q = [['unica', 'Una opción'], ['multiple', 'Varias opciones'], ['escala', 'Escala de acuerdo'], ['matriz', 'Tabla de opciones (semáforo)'], ['texto', 'Respuesta corta'], ['parrafo', 'Respuesta larga'], ['email', 'Correo']];
+const lineas = (s) => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
+let _qn = 0;
+const nuevoIdQ = (inst) => { let id; do { id = 'q' + Date.now().toString(36).slice(-5) + (++_qn); } while (findQ(inst, id)); return id; };
+function refsDe(inst, id) {
+  const r = [];
+  if ((inst.cursoCampos || []).includes(id)) r.push('el curso y la letra que separan los resultados');
+  if (inst.qrPrefill === id) r.push('el QR por curso');
+  if ((inst.indicadores || []).some(x => x.pregunta === id)) r.push('los indicadores');
+  if ((inst.indices || []).some(x => x.pregunta === id)) r.push('los índices');
+  if ((inst.alertas || []).some(x => x.pregunta === id)) r.push('las alertas de acompañamiento');
+  if (allQs(inst).some(x => x.mostrarSi && x.mostrarSi.pregunta === id) || inst.secciones.some(s => s.mostrarSi && s.mostrarSi.pregunta === id)) r.push('preguntas que dependen de esta');
+  if (allQs(inst).some(x => x.fuente === id)) r.push('la pregunta de ordenar temas');
+  return r;
+}
+function limpiarRefs(inst, id) {
+  if ((inst.cursoCampos || []).includes(id)) delete inst.cursoCampos;
+  if (inst.qrPrefill === id) delete inst.qrPrefill;
+  ['indicadores', 'indices', 'alertas'].forEach(k => { if (Array.isArray(inst[k])) inst[k] = inst[k].filter(x => x.pregunta !== id); });
+  if (Array.isArray(inst.segmentos)) inst.segmentos = inst.segmentos.filter(x => x.id !== id);
+  if (Array.isArray(inst.privados)) inst.privados = inst.privados.filter(x => x !== id);
+  allQs(inst).forEach(x => { if (x.mostrarSi && x.mostrarSi.pregunta === id) delete x.mostrarSi; if (x.fuente === id) { x.tipo = 'texto'; delete x.fuente; delete x.n; } });
+  inst.secciones.forEach(s => { if (s.mostrarSi && s.mostrarSi.pregunta === id) delete s.mostrarSi; });
+}
+function plantillaEncuesta(actor) {
+  const a = actorInfo(actor), d = new Date(), anio = d.getFullYear() + (d.getMonth() >= 9 ? 1 : 0);
+  const id = (norm(a.nombre + ' ' + anio).replace(/ /g, '-') + '-' + Math.random().toString(36).slice(2, 6));
+  const ident = actor === 'funcionarios'
+    ? [{ id: 'p1', tipo: 'unica', texto: 'Estamento', requerido: true, opciones: ['Docente', 'Asistente de la educación', 'Equipo directivo', 'Otro'] }]
+    : [{ id: 'p1', tipo: 'unica', texto: actor === 'familias' ? 'Curso de su pupilo/a' : 'Curso', requerido: true, opciones: CURSOS.slice() }, { id: 'p2', tipo: 'unica', texto: actor === 'familias' ? 'Letra del curso de su pupilo/a' : 'Letra del curso', requerido: true, opciones: ['A', 'B', 'C', 'D', 'Otra'] }];
+  const base = { id, codigo: { estudiantes: 'EST', funcionarios: 'FUN', familias: 'FAM' }[a.k] + '-' + anio, titulo: `Encuesta de convivencia para ${a.nombre.toLowerCase()} ${anio}`, actor: a.k, estamento: a.uno, destinatarios: a.dest,
+    intro: ['Esta encuesta es anónima y busca conocer tu experiencia de convivencia en el colegio. No hay respuestas buenas ni malas.', 'Los resultados se informan agrupados, sin identificar a nadie.'], cierre: 'Gracias por participar.',
+    secciones: [{ titulo: 'I. Identificación', nota: 'Datos para ordenar los resultados.', preguntas: ident },
+      { titulo: 'II. Convivencia', preguntas: [{ id: 'p3', tipo: 'escala', texto: '¿Qué tan de acuerdo estás con estas frases?', requerido: true, filas: ['Me siento seguro/a en el colegio', 'Las normas se aplican de forma justa'], escala: JSON.parse(JSON.stringify(ESC5)) }] }] };
+  if (actor === 'funcionarios') base.segmentos = [{ id: 'p1', nombre: 'Estamento' }];
+  else Object.assign(base, { cursoCampos: ['p1', 'p2'], qrPrefill: 'p1', segmentos: [{ id: 'p1', nombre: 'Curso' }, { id: 'p2', nombre: 'Letra' }] });
+  return base;
+}
+function convertirTipo(q, tipo) {
+  q.tipo = tipo;
+  if ((tipo === 'unica' || tipo === 'multiple') && !(q.opciones || []).length) q.opciones = (q.columnas && q.columnas.length ? q.columnas : ['Sí', 'No']).slice();
+  if ((tipo === 'escala' || tipo === 'matriz') && !(q.filas || []).length) q.filas = ['Frase 1'];
+  if (tipo === 'escala' && !q.escala) q.escala = JSON.parse(JSON.stringify(ESC5));
+  if (tipo === 'matriz' && !(q.columnas || []).length) q.columnas = (q.opciones && q.opciones.length ? q.opciones : ['Sí', 'No']).slice();
+  if (tipo !== 'unica' && tipo !== 'multiple') { delete q.max; delete q.exclusiva; }
+  if (tipo !== 'matriz') delete q.semaforo;
+}
+function editarPreguntas(box, it, alGuardar, opts = {}) {
+  if (!box) return;
+  if (!box.hidden && !opts.nuevo) { box.hidden = true; box.innerHTML = ''; return; }
+  const inst = JSON.parse(JSON.stringify(it.instrumento));
+  if (!inst.actor) inst.actor = actorDe(inst);
+  const abiertas = new Set(opts.nuevo ? inst.secciones.map((_, i) => i) : []);
+  const total = opts.respuestas || 0;
+  box.hidden = false;
+  const opt = (v, l, cur) => `<option value="${h(v)}" ${v === cur ? 'selected' : ''}>${h(l)}</option>`;
+  const campo = (lbl, ctrl) => `<label class="fl"><span class="f">${lbl}</span>${ctrl}</label>`;
+  const area = (f, arr, rows) => `<textarea rows="${rows || Math.min(9, Math.max(3, (arr || []).length + 1))}" data-f="${f}">${h((arr || []).join('\n'))}</textarea>`;
+  const qCard = (q, si, qi, n) => {
+    const tipos = TIPOS_Q.concat(q.tipo === 'orden' ? [['orden', 'Ordenar temas']] : []);
+    let extra = '';
+    if (q.tipo === 'unica' || q.tipo === 'multiple') extra = campo('Opciones, una por línea', area('opciones', q.opciones)) + (q.tipo === 'multiple' ? `<label class="row small">Máximo que se puede marcar (vacío: sin límite) <input type="number" min="1" max="30" data-f="max" value="${q.max || ''}" style="width:5.5rem"></label>` : '');
+    if (q.tipo === 'escala') extra = `<div class="grid-2">${campo('Frases a evaluar, una por línea', area('filas', q.filas))}${campo(`Etiquetas de la escala, una por línea (parte en ${(q.escala || {}).min ?? 1})`, area('etiquetas', (q.escala || {}).etiquetas, 5))}</div>`;
+    if (q.tipo === 'matriz') extra = `<div class="grid-2">${campo('Filas (temas), una por línea', area('filas', q.filas))}<div class="stack">${campo('Columnas (opciones de respuesta), una por línea', area('columnas', q.columnas, 4))}<label class="row small"><input type="checkbox" data-f="semaforo" ${q.semaforo ? 'checked' : ''}> Colores de semáforo (Urgente, Importante, Puede esperar, No sé)</label></div></div>`;
+    if (q.tipo === 'orden') { const src = findQ(inst, q.fuente); extra = `<p class="small muted">Elige ${q.n || 3} temas de la lista de «${h(src ? src.texto : 'otra pregunta')}». Se mantiene así.</p>`; }
+    return `<div class="qe" data-si="${si}" data-qi="${qi}">
+      <div class="qe-top"><span class="n">P${n}</span><select data-f="tipo" aria-label="Tipo de la pregunta P${n}">${tipos.map(([v, l]) => opt(v, l, q.tipo)).join('')}</select>
+        <label class="row small"><input type="checkbox" data-f="requerido" ${q.requerido ? 'checked' : ''}> Obligatoria</label>
+        <span class="qe-acts"><button type="button" class="btn btn--sm btn--quiet" data-mv="-1" aria-label="Subir P${n}">Subir</button><button type="button" class="btn btn--sm btn--quiet" data-mv="1" aria-label="Bajar P${n}">Bajar</button><button type="button" class="btn btn--sm btn--quiet" data-dup aria-label="Duplicar P${n}">Duplicar</button><button type="button" class="btn btn--sm btn--quiet qe-del" data-delq aria-label="Quitar P${n}">Quitar</button></span></div>
+      ${campo('Texto de la pregunta', `<textarea rows="2" data-f="texto">${h(q.texto || '')}</textarea>`)}
+      ${extra}
+      ${campo('Ayuda bajo la pregunta (opcional)', `<input data-f="ayuda" value="${h(q.ayuda || '')}">`)}
+      ${q.mostrarSi ? '<p class="small muted">Esta pregunta aparece solo según la respuesta a otra pregunta. Esa condición se conserva.</p>' : ''}</div>`;
+  };
+  const render = () => {
+    let n = 0; const num = {}; inst.secciones.forEach(s => s.preguntas.forEach(q => { num[q.id] = ++n; }));
+    box.innerHTML = `<div class="spread"><h3>${opts.nuevo ? 'Nueva encuesta' : 'Editar preguntas'}: ${h(inst.titulo || '')}</h3><div class="row"><button type="button" class="btn btn--sm" data-cancel>Cancelar</button><button type="button" class="btn btn--sm btn--primary" data-guardar>Guardar</button></div></div>
+      ${total ? `<p class="note note--warn small">Esta encuesta ya tiene ${total} respuestas. Corregir la redacción no afecta los datos. Quitar preguntas u opciones, o cambiar su tipo, puede dejar respuestas antiguas fuera del análisis.</p>` : ''}
+      <div class="grid-2">${campo('Título', `<input data-mf="titulo" value="${h(inst.titulo || '')}">`)}<div class="grid-2">${campo('Código', `<input data-mf="codigo" value="${h(inst.codigo || '')}" maxlength="20">`)}${campo('Quién responde', `<select data-mf="actor">${ACTORES.map(a => opt(a.k, a.nombre, inst.actor)).join('')}</select>`)}</div></div>
+      <div class="grid-2">${campo('Destinatarios', `<input data-mf="destinatarios" value="${h(inst.destinatarios || '')}">`)}${campo('Jornada o período (opcional)', `<input data-mf="jornada" value="${h(inst.jornada || '')}">`)}</div>
+      ${campo('Presentación (separa los párrafos con una línea en blanco)', `<textarea rows="4" data-mf="intro">${h((inst.intro || []).join('\n\n'))}</textarea>`)}
+      ${campo('Mensaje al terminar', `<input data-mf="cierre" value="${h(inst.cierre || '')}">`)}
+      <h4 class="qe-h">Secciones y preguntas <span class="small muted">(${n} preguntas)</span></h4>
+      ${inst.secciones.map((s, si) => `<details class="qe-sec" data-sec="${si}" ${abiertas.has(si) ? 'open' : ''} style="--c:var(--sec-${si % 6 + 1});--cw:var(--sec-${si % 6 + 1}-wash)"><summary><span class="qe-sn">${si + 1}</span><span class="qe-st">${h(s.titulo || 'Sección sin título')}</span><span class="small muted">${s.preguntas.length} ${s.preguntas.length === 1 ? 'pregunta' : 'preguntas'}</span></summary>
+        <div class="qe-body stack"><div class="grid-2">${campo('Título de la sección', `<input data-sf="titulo" value="${h(s.titulo || '')}">`)}${campo('Nota bajo el título (opcional)', `<input data-sf="nota" value="${h(s.nota || '')}">`)}</div>
+          ${s.preguntas.map((q, qi) => qCard(q, si, qi, num[q.id])).join('')}
+          <div class="row"><button type="button" class="btn btn--sm" data-addq="${si}">Agregar pregunta</button><button type="button" class="btn btn--sm btn--quiet" data-secmv="${si}" data-d="-1">Subir sección</button><button type="button" class="btn btn--sm btn--quiet" data-secmv="${si}" data-d="1">Bajar sección</button><button type="button" class="btn btn--sm btn--quiet qe-del" data-delsec="${si}">Quitar sección</button></div></div></details>`).join('')}
+      <div class="row"><button type="button" class="btn btn--sm" data-addsec>Agregar sección</button></div>
+      <div class="row qe-save"><button type="button" class="btn btn--primary" data-guardar>${opts.nuevo ? 'Crear encuesta' : 'Guardar cambios'}</button><span class="small muted" data-st></span></div>`;
+  };
+  const q0 = (el) => { const c = el.closest('.qe'); return c ? inst.secciones[+c.dataset.si].preguntas[+c.dataset.qi] : null; };
+  const leer = (el) => {
+    if (el.dataset.mf) { const k = el.dataset.mf; if (k === 'intro') inst.intro = String(el.value).split(/\n\s*\n/).map(x => x.trim()).filter(Boolean); else inst[k] = el.value.trim(); if (k === 'actor') inst.estamento = actorInfo(el.value).uno; return; }
+    if (el.dataset.sf) { const s = inst.secciones[+el.closest('[data-sec]').dataset.sec]; s[el.dataset.sf] = el.value.trim(); if (!s.nota) delete s.nota; if (el.dataset.sf === 'titulo') { const t = el.closest('details').querySelector('.qe-st'); if (t) t.textContent = el.value || 'Sección sin título'; } return; }
+    const q = q0(el); if (!q || !el.dataset.f) return; const f = el.dataset.f;
+    if (f === 'tipo') { convertirTipo(q, el.value); render(); return; }
+    if (f === 'requerido' || f === 'semaforo') { if (el.checked) q[f] = true; else delete q[f]; return; }
+    if (f === 'opciones' || f === 'filas' || f === 'columnas') { q[f] = lineas(el.value); return; }
+    if (f === 'etiquetas') { const et = lineas(el.value), min = (q.escala || {}).min ?? 1; q.escala = { min, max: min + Math.max(1, et.length) - 1, etiquetas: et }; return; }
+    if (f === 'max') { const v = Number(el.value); if (v > 0) q.max = v; else delete q.max; return; }
+    if (f === 'ayuda') { if (el.value.trim()) q.ayuda = el.value.trim(); else delete q.ayuda; return; }
+    q[f] = el.value.trim();
+  };
+  box.oninput = (ev) => leer(ev.target);
+  box.onchange = (ev) => leer(ev.target);
+  box.addEventListener('toggle', (ev) => { const d = ev.target; if (!d.matches || !d.matches('details[data-sec]')) return; if (d.open) abiertas.add(+d.dataset.sec); else abiertas.delete(+d.dataset.sec); }, true);
+  const validar = () => {
+    if (!inst.titulo) return 'Escribe el título de la encuesta.';
+    if (!inst.secciones.length) return 'La encuesta necesita al menos una sección.';
+    let n = 0;
+    for (const s of inst.secciones) {
+      if (!s.preguntas.length) return `La sección «${s.titulo}» no tiene preguntas.`;
+      for (const q of s.preguntas) {
+        n++;
+        if (!q.texto) return `Falta el texto de la pregunta P${n}.`;
+        if ((q.tipo === 'unica' || q.tipo === 'multiple') && (q.opciones || []).length < 2) return `La pregunta P${n} necesita al menos 2 opciones.`;
+        if ((q.tipo === 'escala' || q.tipo === 'matriz') && !(q.filas || []).length) return `La pregunta P${n} necesita al menos una frase o tema.`;
+        if (q.tipo === 'matriz' && (q.columnas || []).length < 2) return `La pregunta P${n} necesita al menos 2 columnas.`;
+        if (q.tipo === 'escala' && ((q.escala || {}).etiquetas || []).length < 2) return `La escala de P${n} necesita al menos 2 etiquetas.`;
+      }
+    }
+    return '';
+  };
+  box.onclick = async (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const c = b.closest('.qe'), si = c ? +c.dataset.si : null, qi = c ? +c.dataset.qi : null;
+    if (b.hasAttribute('data-cancel')) { box.hidden = true; box.innerHTML = ''; if (opts.alCancelar) opts.alCancelar(); return; }
+    if (b.dataset.mv) {
+      const d = +b.dataset.mv, L = inst.secciones[si].preguntas, j = qi + d;
+      if (j >= 0 && j < L.length) [L[qi], L[j]] = [L[j], L[qi]];
+      else { const s2 = inst.secciones[si + d]; if (!s2) return; const [q] = L.splice(qi, 1); if (d < 0) s2.preguntas.push(q); else s2.preguntas.unshift(q); abiertas.add(si + d); }
+      render(); return;
+    }
+    if (b.hasAttribute('data-dup')) { const q = JSON.parse(JSON.stringify(inst.secciones[si].preguntas[qi])); q.id = nuevoIdQ(inst); inst.secciones[si].preguntas.splice(qi + 1, 0, q); render(); return; }
+    if (b.hasAttribute('data-delq')) {
+      const q = inst.secciones[si].preguntas[qi], r = refsDe(inst, q.id);
+      if (!confirm(`¿Quitar la pregunta «${(q.texto || '').slice(0, 80)}»?${r.length ? '\n\nSe usa en: ' + r.join(', ') + '. Eso también se ajustará.' : ''}`)) return;
+      inst.secciones[si].preguntas.splice(qi, 1); limpiarRefs(inst, q.id); render(); return;
+    }
+    if (b.dataset.addq != null) { const s = +b.dataset.addq, q = { id: nuevoIdQ(inst), tipo: 'unica', texto: '', opciones: ['Sí', 'No'] }; inst.secciones[s].preguntas.push(q); abiertas.add(s); render(); const t = box.querySelector(`.qe[data-si="${s}"][data-qi="${inst.secciones[s].preguntas.length - 1}"] textarea[data-f="texto"]`); if (t) { t.focus(); t.scrollIntoView({ block: 'center' }); } return; }
+    if (b.hasAttribute('data-addsec')) { inst.secciones.push({ titulo: `${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'][inst.secciones.length] || inst.secciones.length + 1}. Nueva sección`, preguntas: [{ id: nuevoIdQ(inst), tipo: 'unica', texto: '', opciones: ['Sí', 'No'] }] }); abiertas.add(inst.secciones.length - 1); render(); return; }
+    if (b.dataset.secmv != null) { const s = +b.dataset.secmv, j = s + +b.dataset.d; if (j < 0 || j >= inst.secciones.length) return; [inst.secciones[s], inst.secciones[j]] = [inst.secciones[j], inst.secciones[s]]; abiertas.delete(s); abiertas.add(j); render(); return; }
+    if (b.dataset.delsec != null) {
+      const s = +b.dataset.delsec, sec = inst.secciones[s], r = [...new Set(sec.preguntas.flatMap(q => refsDe(inst, q.id)))];
+      if (!confirm(`¿Quitar la sección «${sec.titulo}» con sus ${sec.preguntas.length} preguntas?${r.length ? '\n\nAlgunas se usan en: ' + r.join(', ') + '.' : ''}`)) return;
+      inst.secciones.splice(s, 1); sec.preguntas.forEach(q => limpiarRefs(inst, q.id)); abiertas.clear(); render(); return;
+    }
+    if (b.hasAttribute('data-guardar')) {
+      $$('input,textarea,select', box).forEach(el => { if (el.dataset.f !== 'tipo') leer(el); });
+      const err = validar(); if (err) { $('[data-st]', box).textContent = err; toast(err, true); return; }
+      busy(b, true, 'Guardando...');
+      try { await api('saveInstrument', opts.nuevo ? { instrumento: inst, activo: false } : { instrumento: inst }); toast(opts.nuevo ? 'Encuesta creada y cerrada. Ábrela a respuesta cuando esté lista.' : 'Preguntas guardadas.'); box.hidden = true; box.innerHTML = ''; alGuardar(inst); }
+      catch (e) { toast(e.message, true); busy(b, false); }
+    }
+  };
+  render();
+  if (opts.nuevo) box.scrollIntoView({ block: 'start' });
+}
+
 /* ---------- Instrumentos y QR ---------- */
 async function pInstrumentos(main) {
   main.innerHTML = head('Instrumentos y QR', 'Abre o cierra cada instrumento, genera su QR y su versión en papel.') + loading();
@@ -2178,14 +2447,16 @@ async function pInstrumentos(main) {
   const aplicadas = list.map((i, k) => {
     const p = st[i.id] || { total: 0, origen: {} }; const lotes = apl.aplicaciones.filter(a => a.instrumentoId === i.id);
     const impresos = lotes.reduce((m, a) => Math.max(m, a.hasta), 0); const papel = (p.origen.papel || 0) + (p.origen.pdf || 0);
-    return `<article class="ap-card" style="--c:var(--sec-${k % 6 + 1});--w:var(--sec-${k % 6 + 1}-wash)"><div class="spread"><span class="ap-code">${h(i.codigo)}</span>${i.activo ? '<span class="tag tag--on">Abierta</span>' : '<span class="tag">Cerrada</span>'}</div>
+    const ac = actorInfo(actorDe(i.instrumento));
+    return `<article class="ap-card" data-actor="${ac.k}" style="--c:${ac.c};--w:${ac.w}"><div class="spread"><span class="ap-code">${h(i.codigo)}</span>${i.activo ? '<span class="tag tag--on">Abierta</span>' : '<span class="tag">Cerrada</span>'}</div>
       <h3>${h(i.titulo)}</h3>
       <div class="ap-nums"><div><b>${p.total}</b><span>respuestas</span></div><div><b>${p.origen.qr || 0}</b><span>en línea</span></div><div><b>${papel}</b><span>en papel</span></div><div><b>${impresos}</b><span>folios impresos</span></div></div>
       <p class="small muted">Folios en papel: ${impresos ? `0001 a ${String(impresos).padStart(4, '0')} en ${lotes.length} ${lotes.length === 1 ? 'lote' : 'lotes'}` : 'aún no se descargan'}. En línea: ${(apl.enLinea || {})[i.id] ? 'L-0001 a L-' + String(apl.enLinea[i.id]).padStart(4, '0') : 'sin respuestas'}.</p>
       <div class="row"><a class="btn btn--sm btn--primary" href="#/panel/papel/${encodeURIComponent(i.id)}">Descargar en PDF</a>${hasRole('analista') ? `<a class="btn btn--sm" href="#/panel/analisis?i=${encodeURIComponent(i.id)}">Ver resultados</a>` : ''}<a class="btn btn--sm btn--quiet" href="#/r/${encodeURIComponent(i.id)}" target="_blank" rel="noopener">Abrir encuesta</a>${esLeandro() ? `<button class="btn btn--sm btn--danger" data-act="purge" data-id="${h(i.id)}">Eliminar aplicadas</button>` : ''}</div></article>`;
-  }).join('');
+  });
+  const bloquesActor = ACTORES.map(a => { const cards = list.map((i, k) => actorDe(i.instrumento) === a.k ? aplicadas[k] : '').filter(Boolean); return `<section class="actor-blk" style="--ac:${a.c};--ac-w:${a.w}" aria-labelledby="ab-${a.k}"><header class="actor-h"><span class="actor-ic">${a.ic}</span><div><h3 id="ab-${a.k}">${a.nombre}</h3><p class="small muted">${cards.length ? cards.length + (cards.length === 1 ? ' encuesta. ' : ' encuestas. ') : 'Aún no hay encuestas. '}${a.desc}</p></div>${admin ? `<button class="btn btn--sm" data-act="nueva" data-actor="${a.k}">Nueva encuesta</button>` : ''}</header>${cards.length ? `<div class="ap-grid">${cards.join('')}</div>` : ''}</section>`; }).join('');
   const faltaBase = BUILTIN.filter(b => !list.some(i => i.id === b.id));
-  const rows = list.map(i => `<details class="disc" data-id="${h(i.id)}"><summary><span><span class="num small muted">${h(i.codigo)}</span> ${h(i.titulo)}</span><span>${i.instrumento.confidencial ? '<span class="tag tag--warn">Confidencial</span> ' : ''}${i.activo ? '<span class="tag tag--on">Abierto</span>' : '<span class="tag">Cerrado</span>'}</span></summary>
+  const rows = list.map(i => `<details class="disc" data-id="${h(i.id)}"><summary><span><span class="num small muted">${h(i.codigo)}</span> ${h(i.titulo)}</span><span>${actorTag(actorDe(i.instrumento))} ${i.instrumento.confidencial ? '<span class="tag tag--warn">Confidencial</span> ' : ''}${i.activo ? '<span class="tag tag--on">Abierto</span>' : '<span class="tag">Cerrado</span>'}</span></summary>
     <div class="disc-body stack">
       <div class="qr-box"><div class="qr" id="qr-${h(i.id)}"><div class="skeleton" style="height:11rem"></div></div>
         <div class="stack">
@@ -2198,18 +2469,21 @@ async function pInstrumentos(main) {
         <a class="btn btn--sm" href="#/panel/papel/${encodeURIComponent(i.id)}">Imprimir o PDF</a>
         <button class="btn btn--sm" data-act="json" data-id="${h(i.id)}">Exportar JSON</button>
         ${admin ? `<button class="btn btn--sm ${i.activo ? '' : 'btn--primary'}" data-act="toggle" data-id="${h(i.id)}" data-on="${i.activo ? 0 : 1}">${i.activo ? 'Cerrar respuestas' : 'Abrir respuestas'}</button>
+        <button class="btn btn--sm" data-act="edit" data-id="${h(i.id)}">Editar preguntas</button>
         <button class="btn btn--sm" data-act="req" data-id="${h(i.id)}">Preguntas obligatorias</button>
         <button class="btn btn--sm" data-act="conf" data-id="${h(i.id)}" data-on="${i.instrumento.confidencial ? 0 : 1}">${i.instrumento.confidencial ? 'Quitar confidencial' : 'Marcar confidencial'}</button>
         <button class="btn btn--sm btn--danger" data-act="del" data-id="${h(i.id)}">Eliminar</button>` : ''}
       </div>
       ${i.instrumento.confidencial ? '<p class="small muted">Confidencial: sus respuestas, análisis e informes los ven solo los administradores y los usuarios marcados como equipo de convivencia. Al generar el informe con IA no se envían las respuestas abiertas.</p>' : ''}
-      <div class="req-ed" id="req-${h(i.id)}" hidden></div>
+      <div class="req-ed" id="req-${h(i.id)}" hidden></div><div class="req-ed q-ed" id="qed-${h(i.id)}" hidden></div>
       <p class="small muted">${allQs(i.instrumento).length} preguntas en ${i.instrumento.secciones.length} secciones, ${allQs(i.instrumento).filter(q => q.requerido).length} obligatorias. ${h(i.instrumento.destinatarios || '')}</p>
     </div></details>`).join('');
 
   main.innerHTML = head('Instrumentos y QR', 'Abre o cierra cada instrumento, genera su QR y su versión en papel.') + `
     ${admin && faltaBase.length ? `<div class="note" style="margin-bottom:1.5rem"><p><b>Instrumento base disponible:</b> ${faltaBase.map(b => h(b.titulo + ' (' + b.codigo + ')')).join(', ')}.</p><p style="margin-top:.5rem"><button class="btn btn--sm btn--primary" id="load-base">Cargar instrumento base</button></p></div>` : ''}
-    ${list.length ? `<h2 class="blk-t">Encuestas aplicadas</h2><div class="ap-grid">${aplicadas}</div><h2 class="blk-t">Instrumentos: QR, papel y ajustes</h2><div>${rows}</div>` : `<div class="empty"><h3>No hay instrumentos cargados</h3><p>${admin ? 'Carga el instrumento base o sube uno propio abajo.' : 'Pide al administrador que cargue los instrumentos.'}</p></div>`}
+    <div class="req-ed q-ed" id="nueva-box" hidden></div>
+    ${list.length || admin ? `<h2 class="blk-t">Encuestas aplicadas, por quién responde</h2>${bloquesActor}` : ''}
+    ${list.length ? `<h2 class="blk-t">Instrumentos: QR, papel y ajustes</h2><div>${rows}</div>` : `<div class="empty"><h3>No hay instrumentos cargados</h3><p>${admin ? 'Carga el instrumento base o sube uno propio abajo.' : 'Pide al administrador que cargue los instrumentos.'}</p></div>`}
     ${admin ? `<section class="well stack" style="margin-top:2rem"><h2 style="font-size:var(--text-lg)">Subir un instrumento</h2>
       <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="doc">Desde Word o PDF (con IA)</button><button role="tab" aria-selected="false" data-tab="json">Desde JSON</button></div>
       <div data-panel="doc" class="stack"><p class="small muted">Sube el cuestionario en .docx, .pdf o .txt. La IA lo convierte al formato digital sin cambiar la redacción; lo revisas antes de guardar.</p>
@@ -2242,6 +2516,8 @@ async function pInstrumentos(main) {
     if (b.dataset.act === 'conf') { busy(b, true); try { await api('setInstrumentConfidential', { id, confidencial: b.dataset.on === '1' }); toast(b.dataset.on === '1' ? 'Ahora es confidencial.' : 'Ya no es confidencial.'); pInstrumentos(main); } catch (e) { toast(e.message, true); busy(b, false); } }
     if (b.dataset.act === 'toggle') { busy(b, true); try { await api('toggleInstrument', { id, activo: b.dataset.on === '1' }); toast('Listo.'); pInstrumentos(main); } catch (e) { toast(e.message, true); busy(b, false); } }
     if (b.dataset.act === 'purge') eliminarAplicadas(it, st[id] || { total: 0, origen: {} }, apl.aplicaciones.filter(a => a.instrumentoId === id).length, () => pInstrumentos(main));
+    if (b.dataset.act === 'edit') editarPreguntas($('#qed-' + CSS.escape(id)), it, () => pInstrumentos(main), { respuestas: (st[id] || {}).total || 0 });
+    if (b.dataset.act === 'nueva') { const box = $('#nueva-box'); box.hidden = true; editarPreguntas(box, { instrumento: plantillaEncuesta(b.dataset.actor) }, () => pInstrumentos(main), { nuevo: true }); }
     if (b.dataset.act === 'req') editarObligatorias($('#req-' + CSS.escape(id)), it, () => pInstrumentos(main));
     if (b.dataset.act === 'del') { if (!confirm(`¿Eliminar «${it.titulo}»? Las respuestas ya recibidas se conservan en la base.`)) return; busy(b, true); try { await api('deleteInstrument', { id }); toast('Instrumento eliminado.'); pInstrumentos(main); } catch (e) { toast(e.message, true); busy(b, false); } }
   };
@@ -2357,7 +2633,7 @@ async function paperDocHtml(inst, { copias = 1, desde = 1, folios = true } = {})
 <style>
 :root { --ink: #0A132D; --ink-2: #2B3650; --muted: #5B667C; --rule: #B9C3D2; --wash: #F2F5F9; --white: #FFFFFF; --accent: #0F69B4; --red: #E1323E; --gold: #F2B705;
   --f-display: "Roboto Slab", Georgia, serif; --f-body: "Roboto", Arial, sans-serif; }
-@page { size: A4; margin: 12mm 12mm 14mm; @bottom-right { content: "${h(inst.codigo || inst.id)}, página " counter(page); font: 8pt Arial, sans-serif; color: #5B667C; } }
+@page { margin: 12mm 12mm 14mm; @bottom-right { content: "${h(inst.codigo || inst.id)}, página " counter(page); font: 8pt Arial, sans-serif; color: #5B667C; } }
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 html, body { overflow-x: clip; }
 body { margin: 0; font: 400 10pt/1.4 var(--f-body); color: var(--ink-2); background: var(--wash); }
@@ -2410,10 +2686,10 @@ h1 { font: 700 15pt/1.2 var(--f-display); color: var(--ink); margin: 5mm 0 1mm; 
 .ln span { border-bottom: 1px solid var(--ink-2); height: 100%; }
 .fin { margin-top: 5mm; text-align: center; font: 600 10pt var(--f-display); color: var(--ink); }
 @media print { body { background: var(--white); } .bar { display: none; } .copy { width: auto; margin: 0; padding: 0; box-shadow: none; } .copy + .copy { break-before: page; } }
-body.pdf { background: var(--white); } body.pdf .bar { display: none; } body.pdf [data-pdf-root] { width: 190mm; } body.pdf .copy { width: 190mm; margin: 0; padding: 0; box-shadow: none; } body.pdf .copy + .copy { page-break-before: always; break-before: page; }
+body.pdf { background: var(--white); } body.pdf .bar { display: none; } body.pdf .copy { width: auto; margin: 0; padding: 0; box-shadow: none; } body.pdf .copy + .copy { page-break-before: always; break-before: page; }
 @media (max-width: 40rem) { .copy { padding: 5mm; margin: 0; } .lh { grid-template-columns: 12mm minmax(0, 1fr); } .id { grid-column: 1 / -1; } .ops.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-</style>${pdfScript(nombrePdf(inst.titulo + (folios ? ' folios ' + String(desde).padStart(4, '0') + '-' + String(Number(desde) + n - 1).padStart(4, '0') : '')), (inst.codigo || inst.id) + ', ' + inst.titulo.slice(0, 60), 10, ['.pq:not(.big)', '.mx tr', '.sb', '.howto', '.lh', '.ln'])}</head><body>
-<div class="bar"><span>${n} ${n === 1 ? 'copia' : 'copias'}. El PDF se descarga directo, sin imprimir.</span><button onclick="bajarPdf(this)">Descargar PDF</button><button onclick="print()">Imprimir</button></div>
+</style>${pdfScript(nombrePdf(inst.titulo + (folios ? ' folios ' + String(desde).padStart(4, '0') + '-' + String(Number(desde) + n - 1).padStart(4, '0') : '')), (inst.codigo || inst.id) + ', ' + inst.titulo.slice(0, 60), 10, ['.pq:not(.big)', '.mx tr', '.sb', '.howto', '.lh', '.ln', '.id'], { escala: 1.5, jpeg: 0.72 })}</head><body>
+<div class="bar"><span>${n} ${n === 1 ? 'copia' : 'copias'}. El PDF se descarga directo, sin imprimir.</span>${barPapel()}<button onclick="bajarPdf(this)">Descargar PDF</button><button onclick="print()">Imprimir</button></div>
 <div data-pdf-root>${copiasHtml}</div>
 </body></html>`;
   return doc;
@@ -2445,8 +2721,8 @@ async function pPapel(main, rest) {
   main.innerHTML = head('Versión en papel', sub, `<a class="btn" href="#/panel/instrumentos">Volver</a>`) + `
     <section class="well stack">
       <div class="folio-next"><b>${f4(prox)}</b><span>Próximo folio de <b>${h(it.codigo)}</b>. Cada encuesta tiene su propia numeración, que parte en 0001; las respuestas en línea usan otra serie (L-0001, L-0002…), así no se confunden. En línea van ${enLinea}.</span></div>
-      <div class="grid-2"><div><label class="f" for="pp-n">Cantidad de copias</label><input id="pp-n" type="number" min="1" max="40" value="10"><p class="small muted">Hasta 40 copias por archivo; cada una empieza en hoja nueva con su folio. Para más, descarga otro lote: los folios siguen.</p></div>
-        <div><label class="f" for="pp-nota">Nota del lote (opcional)</label><input id="pp-nota" placeholder="ej. 7° básico A, jornada de abril" maxlength="120"></div></div>
+      <div class="grid-2"><div><label class="f" for="pp-n">Cantidad de copias</label><input id="pp-n" type="number" min="1" max="15" value="5"><p class="small muted">Hasta 15 copias por archivo (cada una empieza en hoja nueva con su folio). Para más, descarga otro lote: los folios siguen.</p></div>
+        <div class="grid-2"><div><label class="f" for="pp-nota">Nota del lote (opcional)</label><input id="pp-nota" placeholder="ej. 7° básico A, jornada de abril" maxlength="120"></div><div><label class="f" for="pp-pap">Tamaño del papel</label>${selPapel().replace('data-papel', 'data-papel id="pp-pap"')}</div></div></div>
       <div class="row"><button class="btn btn--primary" id="pp-go">Descargar PDF</button><button class="btn" id="pp-mail">Enviar por correo</button><button class="btn btn--quiet" id="pp-blank">PDF sin folio (para fotocopiar)</button><a class="btn btn--quiet" href="#/panel/cargar?i=${encodeURIComponent(it.id)}">Cargar hojas escaneadas</a></div>
       <p class="small muted" id="pp-st"></p>
     </section>
@@ -2455,7 +2731,7 @@ async function pPapel(main, rest) {
     <h2 style="font-size:var(--text-lg);margin:1.5rem 0 .75rem">Vista previa</h2>
     <iframe id="pp-prev" class="pdf-frame" style="height:80vh;background:var(--color-paper)" title="Vista previa de la encuesta en papel"></iframe>`;
   $('#pp-prev').srcdoc = await paperDocHtml(inst, { copias: 1, desde: prox });
-  const n = () => Math.max(1, Math.min(40, Number($('#pp-n').value) || 1));
+  const n = () => Math.max(1, Math.min(15, Number($('#pp-n').value) || 1));
   const generar = async (o) => docPdf(await paperDocHtml(inst, o));
   const nombre = (o) => nombrePdf(`${it.codigo} ${inst.titulo}${o.folios === false ? ' sin folio' : ` folios ${f4(o.desde)}-${f4(o.desde + o.copias - 1)}`}`);
   const reservar = async () => (await api('reserveFolios', { instrumentoId: it.id, copias: n(), nota: $('#pp-nota').value.trim() })).aplicacion;
@@ -2865,33 +3141,119 @@ async function getLogos() {
 }
 /* ---------- PDF directo (sin ventana de impresión) ----------
    Cada documento (informe, encuesta en papel) lleva este script: html2pdf dibuja la página y arma el PDF en el navegador. */
-const PDF_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
-function pdfScript(nombre, pie, margen = 12, evitar = ['tr', '.chart', '.firmas', '.lh', '.meta', 'h2', 'h3', 'li']) {
-  return `<script src="${PDF_LIB}"><\/script><script>
+const PDF_LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+/* Tamaños de papel usados en Chile: Carta (216 × 279 mm) y Oficio (216 × 330 mm) */
+const PAPELES = { carta: { w: 215.9, h: 279.4, css: 'letter', nombre: 'Carta' }, oficio: { w: 215.9, h: 330.2, css: '216mm 330mm', nombre: 'Oficio' } };
+function papelActual() { try { const p = localStorage.getItem('pgce.papel'); return PAPELES[p] ? p : 'carta'; } catch (e) { return 'carta'; } }
+const selPapel = (cls = '') => `<select class="sel-sm ${cls}" data-papel aria-label="Tamaño del papel">${Object.entries(PAPELES).map(([k, v]) => `<option value="${k}" ${papelActual() === k ? 'selected' : ''}>${v.nombre}</option>`).join('')}</select>`;
+document.addEventListener('change', (ev) => { const s = ev.target.closest && ev.target.closest('select[data-papel]'); if (!s) return; try { localStorage.setItem('pgce.papel', s.value); } catch (e) {} $$('select[data-papel]').forEach(x => { x.value = s.value; }); });
+/* Motor de PDF propio: fija el ancho de la hoja, mueve a la hoja siguiente todo bloque que quedaría partido
+   (párrafos, filas de tabla, gráficos, preguntas, firmas) y recién entonces dibuja y corta las hojas exactas. */
+function pdfScript(nombre, pie, margen = 12, evitar = ['tr', '.chart', '.firmas', '.lh', '.meta', 'h2', 'h3', 'li'], calidad = {}) {
+  return `<style id="papel-css">@page { size: ${PAPELES[papelActual()].css}; }</style>${PDF_LIBS.map(s => `<script src="${s}"><\/script>`).join('')}<script>
+(function () {
+const PAP = ${JSON.stringify(PAPELES)}, M = ${Number(margen)}, PIE = ${JSON.stringify(pie)}, EVITAR = ${JSON.stringify(evitar.concat(['img', 'svg', 'canvas', 'figure', 'blockquote', 'pre', 'p', '.stripe']).join(','))}, ESC = ${Number(calidad.escala) || 1.7}, JPG = ${Number(calidad.jpeg) || 0.82};
+const KWN = 'h1,h2,h3,h4,h5,.blk-t,.kwn,.sb,.pt,.sec-h';
 window.PDF_NOMBRE = ${JSON.stringify(nombre)};
-window.generarPdf = async function () {
-  for (let i = 0; i < 100 && !window.html2pdf; i++) await new Promise(r => setTimeout(r, 100));
-  if (!window.html2pdf) throw new Error('No se pudo cargar el generador de PDF. Revisa la conexión a internet.');
+const papel = () => { try { const p = localStorage.getItem('pgce.papel'); return PAP[p] ? p : 'carta'; } catch (e) { return 'carta'; } };
+window.ponerPapel = function (p) { if (!PAP[p]) return; try { localStorage.setItem('pgce.papel', p); } catch (e) {} const s = document.getElementById('papel-css'); if (s) s.textContent = '@page { size: ' + PAP[p].css + '; }'; document.querySelectorAll('select[data-papel]').forEach(x => { x.value = p; }); };
+document.addEventListener('DOMContentLoaded', () => ponerPapel(papel()));
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const esBloque = k => { const d = getComputedStyle(k).display; return !(d.indexOf('inline') === 0 || d === 'none' || d === 'contents'); };
+function empujar(c, gap, deshacer) {
+  const cs = getComputedStyle(c), pd = c.parentElement ? getComputedStyle(c.parentElement).display : 'block';
+  if (cs.display === 'table-row') { const tr = document.createElement('tr'); tr.className = 'pdf-sp'; tr.innerHTML = '<td colspan="60" style="height:' + gap + 'px;padding:0;border:0;border-left:hidden;border-right:hidden;background:#fff"></td>'; c.before(tr); deshacer.push(() => tr.remove()); return; }
+  if (cs.display === 'list-item') { const v = c.style.paddingTop; c.style.paddingTop = ((parseFloat(cs.paddingTop) || 0) + gap) + 'px'; deshacer.push(() => { c.style.paddingTop = v; }); return; }
+  if (/flex|grid/.test(pd)) { const v = c.style.marginTop; c.style.marginTop = ((parseFloat(cs.marginTop) || 0) + gap) + 'px'; deshacer.push(() => { c.style.marginTop = v; }); return; }
+  const d = document.createElement('div'); d.className = 'pdf-sp'; d.style.cssText = 'height:' + gap + 'px;margin:0;padding:0;border:0'; c.before(d); deshacer.push(() => d.remove());
+}
+function paginar(u, ch, deshacer) {
+  const base = () => u.getBoundingClientRect().top;
+  const poner = (c, extra) => {
+    const r = c.getBoundingClientRect(), t = r.top - base(), b = r.bottom - base() + (extra || 0);
+    if (r.height > ch - 2) return;
+    const pag = Math.floor(t / ch), fin = (pag + 1) * ch;
+    if (b > fin + 0.5 && t - pag * ch > 2) empujar(c, fin - t, deshacer);
+  };
+  const romper = c => { const t = c.getBoundingClientRect().top - base(), resto = t - Math.floor(t / ch) * ch; if (t > 2 && resto > 2 && ch - resto > 2) empujar(c, ch - resto, deshacer); };
+  const recorrer = node => {
+    for (const c of [...node.children]) {
+      if (c.classList.contains('pdf-sp')) continue;
+      const cs = getComputedStyle(c);
+      if (cs.display === 'none' || cs.position === 'absolute' || cs.position === 'fixed') continue;
+      if (cs.breakBefore === 'page' || cs.pageBreakBefore === 'always') romper(c);
+      const r = c.getBoundingClientRect(); if (r.height < 1) continue;
+      if (cs.display === 'table-header-group') { const tb = c.closest('table'), sig = c.nextElementSibling, f1 = sig && sig.rows && sig.rows[0]; const r2 = c.getBoundingClientRect(), t = r2.top - base(), b = (f1 ? f1.getBoundingClientRect().bottom : r2.bottom) - base(), pag = Math.floor(t / ch), fin = (pag + 1) * ch; if (tb && b > fin + 0.5 && t - pag * ch > 2 && tb.getBoundingClientRect().top - base() > pag * ch + 2) empujar(tb, fin - (tb.getBoundingClientRect().top - base()), deshacer); continue; }
+      if (/^table-(row-group|footer-group)$/.test(cs.display)) { recorrer(c); continue; }
+      const hijos = [...c.children].some(esBloque);
+      if (r.height <= ch - 2 && (cs.display === 'table-row' || !hijos || c.matches(EVITAR) || r.height <= ch * 0.3)) {
+        let extra = 0;
+        if (c.matches(KWN)) { const n = c.nextElementSibling; if (n) { const nr = n.getBoundingClientRect(); extra = (nr.top - r.bottom) + Math.min(nr.height, ch * 0.14); } }
+        poner(c, extra);
+      } else recorrer(c);
+    }
+  };
+  recorrer(u);
+}
+window.generarPdf = async function (opts) {
+  opts = opts || {};
+  for (let i = 0; i < 150 && !(window.html2canvas && window.jspdf); i++) await espera(100);
+  if (!(window.html2canvas && window.jspdf)) throw new Error('No se pudo cargar el generador de PDF. Revisa la conexión a internet.');
   try { await document.fonts.ready; } catch (e) {}
   await Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; })));
-  document.body.classList.add('pdf');
-  const el = document.querySelector('[data-pdf-root]');
+  const P = PAP[opts.papel] || PAP[papel()], px = 96 / 25.4, pieMm = 8;
+  const cw = Math.floor((P.w - 2 * M) * px), ch = Math.floor((P.h - 2 * M - pieMm) * px), esc = opts.escala || ESC;
+  const root = document.querySelector('[data-pdf-root]'), deshacer = [];
+  document.body.classList.add('pdf'); window.scrollTo(0, 0);
+  const vr = root.getAttribute('style'); root.style.width = cw + 'px'; root.style.maxWidth = 'none'; root.style.minWidth = '0'; root.style.margin = '0'; root.style.padding = '0'; root.style.boxShadow = 'none';
+  const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: [P.w, P.h], orientation: 'portrait', compress: true });
+  pdf.setProperties({ title: PDF_NOMBRE.replace(/\\.pdf$/, ''), subject: PIE, author: window.PGCE_AUTOR || '', creator: window.PGCE_CREADOR || '', keywords: 'convivencia escolar, PGCE' });
+  let unidades = [...root.querySelectorAll(':scope > .copy, :scope > [data-pdf-unit]')]; if (!unidades.length) unidades = [root];
+  let hojas = 0;
   try {
-    return await html2pdf().set({ margin: [${margen}, ${margen}, ${margen + 4}, ${margen}], image: { type: 'jpeg', quality: 0.75 }, html2canvas: { scale: 1.5, useCORS: true, backgroundColor: '#ffffff', logging: false },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: ${JSON.stringify(evitar)} } })
-      .from(el).toPdf().get('pdf').then(pdf => { const n = pdf.internal.getNumberOfPages(); pdf.setFontSize(8); pdf.setTextColor(91, 102, 124);
-        for (let i = 1; i <= n; i++) { pdf.setPage(i); pdf.text(${JSON.stringify(pie)} + ', página ' + i + ' de ' + n, 210 - ${margen}, 297 - 6, { align: 'right' }); } })
-      .outputPdf('blob');
-  } finally { document.body.classList.remove('pdf'); }
+    for (const u of unidades) {
+      const ocultas = unidades.length > 1 ? unidades.filter(x => x !== u).map(x => { const v = x.style.display; x.style.display = 'none'; return () => { x.style.display = v; }; }) : [];
+      const desU = [];
+      try {
+        paginar(u, ch, desU);
+        const rb = u.getBoundingClientRect(), alto = rb.height, n = Math.max(1, Math.ceil((alto - 3) / ch));
+        const POR = Math.max(1, Math.floor(14000 / (ch * esc)));
+        for (let i = 0; i < n; i += POR) {
+          const k = Math.min(POR, n - i), hh = Math.min(k * ch, alto - i * ch);
+          const cv = await html2canvas(u, { scale: esc, backgroundColor: '#ffffff', useCORS: true, logging: false, x: rb.left + window.scrollX, y: rb.top + window.scrollY + i * ch, width: cw, height: Math.ceil(hh), windowWidth: Math.max(document.documentElement.scrollWidth, cw + 40), scrollX: 0, scrollY: 0 });
+          const ratio = cv.height / hh;
+          for (let j = 0; j < k; j++) {
+            const resto = hh - j * ch; if (resto < 3) break;
+            const alt = Math.min(ch, resto), pc = document.createElement('canvas');
+            pc.width = cv.width; pc.height = Math.max(1, Math.round(alt * ratio));
+            const g = pc.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, pc.width, pc.height);
+            g.drawImage(cv, 0, Math.round(j * ch * ratio), cv.width, pc.height, 0, 0, pc.width, pc.height);
+            if (hojas) pdf.addPage([P.w, P.h], 'portrait');
+            pdf.addImage(pc.toDataURL('image/jpeg', JPG), 'JPEG', M, M, P.w - 2 * M, alt / px, undefined, 'FAST');
+            hojas++;
+          }
+        }
+      } finally { desU.reverse().forEach(f => f()); ocultas.forEach(f => f()); }
+    }
+  } finally {
+    deshacer.reverse().forEach(f => f()); if (vr == null) root.removeAttribute('style'); else root.setAttribute('style', vr); document.body.classList.remove('pdf');
+  }
+  pdf.setFontSize(8); pdf.setTextColor(91, 102, 124);
+  for (let i = 1; i <= hojas; i++) {
+    pdf.setPage(i); pdf.text(PIE + ', página ' + i + ' de ' + hojas, P.w - M, P.h - 6, { align: 'right' });
+    if (window.PGCE_FIRMA) pdf.text(window.PGCE_FIRMA, M, P.h - 2, { renderingMode: 'invisible' });
+  }
+  return pdf.output('blob');
 };
 window.bajarPdf = async function (btn) {
   const t = btn.textContent; btn.disabled = true; btn.textContent = 'Generando PDF...';
   try { const b = await generarPdf(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = PDF_NOMBRE; document.body.appendChild(a); a.click(); a.remove(); }
   catch (e) { alert(e.message); } finally { btn.disabled = false; btn.textContent = t; }
 };
-<\/script>`;
+})();
+<\/script>${firmaDoc()}`;
 }
-// Arma el PDF de un documento en un marco oculto y devuelve el archivo (Blob)
+const barPapel = () => `<label style="display:inline-flex;gap:.4rem;align-items:center">Papel <select data-papel onchange="ponerPapel(this.value)" style="font:inherit;padding:.35rem .5rem;border-radius:6px;border:0">${Object.entries(PAPELES).map(([k, v]) => `<option value="${k}" ${papelActual() === k ? 'selected' : ''}>${v.nombre}</option>`).join('')}</select></label>`;// Arma el PDF de un documento en un marco oculto y devuelve el archivo (Blob)
 async function docPdf(docHtml) {
   const fr = document.createElement('iframe');
   fr.setAttribute('aria-hidden', 'true'); fr.tabIndex = -1;
@@ -2909,7 +3271,7 @@ function bajarBlob(blob, nombre) {
 }
 const nombrePdf = (t) => (norm(t).replace(/[^a-z0-9 -]/g, '').trim().replace(/\s+/g, '-').slice(0, 80) || 'documento') + '.pdf';
 // Botones estándar: Descargar PDF, Enviar por correo, Ver / imprimir
-function accionesPdf(id, extra = '') { return `<button class="btn btn--sm btn--primary" data-pdfdl="${id}">Descargar PDF</button><button class="btn btn--sm" data-pdfmail="${id}">Enviar por correo</button><button class="btn btn--sm btn--quiet" data-pdfver="${id}">Ver o imprimir</button>${extra}`; }
+function accionesPdf(id, extra = '') { return `<span class="row papel-row"><span class="small muted">Papel</span>${selPapel()}</span><button class="btn btn--sm btn--primary" data-pdfdl="${id}">Descargar PDF</button><button class="btn btn--sm" data-pdfmail="${id}">Enviar por correo</button><button class="btn btn--sm btn--quiet" data-pdfver="${id}">Ver o imprimir</button>${extra}`; }
 function bindAccionesPdf(root, getRep) {
   $$('[data-pdfdl]', root).forEach(b => b.onclick = async () => { const rep = getRep(b.dataset.pdfdl); busy(b, true, 'Generando PDF...'); try { bajarBlob(await docPdf(await formalReportHtml(rep)), nombrePdf(rep.titulo)); toast('PDF descargado.'); } catch (e) { toast(e.message, true); } busy(b, false); });
   $$('[data-pdfmail]', root).forEach(b => b.onclick = () => { const rep = getRep(b.dataset.pdfmail); correoPdf({ titulo: rep.titulo, nombre: nombrePdf(rep.titulo), crear: async () => docPdf(await formalReportHtml(rep)) }); });
@@ -3046,7 +3408,7 @@ async function formalReportHtml(rep, conBarra = false) {
 <style>
 :root { --ink: #0A132D; --ink-2: #2B3650; --muted: #5B667C; --rule: #C9D2DF; --accent: #0F69B4; --red: #E1323E; --wash: #F2F5F9; --white: #FFFFFF;
   --f-display: "Roboto Slab", Georgia, serif; --f-body: "Roboto", Arial, sans-serif; }
-@page { size: A4; margin: 18mm 18mm 20mm; }
+@page { margin: 16mm 14mm 18mm; }
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 body { margin: 0; font: 400 11pt/1.55 var(--f-body); color: var(--ink-2); background: var(--wash); }
@@ -3086,10 +3448,10 @@ h2.sec { font: 600 12.5pt/1.25 var(--f-display); color: var(--ink); margin: 6mm 
 ${CHART_CSS}
 .chart { font-size: 9.5pt; padding: 3mm 4mm; } .chart .cr { grid-template-columns: minmax(0, 62mm) minmax(0, 1fr) 14mm; }
 @media print { body { background: var(--white); } .bar { display: none; } .page { width: auto; margin: 0; padding: 0; box-shadow: none; } }
-body.pdf { background: var(--white); } body.pdf .bar { display: none; } body.pdf .page { width: 186mm; margin: 0; padding: 0; box-shadow: none; }
+body.pdf { background: var(--white); } body.pdf .bar { display: none; } body.pdf .page { margin: 0; padding: 0; box-shadow: none; }
 @media (max-width: 40rem) { .page { padding: 6mm; margin: 0; } .lh { grid-template-columns: 14mm minmax(0, 1fr) 18mm; gap: 3mm; } }
 </style>${pdfScript(nombrePdf(rep.titulo), APP.colegio + ', ' + rep.titulo.slice(0, 70))}</head><body>
-${conBarra ? '<div class="bar"><span>El PDF se descarga directo, sin imprimir.</span><button onclick="bajarPdf(this)">Descargar PDF</button><button onclick="print()">Imprimir</button></div>' : ''}
+${conBarra ? '<div class="bar"><span>El PDF se descarga directo, sin imprimir.</span>' + barPapel() + '<button onclick="bajarPdf(this)">Descargar PDF</button><button onclick="print()">Imprimir</button></div>' : ''}
 <div class="page" data-pdf-root>
   <header class="lh"><img src="${colegio}" alt="Insignia ${h(APP.colegio)}"><div><b>${h(APP.colegio)}</b><span>Equipo de Convivencia Educativa</span><span>${h(st.slep || 'Servicio Local de Educación Pública Andalién Sur')}</span></div>${lg.slep ? `<img class="slep" src="${lg.slep}" alt="Logo ${h(st.slep || 'SLEP')}">` : '<span></span>'}</header>
   <div class="stripe" aria-hidden="true"><i></i><i></i></div>
@@ -3352,16 +3714,21 @@ async function pIntegral(main, rest, params) {
   const mejorar = params.get('mejorar') || '';
   main.innerHTML = head('Análisis integral', sub) + `
     <section class="sheet stack">
-      <div class="spread"><h2 style="font-size:var(--text-lg)">1. Fuentes que se contrastan</h2><label class="row small"><input type="checkbox" id="src-all" checked> Usar todos los datos</label></div>
+      <h2 style="font-size:var(--text-lg)">1. Alcance: a quiénes considera</h2>
+      <div class="alc-grid" role="radiogroup" aria-label="Alcance del análisis">
+        <label class="alc" style="--ac:var(--color-navy-mid);--ac-w:var(--color-accent-wash)"><input type="radio" name="alc" value="general" checked><span class="actor-ic">${ICON_TODOS}</span><span><b>Resumen general</b><span class="small muted">Todos los actores juntos, con una parte por actor y la comparación entre ellos.</span></span></label>
+        ${ACTORES.map(a => { const n = encs.filter(i => actorDe(i.instrumento) === a.k).length; return `<label class="alc" style="--ac:${a.c};--ac-w:${a.w}"><input type="radio" name="alc" value="${a.k}"><span class="actor-ic">${a.ic}</span><span><b>Solo ${a.nombre.toLowerCase()}</b><span class="small muted">${n ? n + (n === 1 ? ' encuesta aplicada.' : ' encuestas aplicadas.') : 'Sin encuestas con datos aún.'} Los DIA y la normativa sirven de contexto.</span></span></label>`; }).join('')}
+      </div>
+      <div class="spread"><h2 style="font-size:var(--text-lg)">2. Fuentes que se contrastan</h2><label class="row small"><input type="checkbox" id="src-all" checked> Usar todos los datos</label></div>
       <div class="src-grid">
-        <fieldset><legend>Encuestas aplicadas</legend>${encs.length ? encs.map(i => fuenteChk(i.id, 'enc', i.titulo, `${(st[i.id] || {}).total} respuestas${i.instrumento.confidencial ? ', confidencial' : ''}`)).join('') : '<p class="small muted">Aún no hay encuestas con 5 respuestas o más.</p>'}</fieldset>
+        <fieldset><legend>Encuestas aplicadas</legend>${encs.length ? ACTORES.map(a => { const l = encs.filter(i => actorDe(i.instrumento) === a.k); return l.length ? `<div class="src-actor" data-actor="${a.k}">${actorTag(a.k)}${l.map(i => fuenteChk(i.id, 'enc', i.titulo, `${(st[i.id] || {}).total} respuestas${i.instrumento.confidencial ? ', confidencial' : ''}`)).join('')}</div>` : ''; }).join('') : '<p class="small muted">Aún no hay encuestas con 5 respuestas o más.</p>'}</fieldset>
         <fieldset><legend>Informes DIA</legend>${byTipo('dia').length ? byTipo('dia').map(d => fuenteChk(d.id, 'doc', d.titulo, [d.curso, d.periodo, d.anio].filter(Boolean).join(', '))).join('') : '<p class="small muted">Sube informes DIA en la <a href="#/panel/biblioteca">Biblioteca</a>.</p>'}</fieldset>
         <fieldset><legend>Reglamento, normativa y planes</legend>${docs.filter(d => d.tipo !== 'dia').length ? docs.filter(d => d.tipo !== 'dia').map(d => fuenteChk(d.id, 'doc', d.titulo, TIPO_DOC[d.tipo])).join('') : '<p class="small muted">Sube el RIE y la normativa vigente en la <a href="#/panel/biblioteca">Biblioteca</a> para que las propuestas se ajusten a ellos.</p>'}</fieldset>
       </div>
-      <h2 style="font-size:var(--text-lg)">2. Para qué es el análisis</h2>
+      <h2 style="font-size:var(--text-lg)">3. Para qué es el análisis</h2>
       <div class="src-grid">${ENFOQUES.map(([k, l, d]) => `<label class="src src--focus"><input type="checkbox" data-enf value="${k}" checked><span><b>${l}</b><span class="small muted">${d}</span></span></label>`).join('')}</div>
       <div><label class="f" for="ia-ins">Indicaciones para este análisis (opcional)</label><textarea id="ia-ins" rows="2" placeholder="ej. foco en 6° básico y en convivencia digital; revisar el protocolo de acoso escolar"></textarea></div>
-      <h2 style="font-size:var(--text-lg)">3. Guardar en el archivo</h2>
+      <h2 style="font-size:var(--text-lg)">4. Guardar en el archivo</h2>
       <div class="grid-2"><div><label class="f" for="ia-grp">Análisis</label><select id="ia-grp"><option value="">Crear un análisis nuevo</option>${gl.map(vs => `<option value="${h(vs[0].grupoId)}" ${vs[0].grupoId === mejorar ? 'selected' : ''}>Mejorar: ${h(vs[0].titulo)} (va en la versión ${vs[0].version}, se crea la ${vs[0].version + 1})</option>`).join('')}</select></div>
         <div><label class="f" for="ia-tit">Título</label><input id="ia-tit" placeholder="ej. Análisis integral de convivencia 2026"></div></div>
       <p class="small muted">Para no repetir trabajo, elige «Mejorar» cuando sumes datos nuevos: la IA parte de la versión anterior, corrige lo que cambió y conserva lo vigente. Se envían solo resultados agregados, sin correos ni nombres de estudiantes.</p>
@@ -3369,18 +3736,25 @@ async function pIntegral(main, rest, params) {
     </section>
     <div id="ia-out"></div>
     <section class="stack" style="margin-top:2.5rem"><h2 style="font-size:var(--text-lg)" class="rule-firm">Archivo de análisis <span class="muted small">(${gl.length})</span></h2>
-      ${gl.length ? `<div class="archive">${gl.map(vs => `<article class="arch-card"><div><span class="tag tag--info">Versión ${vs[0].version}</span> <span class="small muted">${fmtFecha(vs[0].fecha)}, ${h(vs[0].usuario)}</span></div><h3>${h(vs[0].titulo)}</h3>
+      ${gl.length ? `<div class="archive">${gl.map(vs => `<article class="arch-card"><div><span class="tag tag--info">Versión ${vs[0].version}</span> ${alcanceTag(vs[0].fuentes)} <span class="small muted">${fmtFecha(vs[0].fecha)}, ${h(vs[0].usuario)}</span></div><h3>${h(vs[0].titulo)}</h3>
         <p class="small muted">${fuentesTxt(vs[0].fuentes)}</p>
-        <div class="row"><button class="btn btn--sm btn--primary" data-open="${h(vs[0].id)}">Abrir</button><button class="btn btn--sm" data-imp="${h(vs[0].grupoId)}">Mejorar con nuevos datos</button>${vs.length > 1 ? `<select class="sel-sm" data-vers aria-label="Versiones anteriores"><option value="">Versiones anteriores</option>${vs.slice(1).map(v => `<option value="${h(v.id)}">Versión ${v.version}, ${fmtFecha(v.fecha)}</option>`).join('')}</select>` : ''}</div></article>`).join('')}</div>`
+        <div class="row"><button class="btn btn--sm btn--primary" data-open="${h(vs[0].id)}">Abrir</button><button class="btn btn--sm" data-imp="${h(vs[0].grupoId)}">Mejorar con nuevos datos</button>${esLeandro() ? `<button class="btn btn--sm btn--danger" data-delg="${h(vs[0].grupoId)}" data-n="${vs.length}">Eliminar análisis</button>` : ''}${vs.length > 1 ? `<select class="sel-sm" data-vers aria-label="Versiones anteriores"><option value="">Versiones anteriores</option>${vs.slice(1).map(v => `<option value="${h(v.id)}">Versión ${v.version}, ${fmtFecha(v.fecha)}</option>`).join('')}</select>` : ''}</div></article>`).join('')}</div>`
       : '<div class="empty"><h3>El archivo está vacío</h3><p>Los análisis que generes quedan guardados aquí, con todas sus versiones.</p></div>'}
     </section>`;
   const all = $('#src-all');
-  all.onchange = () => $$('[data-src]').forEach(c => { c.checked = all.checked; });
+  all.onchange = () => $$('[data-src]').forEach(c => { if (!c.closest('[hidden]')) c.checked = all.checked; });
+  const alcance = () => ($('input[name=alc]:checked') || {}).value || 'general';
+  $$('input[name=alc]').forEach(r => r.onchange = () => {
+    const k = alcance();
+    $$('.src-actor').forEach(g => { const ok = k === 'general' || g.dataset.actor === k; g.hidden = !ok; $$('[data-src="enc"]', g).forEach(c => { c.checked = ok; }); });
+    if (!$('#ia-grp').value) $('#ia-tit').placeholder = k === 'general' ? 'ej. Análisis integral de convivencia 2026' : `ej. Análisis integral: ${actorInfo(k).nombre.toLowerCase()} 2026`;
+  });
   $$('[data-src]').forEach(c => c.onchange = () => { all.checked = $$('[data-src]').every(x => x.checked); });
   $('#ia-grp').onchange = () => { const g = gl.find(vs => vs[0].grupoId === $('#ia-grp').value); $('#ia-tit').value = g ? g[0].titulo : ''; };
   if (mejorar) { $('#ia-grp').onchange(); }
   $$('[data-open]').forEach(b => b.onclick = () => abrirAnalisis(b.dataset.open));
   $$('[data-vers]').forEach(s => s.onchange = () => { if (s.value) abrirAnalisis(s.value); });
+  $$('[data-delg]').forEach(b => b.onclick = async () => { const g = gl.find(vs => vs[0].grupoId === b.dataset.delg); if (!confirm(`¿Eliminar «${g[0].titulo}» con sus ${b.dataset.n} ${b.dataset.n === '1' ? 'versión' : 'versiones'}? No se puede deshacer.`)) return; busy(b, true); try { await api('deleteAnalysis', { grupoId: b.dataset.delg }); toast('Análisis eliminado.'); pIntegral(main, rest, new URLSearchParams()); } catch (e) { toast(e.message, true); busy(b, false); } });
   $$('[data-imp]').forEach(b => b.onclick = () => { $('#ia-grp').value = b.dataset.imp; $('#ia-grp').onchange(); main.scrollIntoView({ block: 'start' }); toast('Elige las fuentes nuevas y genera la versión siguiente.'); });
   if (params.get('ver')) abrirAnalisis(params.get('ver'));
   async function abrirAnalisis(id) {
@@ -3389,7 +3763,7 @@ async function pIntegral(main, rest, params) {
     catch (e) { $('#ia-out').innerHTML = errorBox(e); }
   }
   $('#ia-go').onclick = async () => {
-    const encSel = $$('[data-src="enc"]').filter(c => c.checked).map(c => c.value);
+    const encSel = $$('[data-src="enc"]').filter(c => c.checked && !c.closest('[hidden]')).map(c => c.value);
     const docSel = $$('[data-src="doc"]').filter(c => c.checked).map(c => c.value);
     const enfoques = $$('[data-enf]').filter(c => c.checked).map(c => c.value);
     if (!encSel.length && !docSel.length) return toast('Elige al menos una fuente.', true);
@@ -3397,16 +3771,17 @@ async function pIntegral(main, rest, params) {
     const b = $('#ia-go'); busy(b, true, 'Preparando datos...');
     try {
       const encuestas = [], graficos = [];
-      for (const id of encSel) { $('#ia-st').textContent = 'Calculando resultados de ' + (insts.find(i => i.id === id) || {}).titulo; const r = await resumenEncuesta(insts.find(i => i.id === id)); if (r) { encuestas.push({ id: r.id, titulo: r.titulo, resumen: r.resumen }); graficos.push(...r.graficos); } }
+      for (const id of encSel) { $('#ia-st').textContent = 'Calculando resultados de ' + (insts.find(i => i.id === id) || {}).titulo; const it0 = insts.find(i => i.id === id), r = await resumenEncuesta(it0); if (r) { encuestas.push({ id: r.id, titulo: r.titulo, resumen: r.resumen, actor: actorDe(it0.instrumento) }); graficos.push(...r.graficos); } }
       docs.filter(d => docSel.includes(d.id) && d.tipo === 'dia' && d.datos).forEach(d => graficos.push({ titulo: `% RF por dimensión: ${d.titulo}${d.curso ? ' ' + d.curso : ''}, ${d.periodo || ''} ${d.anio || ''}`.trim(), series: d.datos.dimensiones.map(z => ({ etiqueta: z.nombre, valor: z.rf })), fuente: 'DIA' }));
       const bajas = docs.filter(d => docSel.includes(d.id) && d.tipo === 'dia' && d.datos).flatMap(d => d.datos.preguntas.filter(p => p.rf != null && p.rf < 60).map(p => p.texto)).join(' ');
       busy(b, true, 'Analizando con IA, puede tardar 2 a 4 minutos...'); $('#ia-st').textContent = '';
-      const r = await api('integralAnalysis', { fuentes: { encuestas, documentos: docSel }, enfoques, instrucciones: $('#ia-ins').value.trim(), titulo: $('#ia-tit').value.trim(), grupoId: $('#ia-grp').value || undefined, graficos, claves: bajas.slice(0, 1500) });
+      const r = await api('integralAnalysis', { fuentes: { encuestas, documentos: docSel }, alcance: alcance(), enfoques, instrucciones: $('#ia-ins').value.trim(), titulo: $('#ia-tit').value.trim(), grupoId: $('#ia-grp').value || undefined, graficos, claves: bajas.slice(0, 1500) });
       toast(`Análisis guardado en el archivo (versión ${r.analisis.version}).`);
       go('/panel/integral?ver=' + encodeURIComponent(r.analisis.id));
     } catch (e) { toast(e.message, true); $('#ia-st').textContent = ''; } finally { busy(b, false); }
   };
 }
+function alcanceTag(f) { const k = (f || {}).alcance; if (!k) return ''; if (k === 'general') return `<span class="actor-tag" style="--ac:var(--color-navy-mid);--ac-w:var(--color-accent-wash)">${ICON_TODOS}Todos los actores</span>`; return actorTag(k); }
 function fuentesTxt(f) {
   f = f || {}; const e = (f.encuestas || []).length, d = (f.documentos || []);
   const dia = d.filter(x => x.tipo === 'dia').length, rie = d.filter(x => x.tipo === 'rie').length, norma = d.filter(x => x.tipo === 'norma').length, otros = d.length - dia - rie - norma;
@@ -3416,8 +3791,8 @@ function analisisHtml(a) {
   const g = (a.graficos || []).map(chartHtml).join('');
   return `<div class="sheet analysis" style="margin-top:1.5rem">
     <div class="spread no-print" style="margin-bottom:1rem"><span class="small muted">Versión ${a.version}, ${fmtFecha(a.fecha)}, ${h(a.usuario)}${a.proveedor ? '. Generado con ' + h(a.proveedor) : ''}</span>
-      <div class="row"><span class="row" id="an-acc">${accionesPdf('a')}</span><button class="btn btn--sm" id="an-imp">Mejorar con nuevos datos</button><button class="btn btn--sm" id="an-pub">Publicar en la página</button><button class="btn btn--sm btn--quiet" id="an-md">Markdown</button>${hasRole('admin') ? '<button class="btn btn--sm btn--danger" id="an-del">Eliminar esta versión</button>' : ''}</div></div>
-    <p class="small muted">Fuentes: ${fuentesTxt(a.fuentes)}. ${(a.fuentes && a.fuentes.documentos || []).map(d => h(d.titulo)).join('; ')}</p>
+      <div class="row"><span class="row" id="an-acc">${accionesPdf('a')}</span><button class="btn btn--sm" id="an-imp">Mejorar con nuevos datos</button><button class="btn btn--sm" id="an-pub">Publicar en la página</button><button class="btn btn--sm btn--quiet" id="an-md">Markdown</button>${esLeandro() ? '<button class="btn btn--sm btn--danger" id="an-del">Eliminar esta versión</button><button class="btn btn--sm btn--danger" id="an-delg">Eliminar análisis completo</button>' : ''}</div></div>
+    <p class="small muted">${alcanceTag(a.fuentes)} Fuentes: ${fuentesTxt(a.fuentes)}. ${(a.fuentes && a.fuentes.documentos || []).map(d => h(d.titulo)).join('; ')}</p>
     ${g ? `<details class="disc" open><summary>Panel de datos (calculado directamente de las fuentes)</summary><div class="disc-body">${g}</div></details>` : ''}
     <article class="md">${mdToHtml(a.markdown)}</article></div>`;
 }
@@ -3427,6 +3802,7 @@ function bindAnalisis(a) {
   $('#an-md').onclick = () => download(`${norm(a.titulo).replace(/ /g, '-')}-v${a.version}.md`, a.markdown, 'text/markdown');
   $('#an-imp').onclick = () => go('/panel/integral?mejorar=' + encodeURIComponent(a.grupoId));
   $('#an-pub').onclick = () => { sessionStorage.setItem('pgce.borrador', JSON.stringify({ titulo: a.titulo, tipo: 'Análisis', cuerpo: a.markdown, graficos: a.graficos || [], analisisId: a.id, resumen: '' })); go('/panel/publicaciones?nuevo=1'); };
+  const dg = $('#an-delg'); if (dg) dg.onclick = async () => { if (!confirm(`¿Eliminar «${a.titulo}» con todas sus versiones? No se puede deshacer.`)) return; busy(dg, true); try { await api('deleteAnalysis', { grupoId: a.grupoId }); toast('Análisis eliminado.'); go('/panel/integral'); } catch (e) { toast(e.message, true); busy(dg, false); } };
   const d = $('#an-del'); if (d) d.onclick = async () => { if (!confirm(`¿Eliminar la versión ${a.version} de «${a.titulo}»? Las otras versiones se conservan.`)) return; busy(d, true); try { await api('deleteAnalysis', { id: a.id }); toast('Versión eliminada.'); go('/panel/integral'); } catch (e) { toast(e.message, true); busy(d, false); } };
 }
 function demoAnalisis(a, docs, prev) {
@@ -3940,6 +4316,7 @@ window.addEventListener('online', flushPending);
     });
   } else route();
   flushPending().catch(() => {});
+  window.addEventListener('online', () => flushPending().catch(() => {}));
 })();
 
 </script>
